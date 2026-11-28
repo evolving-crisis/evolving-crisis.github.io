@@ -66,9 +66,9 @@
           </div>
         </section>
         <details class="badge-shelf">
-          <summary><span>WPM checkpoints &amp; badges</span><span id="badgeCount">0 / 30 earned</span></summary>
+          <summary><span>WPM checkpoints &amp; badges</span><span id="badgeCount">0 / 33 earned</span></summary>
           <div class="badge-shelf-body">
-            <p class="badge-intro"><strong>Nice!</strong> marks target WPM; <strong>Great!</strong> marks 120%. These checkpoints lead the badge shelf. Other rewards cover typing streaks, exact characters, lesson exploration, and first traces in the available archive.</p>
+            <p class="badge-intro"><strong>Nice!</strong> marks target WPM; <strong>Great!</strong> marks 120%. These checkpoints lead the badge shelf. Other rewards cover typing streaks, exact glyph trails, lesson exploration, and first reports in the available archive.</p>
             <p class="badge-streaks">Clean keystrokes now <strong id="badgeCurrentStreak">0</strong><span aria-hidden="true"> · </span>all-time best <strong id="badgeBestStreak">0</strong></p>
             <section class="badge-fragment-summary" aria-label="Archive fragment frontier">
               <div class="badge-fragment-head"><span>Known archive traces</span><strong id="badgeFragmentCount">0 / 0</strong></div>
@@ -76,8 +76,21 @@
               <div class="badge-fragment-track" id="badgeFragmentTrack" role="progressbar" aria-label="Lesson ranges with a known archive trace" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-valuetext="No lesson ranges have a known archive report.">
                 <span id="badgeFragmentFill"></span>
               </div>
-              <p class="badge-fragment-personal"><span id="badgePersonalFragmentCount">Your trail: 0 / 0</span><span aria-hidden="true"> · </span><span id="badgeFrontierCount">0 first-trace claims</span></p>
+              <p class="badge-fragment-personal"><span id="badgePersonalFragmentCount">Your trail: 0 / 0</span><span aria-hidden="true"> · </span><span id="badgeFrontierCount">0 first-trace claims</span><span aria-hidden="true"> · </span><span id="badgeStrokeClaimCount">0 first-stroke claims</span></p>
               <small>Four coarse ranges per lesson. Old WPM checkpoints and shared stats exports give partial evidence; absent or stale reports remain unknown. First-trace rewards are deliberately uneven and only unique within the archive snapshot this browser can see—not a live global claim.</small>
+            </section>
+            <section class="badge-accent-summary" aria-label="Accent and special-letter collection">
+              <div class="badge-fragment-head"><span>Accent trail</span><strong id="badgeAccentCount">0 / 0</strong></div>
+              <div class="badge-fragment-track" id="badgeAccentTrack" role="progressbar" aria-label="Distinct accented characters typed exactly" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-valuetext="No accent characters collected">
+                <span id="badgeAccentFill"></span>
+              </div>
+              <div class="badge-accent-glyphs" id="badgeAccentGlyphs" role="list" aria-label="Accent character collection"></div>
+              <small>Exact target strokes collect a glyph. Near accents still earn partial typing credit, but do not complete its glyph badge.</small>
+            </section>
+            <section class="badge-stroke-summary" aria-label="Commonly missed strokes in available profile snapshots">
+              <div class="badge-fragment-head"><span>Common missed strokes</span><strong id="badgeStrokeProfiles">0 profiles</strong></div>
+              <ol class="badge-stroke-list" id="badgeStrokeList"></ol>
+              <small>Other profiles update only when a stats export is shared or imported; this browser’s completed lessons are included. This is not live or real-time data.</small>
             </section>
             <ul class="badge-list" id="badgeList" aria-live="off"></ul>
             <form class="badge-challenge-form" id="badgeChallengeForm">
@@ -211,6 +224,12 @@
               </button>
               <input type="file" id="importFileInput" accept="application/json,.json,.txt,.md,text/plain" hidden>
             </div>
+            <span class="course-toolbar-divider" aria-hidden="true"></span>
+            <button class="course-action course-action-reset" id="resetLocalDataBtn" type="button"
+                    aria-label="Reset all local data" title="Permanently remove local lessons, progress, statistics, and preferences">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5A5.5 5.5 0 1 1 2.5 9M3 2.5v3h3"/><path d="M8 5v3l2 1.2"/></svg>
+              <span>Reset</span>
+            </button>
           </div>
         </div>
       </section>
@@ -225,6 +244,11 @@
             <h1 id="lessonTitle">Home Row Warm-Up</h1>
             <p class="lesson-goal" id="lessonGoal">Goal: 25 wpm · 95% accuracy</p>
           </div>
+          <button class="lesson-copy" id="copyLessonTextBtn" type="button"
+                  aria-label="Copy lesson text" title="Copy the lesson text as plain text" aria-live="polite">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1"/><path d="M10.5 5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1H5"/></svg>
+            <span>Copy lesson</span>
+          </button>
         </div>
         <div class="lesson-overview-stats">
           <div class="lesson-run-progress">
@@ -301,7 +325,7 @@
               <button class="text-btn" id="keyboardToggleBtn" type="button"
                       aria-expanded="true" aria-controls="keyboardPanel">Hide keyboard</button>
               <button class="text-btn" id="maskToggleBtn" type="button" aria-pressed="true">Hide masked passages: on</button>
-              <button class="text-btn" id="figuresToggleBtn" type="button" aria-pressed="true">Figure deck: on</button>
+              <button class="text-btn" id="figuresToggleBtn" type="button" aria-pressed="true">Media deck: on</button>
             </div>
             <div class="practice-preference-controls" role="group" aria-label="Sound and appearance">
               <button class="icon-btn sound-toggle" id="soundBtn" type="button" aria-label="Stroke sounds" aria-pressed="true" title="Mute stroke sounds">
@@ -315,6 +339,9 @@
               <button class="icon-btn theme-toggle" id="themeBtn" type="button" aria-label="Grayscale theme" aria-pressed="false" title="Turn grayscale theme on">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="4" rx="1" fill="currentColor" opacity=".35" stroke="none"/><rect x="3" y="8" width="14" height="4" rx="1" fill="currentColor" opacity=".65" stroke="none"/><rect x="3" y="13" width="14" height="4" fill="currentColor" stroke="none"/></svg>
               </button>
+              <button class="icon-btn" id="resetLocalDataToolBtn" type="button" aria-label="Reset all local data" title="Reset all local data">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5A5.5 5.5 0 1 1 2.5 9M3 2.5v3h3"/><path d="M8 5v3l2 1.2"/></svg>
+              </button>
             </div>
           </div>
         </div>
@@ -325,14 +352,14 @@
     </main>
   </div>
 
-  <aside class="media-deck" id="mediaDeck" aria-label="Figure deck" aria-live="polite" hidden>
+  <aside class="media-deck" id="mediaDeck" aria-label="Media deck" aria-live="polite" hidden>
     <div class="media-deck-head">
-      <span class="media-deck-kicker">Figure <span class="media-deck-count" id="mediaDeckCount">1 / 1</span></span>
+      <span class="media-deck-kicker">Media <span class="media-deck-count" id="mediaDeckCount">1 / 1</span></span>
       <div class="media-deck-actions">
-        <button type="button" class="media-deck-btn" id="mediaDeckPrev" aria-label="Previous figure" hidden>‹</button>
-        <button type="button" class="media-deck-btn" id="mediaDeckNext" aria-label="Next figure" hidden>›</button>
+        <button type="button" class="media-deck-btn" id="mediaDeckPrev" aria-label="Previous media" hidden>‹</button>
+        <button type="button" class="media-deck-btn" id="mediaDeckNext" aria-label="Next media" hidden>›</button>
         <button type="button" class="media-deck-btn media-deck-collapse" id="mediaDeckCollapse"
-                aria-expanded="true" aria-label="Collapse figure deck" title="Collapse figure deck">
+                aria-expanded="true" aria-label="Collapse media deck" title="Collapse media deck">
           <svg viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg>
         </button>
       </div>
@@ -340,6 +367,7 @@
     <div class="media-deck-body" id="mediaDeckBody">
       <figure class="media-deck-figure">
         <img id="mediaDeckImage" alt="">
+        <video id="mediaDeckVideo" controls playsinline preload="metadata" muted hidden aria-label="Video for the marked passage"></video>
         <div class="media-deck-fallback" id="mediaDeckFallback" hidden></div>
         <figcaption id="mediaDeckCaption"></figcaption>
       </figure>
@@ -449,7 +477,7 @@
   <div class="modal-scrim" id="mediaScrim">
     <div class="modal-card media-card" role="dialog" aria-modal="true" aria-labelledby="mediaTitle">
       <div class="modal-head">
-        <h2 id="mediaTitle">Figures for this mark</h2>
+        <h2 id="mediaTitle">Media for this mark</h2>
         <button class="icon-btn" id="mediaCloseBtn" aria-label="Close">
           <svg viewBox="0 0 20 20"><line x1="5" y1="5" x2="15" y2="15"/><line x1="15" y1="5" x2="5" y2="15"/></svg>
         </button>
@@ -457,24 +485,30 @@
       <p class="media-mark-quote" id="mediaMarkText"></p>
       <div class="media-list" id="mediaList"></div>
       <form id="mediaForm">
-        <label class="field"><span>Image URL or data URL</span>
+        <label class="field"><span>Media type</span>
+          <select id="mediaType">
+            <option value="image">Image</option>
+            <option value="video">Video</option>
+          </select>
+        </label>
+        <label class="field"><span id="mediaUrlLabel">Image URL or data URL</span>
           <input id="mediaUrl" type="text" placeholder="https://… or figures/plate-01.png" spellcheck="false">
         </label>
         <div class="field-row">
           <label class="field"><span>Caption (optional)</span>
             <input id="mediaCaption" type="text" maxlength="180" placeholder="e.g. Transverse section">
           </label>
-          <label class="field"><span>Alt text (optional)</span>
-            <input id="mediaAlt" type="text" maxlength="180" placeholder="Describe the figure">
+          <label class="field"><span>Description / alt text (optional)</span>
+            <input id="mediaAlt" type="text" maxlength="180" placeholder="Describe this media">
           </label>
         </div>
-        <label class="field"><span>Or upload an image</span>
+        <label class="field" id="mediaFileField"><span>Or upload an image</span>
           <input id="mediaFile" type="file" accept="image/*">
         </label>
-        <p class="media-hint" id="mediaHint">Figures appear in a floating deck while the caret is inside this marked passage.</p>
+        <p class="media-hint" id="mediaHint">Media appears in a floating deck while the caret is inside this marked passage.</p>
         <div class="modal-actions">
           <button type="button" class="btn" id="mediaDone">Done</button>
-          <button type="submit" class="btn primary">Add figure</button>
+          <button type="submit" class="btn primary">Add media</button>
         </div>
       </form>
     </div>
@@ -507,11 +541,14 @@
       <div>
         <p class="community-kicker">POMOUDYING / arcztlatzde</p>
         <h2 id="communityDashboardTitle">arcztlatzde</h2>
-        <p class="community-subtitle">A local arcade for reported practice, record badges, progress signals, and retired lessons.</p>
+        <p class="community-subtitle">A local arcade for reported practice, first-known stroke traces, accent collections, and retired lessons.</p>
       </div>
       <div class="community-head-actions">
         <button class="community-action community-action-export" id="exportStatsBtn" type="button" title="Download your local run history, course and lesson statistics, and pseudonymous IDs; raw browser details are not included">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 14.5v2h12v-2"/></svg><span>Export my stats</span>
+        </button>
+        <button class="community-action community-action-export" id="exportAllStatsBtn" type="button" title="Download your stats plus locally imported and default-loaded archive profiles in one file; publish only profiles you intend to share">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 14.5v2h12v-2"/><path d="M3 5.5h2M3 8h2M15 5.5h2M15 8h2"/></svg><span>Export all stats</span>
         </button>
         <button class="community-action community-action-import" id="importOtherStatsBtn" type="button" title="Add another learner’s stats export for local comparison">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12V3m0 0L6.5 6.5M10 3l3.5 3.5M4 14.5v2h12v-2"/></svg><span>Import stats</span>
@@ -531,6 +568,40 @@
       <span class="community-fossil-count" id="communityFossilCount">0 fossil snapshots</span>
     </section>
     <div class="community-metrics" id="communityDashboardMetrics" aria-live="polite"></div>
+    <section class="community-section community-stroke-atlas" aria-labelledby="communityStrokeAtlasTitle">
+      <div class="community-section-head">
+        <h3 id="communityStrokeAtlasTitle">Stroke atlas</h3>
+        <span class="community-section-note" id="communityStrokeProfiles">snapshot signals</span>
+      </div>
+      <div class="community-stroke-grid">
+        <section class="community-stroke-panel" aria-labelledby="communityFirstStrokesTitle">
+          <div class="community-stroke-panel-head">
+            <h4 id="communityFirstStrokesTitle">First-known glyph traces</h4>
+            <span>by lesson</span>
+          </div>
+          <ol class="community-stroke-list" id="communityFirstStrokeList"></ol>
+        </section>
+        <section class="community-stroke-panel" aria-labelledby="communityMissesTitle">
+          <div class="community-stroke-panel-head">
+            <h4 id="communityMissesTitle">Common snags</h4>
+            <span>weighted misses</span>
+          </div>
+          <ol class="community-stroke-list" id="communityStrokeMisses"></ol>
+        </section>
+        <section class="community-stroke-panel community-accent-panel" aria-labelledby="communityAccentTitle">
+          <div class="community-stroke-panel-head">
+            <h4 id="communityAccentTitle">Accent reliquary</h4>
+            <span>exact strokes</span>
+          </div>
+          <p class="community-accent-summary" id="communityAccentSummary">No accent reports yet.</p>
+          <div class="community-accent-track" id="communityAccentTrack" role="progressbar" aria-label="Accent glyphs reported exactly by at least one archive profile" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+            <span id="communityAccentFill"></span>
+          </div>
+          <div class="community-accent-glyphs" id="communityAccentGlyphs" role="list" aria-label="Accent glyph collection"></div>
+          <p class="community-accent-leader" id="communityAccentLeader"></p>
+        </section>
+      </div>
+    </section>
     <div class="community-highlights">
       <section class="community-section community-awards-section" aria-labelledby="communityAwardsTitle">
         <div class="community-section-head">
@@ -561,6 +632,8 @@
           <button type="button" data-rank-by="errors" aria-pressed="false">Cleanest</button>
           <button type="button" data-rank-by="runs" aria-pressed="false">Most runs</button>
           <button type="button" data-rank-by="time" aria-pressed="false">Practice time</button>
+          <button type="button" data-rank-by="strokes" aria-pressed="false">First strokes</button>
+          <button type="button" data-rank-by="accents" aria-pressed="false">Accent path</button>
         </div>
         <p class="community-rank-caption" id="communityRankCaption" aria-live="polite">Best reported WPM across imported histories.</p>
         <div class="community-podium" id="communityDashboardPodium"></div>
@@ -580,7 +653,7 @@
       </section>
     </div>
     <p class="community-archive-note" id="communityArchiveNote">
-      This arcade summarizes imported snapshots stored in this browser; it is not a live leaderboard. Archive badges are derived from reported records, not the live character-badge shelf. First and latest finishers use dated completed runs only; clean-streak ranks require a reported streak value. Coverage percentages show how many archive profiles contain each signal. Older exports may contain aggregates only, and overlapping or inconsistent totals remain possible.
+      This arcade summarizes imported snapshots stored in this browser; it is not a live leaderboard. First-known glyph traces use the earliest timestamp present in these snapshots, so missing older reports can change the apparent winner. Common snags add weighted misses from available profile snapshots; accent collections require at least one exact reported stroke. Archive badges are derived from reported records, not the live character-badge shelf. Older exports may contain aggregates only, and overlapping or inconsistent totals remain possible.
     </p>
   </dialog>
 

@@ -1,0 +1,114 @@
+---
+id: "plexnudpto"
+title: "plexnudpto"
+course: "labzoo"
+courseId: "labzoo"
+targetWPM: 30
+targetAccuracy: 95
+---
+
+
+# **PRE-Guión de Exposición y Notas**
+
+# **pre-título:**  **‘el molusco vegetal': Convergencia, Cleptoplastia y Cleptocnidia entre Sacoglossa y Nudibranchia**
+
+### **Lu** 
+
+### captura la imaginación de la audiencia cuestionando dogmas populares y transformando el mito en una pregunta biológica rigurosa (4 minutos y medio)
+
+#### **Diapositiva \-1 (Bait): "Fotosíntesis Animal: ¿Plantas con Tentáculos o Animales Verdes?"**
+
+**Diapositiva 0**
+
+* **Contenido Visual**: Imagen impactante a pantalla completa de *Elysia chlorotica* de un verde brillante, pareciendo una hoja flotante con venaciones.
+
+*"Buenas tardes a todos. Durante años, titulares de divulgación han proclamado el hallazgo de 'animales fotosintéticos', criaturas milagrosas capaces de vivir únicamente de la luz solar como si fuesen plantas marinos. Se nos ha dicho que estos moluscos incorporaron los genes de las algas para convertirse en vegetales vivientes. Pero en la biología de invertebrados, las apariencias suelen ser deslumbrantes trampas conceptuales. ¿Es realmente fotosíntesis animal lo que estamos viendo, o estamos presenciando uno de los actos de robo celular más sofisticados de la naturaleza? Hoy desmontaremos este mito para entender la verdadera historia evolutiva entre Sacoglossa y Nudibranchia."*
+
+#### **Diapositiva 1: La Paradoja Visual — Sacoglossa vs. Nudibranchia**
+
+* **Contenido Visual**: Comparación lado a lado entre un sacogloso (*Elysia viridis*) y un nudibranquio aeólido verdoso (*Phyllodesmium*). Se destacan las semejanzas externas.
+
+*"A primera vista, si encuentran a estas dos criaturas en un arrecife, un observador no entrenado asumiría que son parientes muy cercanos. Ambas son 'babosas marinas' blandas, sin concha conspicua, con tonalidades esmeralda y apéndices dorsales elaborados. Sin embargo, esta similitud es solo superficial. Mientras una ha evolucionado para secuestrar y mantener organelos fotosintéticos de algas marinas, la otra secuestra armas urticantes de cnidarios para su propia defensa. Bienvenidos al estudio evolutivo de la cleptoplastia y la cleptocnidia."*
+
+* **Notas**:  
+  * Explicar que la denominación popular 'solar-powered sea slugs' fue acuñada originalmente en el *Sea Slug Forum* de Bill Rudman, según revisan Cruz y colaboradores en su síntesis de 2013\.  
+  * Aclarar que el secuestro organelar no constituye una simbiosis en sentido estricto (*sensu stricto*), ya que los cloroplastos o nematocistos no son organismos autónomos, como enfatizan Cruz y Cartaxana en su estudio de 2022\.
+
+### **Migue** muestra que la verdadera identidad de un invertebrado no reside en su color, sino en la microestructura de sus tejidos y herramientas tróficas. (4 min 20 s)
+
+###  **Diapositiva 2: La Herramienta Trófica — La Rádula como Clave Taxonómica**
+
+* **Contenido Visual**: Micrografías electrónicas de barrido (SEM) de la rádula uniseriada con dientes en trinquete de Sacoglossa comparada con la rádula multidenticulada o pectina de Nudibranchia.
+
+*"Para diferenciar estos dos grupos, debemos mirar donde la ecología se vuelve mecánica: en el aparato bucal. Los sacoglosos derivan su nombre precisamente de su rádula ('saco de lengua'). Poseen una sola hilera de dientes radulares modificados como un trinquete o estilete. Esta herramienta especializada funciona como una aguja hipodérmica: perfora la pared celular de algas sifonales rígidas sin destruir los organelos internos, permitiendo al molusco succionar el contenido citoplasmático intacto. En contraste, los nudibranquios exhiben una diversidad radular fascinante, adaptada no para perforar células vegetales, sino para rasgar y triturar tejidos animales de esponjas, cnidarios o briozoos."*
+
+#### **Diapositiva 3: Arquitectura Interna — Divertículos Digestivos, Cerata y Parapodios**
+
+* **Contenido Visual**: Diagrama anatómico del sistema digestivo altamente ramificado. Diferenciación entre parapodios (expansiones laterales del nototo en sacoglosos) y cerata (papilas dorsales con divertículos en nudibranquios cladobranquios).
+
+*"Anatómicamente, la distribución del alimento procesado requiere sistemas digestivos extremadamente ramificados. En Sacoglossa, la glándula digestiva se extiende en tubos finos por todo el cuerpo e invadiendo la cara interna de los parapodios, unas expansiones alares del manto que pueden abrirse para exponer los cloroplastos a la luz o cerrarse para protegerlos. En los nudibranquios Cladobranchia, la glándula digestiva se ramifica hacia las papilas dorsales denominadas cerata, en cuyas puntas distales se alojan estructuras defensivas especializadas llamadas cnidosacos, ausentes en cualquier sacogloso."*
+
+* **Notas Técnicas y Citas para el Presentador**:  
+  * Citar el trabajo clásico de Wägele y Willan de 2000 sobre la tendencia evolutiva hacia la 'aeolidización' (reducción de tamaño, desarrollo de papilas dorsales y ramificación del digestivo) ocurrida en múltiples linajes independientes de Opisthobranchia.  
+  * Resaltar que la rádula de Sacoglossa descarta los dientes desgastados almacenándolos en un saco radular especial (ascus), una apomorfia clave del grupo.
+
+### **David**
+
+### supera las clasificaciones artificiales basadas en la apariencia mediante el análisis de árboles filogenéticos multilocus. (3 minutos 42 s)
+
+#### **Diapositiva 4: Delimitación Filogenética — Panpulmonata vs. Nudipleura**
+
+* **Contenido Visual**: Árbol filogenético simplificado de Gastropoda Heterobranchia destacando que Sacoglossa pertenece a Panpulmonata, mientras que Nudibranchia pertenece a Nudipleura.
+
+*"Cuando analizamos las secuencias de ADN mitocondrial y nuclear, la supuesta cercanía entre sacoglosos y nudibranquios se disuelve por completo. Los análisis filogenéticos integrativos (como los expuestos por Kocot y colaboradores en 2013\) ubican a Sacoglossa dentro del clado Panpulmonata, emparentándolos más de cerca con los caracoles terrestres y pulmonados marinos. Por su parte, Nudibranchia se sitúa en Nudipleura, como grupo hermano de Pleurobranchoidea, según detallan Wägele y Willan en su revisión del año 2000\. Esto demuestra que los rasgos compartidos son casos extraordinarios de convergencia evolutiva y no herencia de un ancestro común reciente."*
+
+#### **Diapositiva 5: Orígenes Múltiples de la Cleptoplastia en Sacoglossa**
+
+* **Contenido Visual**: Árbol filogenético de Sacoglossa basado en Christa et al. (2014) con la reconstrucción de estados ancestrales (ASR) marcando los orígenes independientes de la retención a corto y largo plazo.
+
+*"Incluso dentro del grupo de los sacoglosos, el secuestro de cloroplastos no es una innovación única. La reconstrucción de caracteres ancestrales realizada por Christa y colaboradores en 2014 reveló que la capacidad de retener cloroplastos funcionales evolucionó de manera polifilética. La retención a corto plazo (StR, días a semanas) se originó al menos dos veces independientes, mientras que la retención a largo plazo (LtR, meses a un año) surgió de forma independiente al menos cinco veces en linajes como Costasiella ocellifera, Elysia chlorotica y Plakobranchus ocellatus. No existe un 'super-ancestro' fotosintético; la naturaleza ha descubierto la cleptoplastia repetidas veces."*
+
+* **Notas Técnicas y Citas para el Presentador**:  
+  * Detallar las tres categorías de retención en Sacoglossa (Christa et al., 2014): No retención (NR), Retención a corto plazo (StR) y Retención a largo plazo (LtR), medidas mediante la eficiencia cuántica del Fotosistema II (F\_v/F\_m) con fluorometría PAM.  
+  * Mencionar que el grupo basal Oxynoacea presenta concha y digestión completa de plastos, lo que confirma que el ancestro de Sacoglossa no era cleptoplástico.
+
+### **Juan Manuel** 
+
+**e**xplora los mecanismos fisiológicos de precisión que permiten a una célula animal albergar y gestionar organelos robados.
+
+#### **Diapositiva 6: Cleptoplastia — Nutrición, Mucosidad y Fotoprotección**
+
+* **Contenido Visual**: Esquema de la célula epitelial del túbulo digestivo de *Elysia* hospedando cloroplastos. Gráficos de NanoSIMS mostrando la translocación de carbono (^{13}C) y nitrógeno (^{15}N) hacia órganos reproductivos y glándulas de mucus (Cruz y Cartaxana, 2022).
+
+*"¿Cómo funciona la cleptoplastia a nivel celular? Tras perforar el alga, los cloroplastos son fagocitados por las células de los divertículos digestivos y mantenidos desnudos en el citosol. Como resumen Cruz y Cartaxana en su trabajo de 2022, las mediciones con espectrometría de masas NanoSIMS demuestran que los fotosintatos producidos por el kleptoplasto (glucosa, galactosa, aminoácidos) son translocados activamente hacia los folículos gonadales, aumentando la fecundidad del molusco, y hacia las glándulas pedales, financiando entre el 5% y el 30% de la producción de mucus para el desplazamiento y defensa. Además, para evitar que la luz destruya los cloroplastos robados, las babosas emplean mecanismos de disipación no fotoquímica (NPQ), enzimas detoxificadoras de especies reactivas de oxígeno (ROS) y comportamientos como el repliegue de parapodios."*
+
+#### **Diapositiva 7: Cleptocnidia — Secuestro de Armas en Nudibranquios**
+
+* **Contenido Visual**: Micrografía de transmisión electrónica (TEM) e histología de un cnidosaco de *Berghia stephanieae* basado en Goodheart et al. (2022), mostrando nematocistos maduros alineados dentro de cnidófagos.
+
+*"En el lado de Nudibranchia, presenciamos un fenómeno igual de asombroso pero defensivo: la cleptocnidia. Los nudibranquios aeólidos se alimentan de hidrozoos y anémonas. En lugar de disparar las cápsulas urticantes (nematocistos), el molusco inhibe su descarga durante la ingesta. Como demostraron Goodheart y su equipo en 2022 en el modelo Berghia stephanieae, los nematocistos viajan intactos por el digestivo hacia el cnidosaco apical. Allí, células especializadas llamadas cnidófagos los reconocen y fagocitan de forma altamente selectiva —almacenando nematocistos funcionales e ignorando espirocistos o dinoflagelados simbiontes— para utilizarlos como proyectiles defensivos contra depredadores como peces o cangrejos."*
+
+* **Notas Técnicas y Citas para el Presentador**:  
+  * Explicar la diferencia clave: Sacoglossa secuestra plastos de autótrofos para fines metabólicos y reproductivos; Nudibranchia secuestra nematocistos de metazoos (Cnidaria) para defensa exclusiva (Goodheart et al., 2022).  
+  * Resaltar que los nematocistos dentro de los cnidófagos se activan por acidificación citoplasmática cuando el molusco es atacado, según demostraron Obermann y colaboradores en 2012\.
+
+### **Sebas**
+
+**s**intetiza los hallazgos moleculares, anatómicos y fisiológicos, desmitificando simplificaciones y ofreciendo una visión unificada de la evolución.
+
+#### **Diapositiva 8: Desmitificando la "Fotosíntesis Animal" — La Refutación del HGT**
+
+* **Contenido Visual**: Esquema que compara la hipótesis antigua de Transferencia Horizontal de Genes (HGT) frente a la evidencia transcriptómica y genómica actual (ausencia de genes algales en el genoma del molusco).
+
+*"Durante más de una década, persistió la fascinante hipótesis de que las babosas marinas lograban mantener cloroplastos vivos durante meses porque habían robado e integrado genes nucleares algales en su propio ADN (HGT). Sin embargo, la ciencia rigurosa se corrige a sí misma. Múltiples estudios de secuenciación genómica y transcriptómica en huevos y líneas germinales de Elysia chlorotica, Elysia timida y Plakobranchus ocellatus (Wägele et al., 2011; Bhattacharya et al., 2013; Cruz y Cartaxana, 2022\) han demostrado categóricamente la ausencia total de genes algales en el genoma del huésped. Las babosas no son híbridos genéticos. La longevidad de los plastos depende de la estabilidad intrínseca de los cloroplastos robados (como la presencia del gen ftsH plastídico para reparar el Fotosistema II) y de la protección citoplasmática del molusco, actuando como una despensa metabólica compleja y no como una autotrofia permanente."*
+
+#### **Diapositiva 9: Convergencia Evolutiva y Taxonomía Integrativa (Conclusión)**
+
+* **Contenido Visual**: Síntesis gráfica mostrando las dos vías evolitivas independientes: Sacoglossa (Panpulmonata / Cleptoplastia / Nutrición) vs. Nudibranchia (Nudipleura / Cleptocnidia / Defensa). Cuadro de conclusiones clave.
+
+*"En conclusión, la historia de Nudibranchia y Sacoglossa nos enseña la potencia de la convergencia evolutiva. Presiones de selección similares en hábitats bentónicos marinos condujeron al fenómeno de 'aeolidización': la pérdida de la concha, la ramificación digestiva y la elaboración de apéndices dorsales. Pero cuando aplicamos la taxonomía integrativa —combinando la histología de la rádula, la ultraestructura celular de la cleptoplastia y cleptocnidia, y la filogenia molecular multilocus— descubrimos dos soluciones completamente distintas a los desafíos de la vida marina. Sacoglossa revolucionó el procesamiento del alimento algal; Nudibranchia armó su superficie con el veneno de sus presas. Muchas gracias. Quedamos abiertos a sus preguntas."*
+
+* **Notas Técnicas y Citas para el Presentador**:  
+  * Mencionar las implicaciones de los experimentos en oscuridad desarrollados por Christa y colaboradores en 2014: las babosas pueden sobrevivir largos periodos de inanición en la oscuridad utilizando los cleptoplastos como reservas lipídicas y estructurales, lo que refuerza que no son fotoautótrofos obligados.  
+  * Concluir remarcando el valor de la taxonomía integrativa para evitar errores conceptuales en ecología y biología evolutiva.
+

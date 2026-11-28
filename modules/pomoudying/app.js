@@ -310,6 +310,18 @@ function formatTime(ms){
   const rem = s%60;
   return `${m}:${String(rem).padStart(2,'0')}`;
 }
+function strokeQuality(expected, actual){
+  const target = String(expected || '').normalize('NFC');
+  const typed = String(actual || '').normalize('NFC');
+  if(target === typed) return 1;
+  const decompose = value => value.normalize('NFD');
+  const targetParts = decompose(target);
+  const typedParts = decompose(typed);
+  const base = value => value.replace(/\p{M}/gu, '');
+  if(base(targetParts) !== base(typedParts)) return 0;
+  const marks = value => (value.match(/\p{M}/gu) || []).length;
+  return marks(targetParts) && marks(typedParts) ? 0.75 : 0.45;
+}
 
 // Stats are written one lesson at a time and older/imported data can be partial.
 // Read each value defensively so a missing field becomes a gap, never a zero.
@@ -360,7 +372,8 @@ function buildCommunityArchiveInsights(peers, localCleanStreak = null){
     { label:'Average accuracy', count:safePeers.filter(peer => Number.isFinite(peer.averageAccuracy)).length },
     { label:'Run-by-run history', count:safePeers.filter(peer => peer.detailedRunCount > 0).length },
     { label:'Dated finishes', count:safePeers.filter(peer => Number.isFinite(peer.latestRunAt)).length },
-    { label:'Error-free streak history', count:cleanStreakProfiles.length }
+    { label:'Error-free streak history', count:cleanStreakProfiles.length },
+    { label:'Stroke-report history', count:safePeers.filter(peer => peer.hasStrokeReports).length }
   ].map(item => ({ ...item, percent:total ? Math.round(item.count / total * 100) : null }));
   const paceRuns = safePeers.flatMap(peer => peer.paceRuns || []);
   const accuracyProfiles = safePeers.filter(peer => Number.isFinite(peer.averageAccuracy));
@@ -401,9 +414,10 @@ function buildCommunityArchiveInsights(peers, localCleanStreak = null){
   };
 }
 const isRecord = (value) => !!value && typeof value === 'object' && !Array.isArray(value);
+const PEER_STATS_ARCHIVE_FORMAT = 'pomoudying-stats-archive.v1';
 const PEER_STATS_SECTIONS = [
   'summary', 'courses', 'runSummary', 'courseStats',
-  'lessonRunStats', 'lessonStats', 'sessions', 'runs', 'fragmentCoverage'
+  'lessonRunStats', 'lessonStats', 'sessions', 'runs', 'fragmentCoverage', 'strokeReports'
 ];
 function normalizePeerStatsExport(raw){
   if(!isRecord(raw)) throw new Error('The file must contain one stats export object.');
@@ -469,6 +483,10 @@ function normalizePeerStatsExport(raw){
       const coverage = normalizeFragmentCoverage(value);
       if(!coverage){ warnings.push(section); return; }
       record.fragmentCoverage = coverage;
+    }else if(section === 'strokeReports'){
+      const reports = normalizeStrokeReports(value);
+      if(!reports){ warnings.push(section); return; }
+      record.strokeReports = reports;
     }
     acceptedSections++;
   });
@@ -555,7 +573,34 @@ function mergePeerStats(existing, incoming){
   if(Object.prototype.hasOwnProperty.call(incoming, 'fragmentCoverage')){
     merged.fragmentCoverage = mergeFragmentCoverage(existing.fragmentCoverage, incoming.fragmentCoverage);
   }
+  if(Object.prototype.hasOwnProperty.call(incoming, 'strokeReports')){
+    merged.strokeReports = mergeStrokeReports(existing.strokeReports, incoming.strokeReports);
+  }
   return merged;
+}
+function normalizePeerStatsArchive(raw){
+  if(!isRecord(raw) || raw.format !== PEER_STATS_ARCHIVE_FORMAT){
+    throw new Error('The file is not a Pomoudying stats archive.');
+  }
+  if(!Array.isArray(raw.records) || raw.records.length === 0){
+    throw new Error('The stats archive does not contain any user records.');
+  }
+  const records = new Map();
+  const warnings = [];
+  raw.records.forEach((entry, index) => {
+    let normalized;
+    try{
+      normalized = normalizePeerStatsExport(entry);
+    }catch(e){
+      throw new Error(`Stats archive record ${index + 1} is invalid: ${e.message}`);
+    }
+    if(normalized.warnings.length) warnings.push({ index:index + 1, sections:normalized.warnings });
+    const current = records.get(normalized.record.userId);
+    records.set(normalized.record.userId, current
+      ? mergePeerStats(current, normalized.record)
+      : normalized.record);
+  });
+  return { records:Array.from(records.values()), warnings };
 }
 function collectGlobalStats(raw){
   const entries = Array.isArray(raw)
@@ -783,27 +828,28 @@ function compareImportedLesson(existing, existingCourseTitle, incoming){
   return { same: changes.length === 0, changes };
 }
 
-// Figures attached to a mark. Remote or relative image URLs and data:image URLs
-// are allowed (data URLs are what file uploads become); other schemes such as
-// javascript: or blob: are rejected before they reach an <img src>.
-function normalizeMediaSrc(src){
+// Images and direct video URLs attached to a mark. Other explicit schemes such
+// as javascript: or blob: are rejected before they reach a media element.
+function normalizeMediaSrc(src, type = 'image'){
   const s = String(src || '').trim();
   if(!s) return '';
-  if(/^data:image\//i.test(s)) return s;
+  if(type === 'image' && /^data:image\//i.test(s)) return s;
   if(/^https?:\/\//i.test(s)) return s;
   if(/^[a-z][a-z0-9+.-]*:/i.test(s)) return ''; // any other explicit scheme
   return s; // relative path, e.g. figures/plate-01.png
 }
 function normalizeMediaItem(raw, fallbackAlt = ''){
   if(!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
-  const src = normalizeMediaSrc(raw.src || raw.url || '');
+  const type = raw.type === 'video' ? 'video' : 'image';
+  const src = normalizeMediaSrc(raw.src || raw.url || '', type);
   if(!src) return null;
   const caption = typeof raw.caption === 'string' ? raw.caption.trim().slice(0, 240) : '';
   const altText = typeof raw.alt === 'string' ? raw.alt.trim() : '';
   const alt = (altText || caption || fallbackAlt || '').slice(0, 240);
+  const playback = type === 'video' && ['range', 'once', 'loop', 'playlist'].includes(raw.playback) ? raw.playback : 'range';
   return {
-    id: typeof raw.id === 'string' && raw.id ? raw.id : uid('fig'),
-    src, alt, caption
+    id: typeof raw.id === 'string' && raw.id ? raw.id : uid(type === 'video' ? 'vid' : 'fig'),
+    type, src, alt, caption, ...(type === 'video' ? { playback } : {})
   };
 }
 function normalizeMediaList(list, fallbackAlt = ''){
@@ -811,10 +857,10 @@ function normalizeMediaList(list, fallbackAlt = ''){
     .map(item => normalizeMediaItem(item, fallbackAlt))
     .filter(Boolean);
 }
-// A mark with figures is a media anchor, not a highlighted/digest mark. It
-// still participates in figure positioning, but it is not painted and is not
+// A mark with media is a media anchor, not a highlighted/digest mark. It
+// still participates in media positioning, but it is not painted and is not
 // included when turning marks into a practice digest.
-function markHasFigures(mark){
+function markHasMedia(mark){
   return !!(mark && Array.isArray(mark.media) && mark.media.length);
 }
 
@@ -892,11 +938,104 @@ const BADGE_MILESTONES = [
   { id:'frontier-1', label:'First archive gap', metric:'frontierFragments', target:1 },
   { id:'frontier-4', label:'Four first traces', metric:'frontierFragments', target:4 },
   { id:'frontier-12', label:'Scarce trail', metric:'frontierFragments', target:12 },
-  { id:'frontier-30', label:'Last scraps', metric:'frontierFragments', target:30 }
+  { id:'frontier-30', label:'Last scraps', metric:'frontierFragments', target:30 },
+  { id:'stroke-frontier-1', label:'First stroke report', metric:'firstStrokeClaims', target:1 },
+  { id:'stroke-frontier-10', label:'Stroke cartographer', metric:'firstStrokeClaims', target:10 },
+  { id:'stroke-frontier-50', label:'Glyph pioneer', metric:'firstStrokeClaims', target:50 }
 ];
 const BADGE_CHALLENGE_LIMIT = 32;
 const LESSON_FRAGMENT_COUNT = 4;
 const BADGE_TRACKED_CHARACTERS = new Set(BADGE_CHARACTER_GROUPS.flatMap(group => Array.from(group.characters)));
+const ACCENT_TRAIL_CHARACTERS = new Set(BADGE_CHARACTER_GROUPS
+  .filter(group => ['french-accents', 'german-umlauts', 'latin-e-macron', 'tilde-letters'].includes(group.id))
+  .flatMap(group => Array.from(group.characters)));
+function buildCommunityStrokeInsights(peers){
+  const safePeers = Array.isArray(peers) ? peers : [];
+  const profileStats = new Map();
+  const firstByTarget = new Map();
+  const commonMisses = new Map();
+  const accentProfiles = new Map(Array.from(ACCENT_TRAIL_CHARACTERS, character => [character, new Set()]));
+  let reportingProfiles = 0;
+  let totalAttempts = 0;
+
+  safePeers.forEach(peer => {
+    if(!isRecord(peer) || typeof peer.userId !== 'string' || !peer.userId.trim()) return;
+    const userId = peer.userId.trim();
+    const stats = { firstStrokeClaims:0, accentGlyphs:0, hasStrokeReports:false };
+    profileStats.set(userId, stats);
+    const reports = normalizeStrokeReports(peer.strokeReports);
+    if(!reports) return;
+    const exactAccents = new Set();
+    Object.entries(reports.lessons).forEach(([lessonId, lesson]) => {
+      Object.entries(lesson.characters).forEach(([character, report]) => {
+        if(report.attempts > 0){
+          stats.hasStrokeReports = true;
+          totalAttempts = Math.min(Number.MAX_SAFE_INTEGER, totalAttempts + report.attempts);
+        }
+        const reportedAt = parseArchiveTimestamp(report.firstAt);
+        if(reportedAt !== null){
+          const targetKey = JSON.stringify([lessonId, character]);
+          const current = firstByTarget.get(targetKey);
+          if(!current || reportedAt < current.reportedAt){
+            firstByTarget.set(targetKey, { lessonId, character, firstAt:report.firstAt, reportedAt, userIds:[userId] });
+          }else if(reportedAt === current.reportedAt && !current.userIds.includes(userId)){
+            current.userIds.push(userId);
+          }
+        }
+        if(ACCENT_TRAIL_CHARACTERS.has(character) && report.attempts > report.misses){
+          exactAccents.add(character);
+          accentProfiles.get(character).add(userId);
+        }
+        if(report.misses > 0){
+          const total = commonMisses.get(character) || {
+            misses:0, mistakeWeight:0, profiles:new Set(), lessons:new Set()
+          };
+          total.misses = Math.min(Number.MAX_SAFE_INTEGER, total.misses + report.misses);
+          total.mistakeWeight += report.mistakeWeight;
+          total.profiles.add(userId);
+          total.lessons.add(lessonId);
+          commonMisses.set(character, total);
+        }
+      });
+    });
+    stats.accentGlyphs = exactAccents.size;
+    if(stats.hasStrokeReports) reportingProfiles++;
+  });
+
+  const firstReports = Array.from(firstByTarget.values())
+    .sort((a, b) => a.reportedAt - b.reportedAt || a.lessonId.localeCompare(b.lessonId) || a.character.localeCompare(b.character));
+  firstReports.forEach(report => report.userIds.forEach(userId => {
+    const stats = profileStats.get(userId);
+    if(stats) stats.firstStrokeClaims++;
+  }));
+  const missLeaders = Array.from(commonMisses.entries())
+    .map(([character, value]) => ({
+      character,
+      misses:value.misses,
+      mistakeWeight:value.mistakeWeight,
+      profileCount:value.profiles.size,
+      lessonCount:value.lessons.size
+    }))
+    .sort((a, b) => b.mistakeWeight - a.mistakeWeight || b.misses - a.misses || a.character.localeCompare(b.character))
+    .slice(0, 6);
+  const accentTrail = Array.from(accentProfiles, ([character, users]) => ({ character, profileCount:users.size }));
+  const accentCollectors = Array.from(profileStats.entries())
+    .map(([userId, stats]) => ({ userId, glyphs:stats.accentGlyphs }))
+    .filter(profile => profile.glyphs > 0)
+    .sort((a, b) => b.glyphs - a.glyphs || a.userId.localeCompare(b.userId));
+
+  return {
+    profileStats,
+    reportingProfiles,
+    totalAttempts,
+    firstReports,
+    totalFirstStrokeClaims:Array.from(profileStats.values()).reduce((total, stats) => total + stats.firstStrokeClaims, 0),
+    missLeaders,
+    accentTrail,
+    discoveredAccentGlyphs:accentTrail.filter(glyph => glyph.profileCount > 0).length,
+    accentCollectors
+  };
+}
 function normalizeFragmentCoverage(raw){
   if(!isRecord(raw) || raw.version !== 1 || !isRecord(raw.lessons)) return null;
   const lessons = Object.create(null);
@@ -921,6 +1060,77 @@ function mergeFragmentCoverage(previous, incoming){
       : { ...next };
   });
   return existing;
+}
+function normalizeStrokeReports(raw){
+  if(!isRecord(raw) || raw.version !== 1 || !isRecord(raw.lessons)) return null;
+  const lessons = Object.create(null);
+  Object.entries(raw.lessons).slice(0, 2000).forEach(([lessonId, value]) => {
+    if(typeof lessonId !== 'string' || !lessonId || lessonId.length > 256 || !isRecord(value) || !isRecord(value.characters)) return;
+    const characters = Object.create(null);
+    Object.entries(value.characters).slice(0, 512).forEach(([rawCharacter, report]) => {
+      const character = String(rawCharacter).normalize('NFC');
+      if(Array.from(character).length !== 1 || !isRecord(report)) return;
+      const attempts = Number.isSafeInteger(report.attempts) && report.attempts > 0 ? report.attempts : 0;
+      const misses = Number.isSafeInteger(report.misses) && report.misses > 0 ? Math.min(attempts, report.misses) : 0;
+      const mistakeWeight = finiteStat(report.mistakeWeight);
+      const firstAt = typeof report.firstAt === 'string' && parseArchiveTimestamp(report.firstAt) !== null
+        ? report.firstAt
+        : null;
+      if(attempts || firstAt){
+        characters[character] = {
+          ...(firstAt ? { firstAt } : {}),
+          attempts,
+          misses,
+          mistakeWeight:mistakeWeight === null ? misses : clamp(mistakeWeight, 0, attempts)
+        };
+      }
+    });
+    if(Object.keys(characters).length) lessons[lessonId] = { characters };
+  });
+  return { version:1, lessons };
+}
+function mergeStrokeReports(previous, incoming){
+  const existing = normalizeStrokeReports(previous) || { version:1, lessons:Object.create(null) };
+  const added = normalizeStrokeReports(incoming) || { version:1, lessons:Object.create(null) };
+  Object.entries(added.lessons).forEach(([lessonId, nextLesson]) => {
+    const currentLesson = existing.lessons[lessonId] || { characters:Object.create(null) };
+    Object.entries(nextLesson.characters).forEach(([character, next]) => {
+      const current = currentLesson.characters[character];
+      const dates = [current && current.firstAt, next.firstAt].filter(Boolean);
+      const firstAt = dates.reduce((earliest, date) =>
+        earliest === null || parseArchiveTimestamp(date) < parseArchiveTimestamp(earliest) ? date : earliest,
+      null);
+      currentLesson.characters[character] = {
+        ...(firstAt ? { firstAt } : {}),
+        attempts:Math.max(current ? current.attempts : 0, next.attempts),
+        misses:Math.max(current ? current.misses : 0, next.misses),
+        mistakeWeight:Math.max(current ? current.mistakeWeight : 0, next.mistakeWeight)
+      };
+    });
+    existing.lessons[lessonId] = currentLesson;
+  });
+  return existing;
+}
+function normalizeStrokeClaims(raw){
+  const claims = Object.create(null);
+  if(!isRecord(raw)) return claims;
+  Object.entries(raw).slice(0, 2000).forEach(([lessonId, characters]) => {
+    if(typeof lessonId !== 'string' || !lessonId || lessonId.length > 256) return;
+    const values = Array.isArray(characters) ? characters : isRecord(characters)
+      ? Object.entries(characters).filter(([, claimed]) => claimed === true).map(([character]) => character)
+      : [];
+    const unique = Array.from(new Set(values.map(value => String(value).normalize('NFC'))))
+      .filter(character => Array.from(character).length === 1).slice(0, 512);
+    if(unique.length) claims[lessonId] = unique;
+  });
+  return claims;
+}
+function mergeStrokeClaims(previous, incoming){
+  const merged = normalizeStrokeClaims(previous);
+  Object.entries(normalizeStrokeClaims(incoming)).forEach(([lessonId, characters]) => {
+    merged[lessonId] = Array.from(new Set([...(merged[lessonId] || []), ...characters])).slice(0, 512);
+  });
+  return merged;
 }
 function fragmentCoverageForProgress(progress){
   const normalized = normalizeBadgeProgress(progress);
@@ -982,8 +1192,11 @@ function normalizeBadgeProgress(raw){
   };
   const { masks:visitedFragments, counts:fragmentCounts } = normalizeMasks(value.visitedFragments, value.fragmentCounts);
   const { masks:frontierClaims, counts:frontierCounts } = normalizeMasks(value.frontierClaims, value.frontierCounts);
+  const strokeReports = normalizeStrokeReports(value.strokeReports) || { version:1, lessons:Object.create(null) };
+  const strokeClaims = normalizeStrokeClaims(value.strokeClaims);
   const fragmentEntries = Object.entries(visitedFragments);
   const frontierEntries = Object.entries(frontierClaims);
+  const firstStrokeClaims = Object.values(strokeClaims).reduce((total, characters) => total + characters.length, 0);
   return {
     version:1,
     correctCharacters:counter(value.correctCharacters),
@@ -996,6 +1209,9 @@ function normalizeBadgeProgress(raw){
     fragmentCounts,
     frontierClaims,
     frontierCounts,
+    strokeReports,
+    strokeClaims,
+    firstStrokeClaims,
     fragmentsVisited:fragmentEntries.reduce((total, [lessonId, mask]) => total + countVisitedFragments(mask, fragmentCounts[lessonId]), 0),
     fullyExploredLessons:fragmentEntries.filter(([lessonId, mask]) => mask === (1 << fragmentCounts[lessonId]) - 1).length,
     frontierFragments:frontierEntries.reduce((total, [lessonId, mask]) => total + countVisitedFragments(mask, frontierCounts[lessonId]), 0),
@@ -1034,6 +1250,8 @@ function badgeDefinitions(progress){
               ? `Visit every available fragment in ${milestone.target.toLocaleString()} lesson${milestone.target === 1 ? '' : 's'}.`
               : milestone.metric === 'frontierFragments'
                 ? `Be the first recorded profile in this archive snapshot to reach ${milestone.target.toLocaleString()} lesson range${milestone.target === 1 ? '' : 's'}; missing reports can make a range look unclaimed.`
+                : milestone.metric === 'firstStrokeClaims'
+                  ? `Be the first profile in the available archive snapshot to report ${milestone.target.toLocaleString()} target stroke${milestone.target === 1 ? '' : 's'} in a lesson; this is not a live claim.`
                 : `Reach ${milestone.target.toLocaleString()} ${milestone.metric === 'completedRuns' ? 'completed lessons' : milestone.metric === 'longestCleanStreak' ? 'consecutive error-free keystrokes' : 'correct keystrokes'}.`
     }));
   const paceBadges = milestones.filter(badge => badge.metric === 'targetPaceReached' || badge.metric === 'greatPaceReached');
@@ -1074,6 +1292,8 @@ function mergeBadgeProgress(previous, incoming){
   };
   mergeMasks(merged.visitedFragments, merged.fragmentCounts, added.visitedFragments, added.fragmentCounts);
   mergeMasks(merged.frontierClaims, merged.frontierCounts, added.frontierClaims, added.frontierCounts);
+  merged.strokeReports = mergeStrokeReports(merged.strokeReports, added.strokeReports);
+  merged.strokeClaims = mergeStrokeClaims(merged.strokeClaims, added.strokeClaims);
   merged.challengeCharacters = added.challengeCharacters || merged.challengeCharacters;
   merged.characters = { ...merged.characters, ...added.characters };
   merged.historyImported = merged.historyImported || added.historyImported;
@@ -1117,6 +1337,33 @@ const Storage = {
         if(legacyVisits !== null) sessionStorage.setItem(SESSION_VISITS_KEY, legacyVisits);
       }
     }catch(e){ /* sessionStorage may be unavailable in private or embedded contexts */ }
+  },
+  clearLocalData(){
+    const legacyKeys = new Set();
+    Object.keys(this).filter(name => name.endsWith('_KEY')).forEach(name => {
+      ['studyping', 'typingStudio'].forEach(prefix => {
+        legacyKeys.add(this[name].replace(/^pomoudying\./, `${prefix}.`));
+      });
+    });
+    legacyKeys.add(LEGACY_SESSION_VISITS_KEY);
+    legacyKeys.add(LEGACY_SESSION_VISITS_KEY.replace(/^typingStudio\./, 'studyping.'));
+    let cleared = true;
+    try{
+      const keys = Array.from({ length:localStorage.length }, (_, index) => localStorage.key(index))
+        .filter(key => key && (key.startsWith('pomoudying.') || legacyKeys.has(key)));
+      keys.forEach(key => localStorage.removeItem(key));
+    }catch(e){
+      console.warn('Pomoudying: could not clear all local data', e);
+      cleared = false;
+    }
+    try{
+      const keys = Array.from({ length:sessionStorage.length }, (_, index) => sessionStorage.key(index))
+        .filter(key => key && (key.startsWith('pomoudying.') || legacyKeys.has(key)));
+      keys.forEach(key => sessionStorage.removeItem(key));
+    }catch(e){
+      console.warn('Pomoudying: could not clear all session data', e);
+    }
+    return cleared;
   },
   loadLessons(){ try{ const raw = localStorage.getItem(this.LESSONS_KEY); return raw ? JSON.parse(raw) : []; }catch(e){ console.warn('Pomoudying: could not read custom lessons', e); return []; } },
   saveLessons(list){ try{ localStorage.setItem(this.LESSONS_KEY, JSON.stringify(list)); }catch(e){ console.warn('Pomoudying: could not save custom lessons', e); } },
@@ -1390,6 +1637,7 @@ class TypingEngine extends EventTarget{
     this.pausedDuration = 0;
     this.keystrokes = 0;
     this.correctKeystrokes = 0;
+    this.weightedCorrectKeystrokes = 0;
     this.currentCleanStreak = 0;
     this.longestCleanStreak = 0;
     this.errorEvents = 0;
@@ -1399,6 +1647,7 @@ class TypingEngine extends EventTarget{
     this.lastCheckpointWords = 0;
     this.lastCheckpointTime = null;
     this.lastCheckpointChars = 0;
+    this.lastCheckpointWeightedCorrect = 0;
     this.lastCheckpointPausedDuration = 0;
   }
   start(){
@@ -1426,9 +1675,11 @@ class TypingEngine extends EventTarget{
     if(this.finished || this.pos >= this.text.length) return;
     this.start();
     const expected = this.text[this.pos];
-    const correct = ch === expected;
+    const quality = strokeQuality(expected, ch);
+    const correct = quality === 1;
     const index = this.pos;
     this.keystrokes++;
+    this.weightedCorrectKeystrokes += quality;
     if(correct){
       this.correctKeystrokes++;
       this.currentCleanStreak++;
@@ -1438,9 +1689,9 @@ class TypingEngine extends EventTarget{
       this.currentCleanStreak = 0;
     }
     this.pos++;
-    this.dispatchEvent(new CustomEvent('keystroke', { detail:{ index, correct, char:ch } }));
-    if(!correct){
-      this.dispatchEvent(new CustomEvent('error', { detail:{ index, expected, actual:ch } }));
+    this.dispatchEvent(new CustomEvent('keystroke', { detail:{ index, correct, quality, expected, char:ch } }));
+    if(quality < 1){
+      this.dispatchEvent(new CustomEvent('error', { detail:{ index, expected, actual:ch, quality } }));
     }
     if(expected === ' ' || this.pos >= this.text.length){
       this.wordsCompleted++;
@@ -1470,11 +1721,12 @@ class TypingEngine extends EventTarget{
       // Time spent paused since the last checkpoint must not drag this segment's speed down.
       const pausedSince = this.pausedDuration - this.lastCheckpointPausedDuration;
       const elapsedMin = Math.max(0, now - this.lastCheckpointTime - pausedSince) / 60000;
-      const charsSince = this.pos - this.lastCheckpointChars;
+      const charsSince = this.weightedCorrectKeystrokes - this.lastCheckpointWeightedCorrect;
       const wpm = elapsedMin > 0 ? Math.round((charsSince/5)/elapsedMin) : 0;
       this.lastCheckpointWords = this.wordsCompleted;
       this.lastCheckpointTime = now;
       this.lastCheckpointChars = this.pos;
+      this.lastCheckpointWeightedCorrect = this.weightedCorrectKeystrokes;
       this.lastCheckpointPausedDuration = this.pausedDuration;
       this.dispatchEvent(new CustomEvent('checkpoint', { detail:{ wpm, charIndex:this.pos-1 } }));
     }
@@ -1488,6 +1740,7 @@ class TypingEngine extends EventTarget{
     this.wordsCompleted = (text.slice(0, this.pos).match(/ /g) || []).length;
     this.lastCheckpointWords = Math.min(this.lastCheckpointWords, this.wordsCompleted);
     this.lastCheckpointChars = Math.min(this.lastCheckpointChars, this.pos);
+    this.lastCheckpointWeightedCorrect = Math.min(this.lastCheckpointWeightedCorrect, this.weightedCorrectKeystrokes);
   }
   _finish(){
     this.finished = true;
@@ -1495,13 +1748,23 @@ class TypingEngine extends EventTarget{
     this.dispatchEvent(new CustomEvent('complete', { detail:this.getStats() }));
   }
   getStats(){
-    if(this.startTime === null) return { wpm:0, accuracy:100, elapsedMs:0, keystrokes:0, errors:0, backspaces:0 };
+    if(this.startTime === null){
+      return {
+        wpm:0, accuracy:100, elapsedMs:0, keystrokes:0,
+        correctKeystrokes:0, weightedCorrectKeystrokes:0, errors:0, backspaces:0
+      };
+    }
     const now = this.finished ? this.endTime : (this.pausedAt !== null ? this.pausedAt : performance.now());
     const elapsedMs = Math.max(0, now - this.startTime - this.pausedDuration);
     const minutes = elapsedMs/60000;
-    const wpm = minutes > 0 ? Math.round((this.correctKeystrokes/5)/minutes) : 0;
-    const accuracy = this.keystrokes > 0 ? Math.round((this.correctKeystrokes/this.keystrokes)*100) : 100;
-    return { wpm, accuracy, elapsedMs, keystrokes:this.keystrokes, errors:this.errorEvents, backspaces:this.backspaces };
+    const wpm = minutes > 0 ? Math.round((this.weightedCorrectKeystrokes/5)/minutes) : 0;
+    const accuracy = this.keystrokes > 0 ? Math.round((this.weightedCorrectKeystrokes/this.keystrokes)*100) : 100;
+    return {
+      wpm, accuracy, elapsedMs, keystrokes:this.keystrokes,
+      correctKeystrokes:this.correctKeystrokes,
+      weightedCorrectKeystrokes:this.weightedCorrectKeystrokes,
+      errors:this.errorEvents, backspaces:this.backspaces
+    };
   }
 }
 
@@ -1601,7 +1864,7 @@ class TextView{
   setCharState(idx, state){
     const el = this.charEls[idx];
     if(!el) return;
-    el.classList.remove('correct','incorrect');
+    el.classList.remove('correct','partial','incorrect');
     if(state) el.classList.add(state);
   }
   setDeletePreviews(ranges){
@@ -1628,8 +1891,8 @@ class TextView{
     let hasError = false, allDone = true;
     for(let i=s;i<=e;i++){
       const el = this.charEls[i];
-      if(el.classList.contains('incorrect')) hasError = true;
-      if(!el.classList.contains('correct') && !el.classList.contains('incorrect')) allDone = false;
+      if(el.classList.contains('incorrect') || el.classList.contains('partial')) hasError = true;
+      if(!el.classList.contains('correct') && !el.classList.contains('partial') && !el.classList.contains('incorrect')) allDone = false;
     }
     const wordEl = this.wordEls[wIdx];
     wordEl.classList.toggle('word-error', hasError && allDone);
@@ -1700,7 +1963,9 @@ class TextView{
     const states = [];
     for(let i = 0; i < upto; i++){
       const el = this.charEls[i];
-      states.push(!el ? null : el.classList.contains('correct') ? 'correct' : el.classList.contains('incorrect') ? 'incorrect' : null);
+      states.push(!el ? null : el.classList.contains('correct') ? 'correct'
+        : el.classList.contains('partial') ? 'partial'
+          : el.classList.contains('incorrect') ? 'incorrect' : null);
     }
     return { states, badges: this.badgeData.filter(b => b.charIndex < upto).map(b => ({ ...b })) };
   }
@@ -1770,7 +2035,7 @@ class TextView{
       if(el){ el.classList.add('composing'); this.composingEl = el; }
     }
   }
-  strike(idx, correct, typedChar){
+  strike(idx, correct, typedChar, quality = correct ? 1 : 0){
     // The "stamp": a big, blurred copy of the glyph falls onto its slot — scale
     // 2.6 -> 1 with a tiny squash on impact — while its drop-shadow tightens from
     // far/soft to nothing. It's an overlay ghost (not a transform on the real
@@ -1792,7 +2057,7 @@ class TextView{
     const cr = c.getBoundingClientRect();
     const r = el.getBoundingClientRect();
     const ghost = document.createElement('span');
-    ghost.className = 'strike-ghost ' + (correct ? 'correct' : 'incorrect');
+    ghost.className = 'strike-ghost ' + (correct ? 'correct' : quality > 0 ? 'partial' : 'incorrect');
     ghost.textContent = typedChar === '\t' ? '⇥' : typedChar === '\n' ? '↵' : typedChar;
     ghost.style.left = (r.left - cr.left + c.scrollLeft) + 'px';
     ghost.style.top = (r.top - cr.top + c.scrollTop) + 'px';
@@ -1802,7 +2067,7 @@ class TextView{
     c.appendChild(ghost);
     el.classList.add('landing'); // hide the real glyph until the ghost has landed on it
     const sh = (getComputedStyle(c).getPropertyValue('--strike-shadow') || '').trim() || 'rgba(0,0,0,.35)';
-    const tilt = correct ? 0 : -12; // a miss lands crooked
+    const tilt = correct ? 0 : quality > 0 ? -6 : -12; // a miss lands crooked
     const grayTheme = document.documentElement.dataset.theme === 'gray';
     const frames = grayTheme ? [
       { offset:0, opacity:0, transform:'translateY(-.08em) scaleY(.88)', textShadow:`0 .08em 0 ${sh}`, easing:'ease-out' },
@@ -2006,13 +2271,13 @@ class KeyboardView{
     if(this.nextShiftEl) this.nextShiftEl.classList.remove('next-shift');
     this.nextEl = null; this.nextShiftEl = null;
   }
-  flashPressed(ch, correct){
+  flashPressed(ch, correct, quality = correct ? 1 : 0){
     const r = this.resolve(ch, 'base');
     if(!r || !r.el) return;
     const el = r.el;
     el.classList.add('pressed');
-    if(!correct) el.classList.add('error-press');
-    setTimeout(()=>{ el.classList.remove('pressed','error-press'); }, 110);
+    if(!correct) el.classList.add(quality > 0 ? 'partial-press' : 'error-press');
+    setTimeout(()=>{ el.classList.remove('pressed','partial-press','error-press'); }, 110);
   }
 }
 
@@ -2101,6 +2366,7 @@ const App = {
   staticPackCourses: [], // courses fetched from ./lessons/*.json — see fetchStaticPacks()
   staticPackMarks: [],   // default marks fetched from the same static lesson directory
   staticPeerStats: [],   // stats snapshots discovered alongside static lessons
+  strokeAtlasCache: null,
   communityPeers: [],
   communityLeaderboardMetric: 'wpm',
   state: 'idle', // idle | ready | running | paused | finished
@@ -2127,10 +2393,11 @@ const App = {
   maskMiss: new Map(),  // masked index -> wrong guesses so far
   hinted: new Set(),    // masked indexes showing a faint hint
   masksOn: true,        // pref: actually hide masked passages
-  figuresOn: true,      // pref: show the floating figure deck
-  mediaDeckSlides: [],  // figures active at the current caret position
+  figuresOn: true,      // legacy pref: show the floating media deck
+  mediaDeckSlides: [],  // media active at the current caret position or held by a video cue
   mediaDeckIndex: 0,
   mediaDeckKey: '',
+  mediaDeckHeldMarkId: null,
   mediaDeckHideTimer: null,
   mediaDeckCollapsed: false,
   figureFocusActive: false, // stage moved to the PiP and figure deck moved to the main stage
@@ -2225,6 +2492,7 @@ const App = {
       lessonBestWpm: qs('#lessonBestWpm'), lessonBestAccuracy: qs('#lessonBestAccuracy'),
       lessonCompletedRuns: qs('#lessonCompletedRuns'), lessonStatsEmpty: qs('#lessonStatsEmpty'),
       lessonTitle: qs('#lessonTitle'), courseTag: qs('#courseTag'), lessonGoal: qs('#lessonGoal'),
+      copyLessonTextBtn: qs('#copyLessonTextBtn'),
       escapeSwitch: qs('#escapeSwitch'),
       globalStats: qs('#globalStats'), globalWpm: qs('#gStatWpm'), globalAcc: qs('#gStatAcc'), globalRuns: qs('#gStatRuns'),
       badgeCount: qs('#badgeCount'), badgeList: qs('#badgeList'), badgeCurrentStreak:qs('#badgeCurrentStreak'),
@@ -2233,9 +2501,14 @@ const App = {
       badgeFragmentCount:qs('#badgeFragmentCount'), badgeUnvisitedFragments:qs('#badgeUnvisitedFragments'),
       badgeFragmentTrack:qs('#badgeFragmentTrack'), badgeFragmentFill:qs('#badgeFragmentFill'),
       badgePersonalFragmentCount:qs('#badgePersonalFragmentCount'), badgeFrontierCount:qs('#badgeFrontierCount'),
+      badgeStrokeClaimCount:qs('#badgeStrokeClaimCount'),
+      badgeAccentCount:qs('#badgeAccentCount'), badgeAccentTrack:qs('#badgeAccentTrack'),
+      badgeAccentFill:qs('#badgeAccentFill'), badgeAccentGlyphs:qs('#badgeAccentGlyphs'),
+      badgeStrokeProfiles:qs('#badgeStrokeProfiles'), badgeStrokeList:qs('#badgeStrokeList'),
       userIdCopyBtn: qs('#userIdCopyBtn'), userIdValue: qs('#userIdValue'), userIdRegenerateBtn: qs('#userIdRegenerateBtn'),
       lessonProgress: qs('#lessonProgress'), lessonProgressFill: qs('#lessonProgressFill'), lessonProgressPct: qs('#lessonProgressPct'),
       soundBtn: qs('#soundBtn'), themeBtn: qs('#themeBtn'),
+      resetLocalDataToolBtn: qs('#resetLocalDataToolBtn'),
       restartBtn: qs('#restartBtn'), typeBtn: qs('#typeBtn'),
       textDisplay: qs('#textDisplay'), caret: qs('#caret'), startCue: qs('#startCue'), startCueText: qs('#startCueText'),
       captureInput: qs('#captureInput'),
@@ -2250,12 +2523,13 @@ const App = {
       mediaDeck: qs('#mediaDeck'), mediaDeckCount: qs('#mediaDeckCount'),
       mediaDeckPrev: qs('#mediaDeckPrev'), mediaDeckNext: qs('#mediaDeckNext'),
       mediaDeckCollapse: qs('#mediaDeckCollapse'), mediaDeckBody: qs('#mediaDeckBody'),
-      mediaDeckImage: qs('#mediaDeckImage'), mediaDeckCaption: qs('#mediaDeckCaption'),
+      mediaDeckImage: qs('#mediaDeckImage'), mediaDeckVideo: qs('#mediaDeckVideo'), mediaDeckCaption: qs('#mediaDeckCaption'),
       mediaDeckFallback: qs('#mediaDeckFallback'),
       mediaScrim: qs('#mediaScrim'), mediaCloseBtn: qs('#mediaCloseBtn'), mediaDone: qs('#mediaDone'),
       mediaMarkText: qs('#mediaMarkText'), mediaList: qs('#mediaList'), mediaForm: qs('#mediaForm'),
-      mediaUrl: qs('#mediaUrl'), mediaCaption: qs('#mediaCaption'), mediaAlt: qs('#mediaAlt'),
-      mediaFile: qs('#mediaFile'), mediaHint: qs('#mediaHint'),
+      mediaType: qs('#mediaType'), mediaUrlLabel: qs('#mediaUrlLabel'), mediaUrl: qs('#mediaUrl'),
+      mediaCaption: qs('#mediaCaption'), mediaAlt: qs('#mediaAlt'), mediaFile: qs('#mediaFile'),
+      mediaFileField: qs('#mediaFileField'), mediaHint: qs('#mediaHint'),
       editPill: qs('#editPill'),
       statWpm: qs('#statWpm'), statAcc: qs('#statAcc'), statTime: qs('#statTime'), statErrors: qs('#statErrors'), statPosition: qs('#statPosition'),
       statModeSplit: qs('#statModeSplit'), statRemaining: qs('#statRemaining'),
@@ -2265,6 +2539,7 @@ const App = {
       actionModalScrim: qs('#actionModalScrim'), actionModalTitle: qs('#actionModalTitle'), actionModalMessage: qs('#actionModalMessage'),
       actionModalField: qs('#actionModalField'), actionModalLabel: qs('#actionModalLabel'), actionModalInput: qs('#actionModalInput'),
       actionModalClose: qs('#actionModalClose'), actionModalCancel: qs('#actionModalCancel'), actionModalConfirm: qs('#actionModalConfirm'),
+      resetLocalDataBtn: qs('#resetLocalDataBtn'),
       lfTitle: qs('#lfTitle'), lfCourse: qs('#lfCourse'), lfOrder: qs('#lfOrder'), lfText: qs('#lfText'), lfWpm: qs('#lfWpm'), lfAcc: qs('#lfAcc'), lfCancel: qs('#lfCancel'),
       courseNames: qs('#courseNames'),
       completeOverlay: qs('#completeOverlay'), completeLessonTitle: qs('#completeLessonTitle'),
@@ -2277,6 +2552,7 @@ const App = {
       selectAllLessonsBtn: qs('#selectAllLessonsBtn'), lessonExportJsonBtn: qs('#lessonExportJsonBtn'),
       lessonExportMarkdownBtn: qs('#lessonExportMarkdownBtn'),
       exportStatsBtn: qs('#exportStatsBtn'),
+      exportAllStatsBtn: qs('#exportAllStatsBtn'),
       exportSessionLessonsBtn: qs('#exportSessionLessonsBtn'),
       importOtherStatsBtn: qs('#importOtherStatsBtn'), importOtherStatsFileInput: qs('#importOtherStatsFileInput'),
       communityDashboardBtn: qs('#communityDashboardBtn'), communityDashboard: qs('#communityDashboard'),
@@ -2292,6 +2568,14 @@ const App = {
       communityDashboardCourses: qs('#communityDashboardCourses'),
       communityDashboardLessons: qs('#communityDashboardLessons'),
       communityFossilCount: qs('#communityFossilCount'),
+      communityStrokeProfiles:qs('#communityStrokeProfiles'),
+      communityFirstStrokeList:qs('#communityFirstStrokeList'),
+      communityStrokeMisses:qs('#communityStrokeMisses'),
+      communityAccentSummary:qs('#communityAccentSummary'),
+      communityAccentTrack:qs('#communityAccentTrack'),
+      communityAccentFill:qs('#communityAccentFill'),
+      communityAccentGlyphs:qs('#communityAccentGlyphs'),
+      communityAccentLeader:qs('#communityAccentLeader'),
       communityRankTabs: qs('.community-rank-tabs'),
       importLessonsBtn: qs('#importLessonsBtn'), importFileInput: qs('#importFileInput'),
       importConflictScrim: qs('#importConflictScrim'), importConflictIntro: qs('#importConflictIntro'),
@@ -2361,6 +2645,8 @@ const App = {
     // leave Firefox showing the built-in courses if the network is a little
     // slower than the old startup timeout.
     await this.fetchStaticPacks();
+    this.strokeAtlasCache = null;
+    this.updateStrokeSignals();
 
     const defaultPackLesson = this.findLesson(DEFAULT_LESSON_ID);
     const startId = prefs.lastLessonId;
@@ -2381,7 +2667,7 @@ const App = {
     }
     this.renderSidebar();
     if(toLoad) this.loadLesson(toLoad.lesson, toLoad.courseTitle);
-    if(this.staticPackMarks.length) this.importMarks(this.staticPackMarks, { fresh:false });
+    if(this.staticPackMarks.length) this.importMarks(this.staticPackMarks, { fresh:false, updateExisting:true });
   },
 
   /* ----- static lesson packs (git-managed files under ./lessons/) -----
@@ -2407,7 +2693,10 @@ const App = {
           const r = await fetch(packUrl, { cache:'no-store' });
           if(!r.ok) throw new Error(`request failed (${r.status})`);
           if(/\.(?:md|txt)$/i.test(name)){
-            const lesson = parseMarkdownLessonFile(await r.text(), name);
+            const source = await r.text();
+            const bundle = parseMarkdownLessonBundle(source, name);
+            if(bundle) return { lessons:bundle.lessons, marks:bundle.marks };
+            const lesson = parseMarkdownLessonFile(source, name);
             if(metadata){
               if(typeof metadata.id === 'string' && metadata.id.trim()) lesson.id = metadata.id.trim();
               if(typeof metadata.title === 'string' && metadata.title.trim()) lesson.title = metadata.title.trim();
@@ -2427,6 +2716,13 @@ const App = {
             return { course:lesson.course, courseId, order:lesson.courseOrder, lessons:[lesson] };
           }
           const pack = await r.json();
+          if(isRecord(pack) && pack.format === PEER_STATS_ARCHIVE_FORMAT){
+            const { records, warnings } = normalizePeerStatsArchive(pack);
+            warnings.forEach(warning => {
+              console.info(`Pomoudying: skipped malformed stats sections in record ${warning.index} of "${name}": ${warning.sections.join(', ')}`);
+            });
+            return { peerStats:records };
+          }
           const isStatsExport = isRecord(pack) && (
             (typeof pack.format === 'string' &&
               (pack.format.startsWith('pomoudying-user-stats.') ||
@@ -2440,7 +2736,7 @@ const App = {
               if(warnings.length){
                 console.info(`Pomoudying: skipped malformed stats sections in "${name}": ${warnings.join(', ')}`);
               }
-              return { peerStats:{ ...record, archiveFile:name } };
+              return { peerStats:[{ ...record, archiveFile:name }] };
             }catch(e){
               console.warn(`Pomoudying: unable to load stats archive "${name}" —`, e.message);
               return null;
@@ -2480,8 +2776,8 @@ const App = {
         .filter(p => p && Array.isArray(p.marks))
         .flatMap(p => p.marks);
       this.staticPeerStats = packs
-        .filter(p => p && isRecord(p.peerStats))
-        .map(p => p.peerStats);
+        .filter(p => p && Array.isArray(p.peerStats))
+        .flatMap(p => p.peerStats);
     }catch(e){
       this.staticPackCourses = [];
       this.staticPeerStats = [];
@@ -3251,17 +3547,18 @@ const App = {
     this.updateOverlay();
     this.updateStats();
     this.startTicker();
+    this.syncMediaDeck(true);
   },
   onKeystroke(e){
-    const { index, correct, char } = e.detail;
-    this.recordBadgeKeystroke(char, correct);
+    const { index, correct, quality, expected, char } = e.detail;
+    this.recordBadgeKeystroke(char, correct, expected, quality);
     this.lastKeyAt = performance.now();
-    this.textView.setCharState(index, correct ? 'correct' : 'incorrect');
+    this.textView.setCharState(index, correct ? 'correct' : quality > 0 ? 'partial' : 'incorrect');
     this.textView.moveCaret(this.engine.pos);
     this.updateTypingPosition();
-    this.textView.strike(index, correct, char);
+    this.textView.strike(index, correct, char, quality);
     this.textView.refreshWord(index);
-    this.keyboardView.flashPressed(char, correct);
+    this.keyboardView.flashPressed(char, correct, quality);
     this.sound.playKey({ error:!correct, space: char === ' ' });
     this.flashSoundKey();
     if(!correct && this.maskSet.has(index)){
@@ -3607,12 +3904,14 @@ const App = {
   },
   startInlineEdit(){
     // Shared by `i` and `cw`: drop Command-mode chrome, then edit the lesson at the caret.
+    const wasCommandMode = this.commandMode;
     this.stopReadingClock();
     this.stopTicker();
     this.commandMode = false;
     this.clearCommandBuffer();
     this.hidePill('edit');
     this.toggleInlineEdit();
+    if(this.editing && this.editStart) this.editStart.wasCommandMode = wasCommandMode;
   },
   changeCurrentWord(){
     // Vim's `cw` behaves here exactly like `dw` followed by `i`: delete the current word,
@@ -3902,12 +4201,15 @@ const App = {
     if(this.commandMode && this.engine && !this.engine.finished &&
        this.engine.startTime !== null && this.readingStartedAt === null){
       this.readingStartedAt = performance.now();
+      this.syncMediaDeck();
+      this.resumeMediaVideo();
     }
   },
   stopReadingClock(){
     if(this.readingStartedAt !== null){
       this.readingTimeMs += Math.max(0, performance.now() - this.readingStartedAt);
       this.readingStartedAt = null;
+      this.pauseMediaVideo();
     }
   },
   getReadingTimeMs(now = performance.now()){
@@ -3916,6 +4218,7 @@ const App = {
   updateStats(){
     if(!this.engine || !this.statsView) return;
     const stats = this.engine.getStats();
+    this.syncMediaPlaybackRate(stats);
     const readingMs = this.getReadingTimeMs();
     const engagedMs = stats.elapsedMs + readingMs;
     const hasRunPace = stats.elapsedMs >= 10000 && stats.keystrokes >= 10 && stats.wpm > 0;
@@ -3992,6 +4295,7 @@ const App = {
     this.sound.playComplete();
     this.saveBestStats(e.detail);
     const recall = this.recordRecall();
+    this.updateStrokeSignals();
     this.showCompletion(e.detail);
     if(recall) this.appendRecallLine(recall);
     // Update the completed row's ★ in place. Rebuilding the whole drawer here
@@ -4023,7 +4327,12 @@ const App = {
         elapsedMs:stats.elapsedMs,
         readingTimeMs:this.readingTimeMs,
         keystrokes:stats.keystrokes,
-        correctKeystrokes:Math.max(0, stats.keystrokes - stats.errors),
+        correctKeystrokes:Number.isFinite(stats.correctKeystrokes)
+          ? stats.correctKeystrokes
+          : Math.max(0, stats.keystrokes - stats.errors),
+        weightedCorrectKeystrokes:Number.isFinite(stats.weightedCorrectKeystrokes)
+          ? stats.weightedCorrectKeystrokes
+          : Math.max(0, stats.keystrokes - stats.errors),
         longestCleanStreak:this.engine ? this.engine.longestCleanStreak : 0,
         errors:stats.errors,
         backspaces:stats.backspaces
@@ -4039,6 +4348,7 @@ const App = {
 
   updateBadgeShelf(newlyEarned = []){
     this.updateBadgeStreakSummary();
+    this.updateAccentTrail();
     if(!this.dom.badgeList) return;
     const badges = badgeStatuses(this.achievements || Storage.loadBadges());
     const earnedCount = badges.filter(badge => badge.earned).length;
@@ -4071,7 +4381,8 @@ const App = {
             : badge.metric === 'longestCleanStreak' ? ' error-free keystrokes'
               : badge.metric === 'fragmentsVisited' ? ' fragments'
                 : badge.metric === 'fullyExploredLessons' ? ' lessons'
-                  : badge.metric === 'frontierFragments' ? ' first traces' : '';
+                  : badge.metric === 'frontierFragments' ? ' first traces'
+                    : badge.metric === 'firstStrokeClaims' ? ' first stroke claims' : '';
       progress.textContent = `${Math.min(badge.current, badge.target).toLocaleString()} / ${badge.target.toLocaleString()}${progressUnit}`;
       const track = document.createElement('span');
       track.className = 'badge-progress-track';
@@ -4102,6 +4413,32 @@ const App = {
     const progress = this.achievements || Storage.loadBadges();
     if(this.dom.badgeCurrentStreak) this.dom.badgeCurrentStreak.textContent = progress.currentCleanStreak.toLocaleString();
     if(this.dom.badgeBestStreak) this.dom.badgeBestStreak.textContent = progress.longestCleanStreak.toLocaleString();
+    if(this.dom.badgeStrokeClaimCount){
+      this.dom.badgeStrokeClaimCount.textContent = `${progress.firstStrokeClaims.toLocaleString()} first-stroke claim${progress.firstStrokeClaims === 1 ? '' : 's'}`;
+    }
+  },
+  updateAccentTrail(){
+    const { badgeAccentCount, badgeAccentTrack, badgeAccentFill, badgeAccentGlyphs } = this.dom;
+    if(!badgeAccentCount || !badgeAccentTrack || !badgeAccentFill || !badgeAccentGlyphs) return;
+    const progress = this.achievements || Storage.loadBadges();
+    const characters = Array.from(ACCENT_TRAIL_CHARACTERS);
+    const collected = characters.filter(character => progress.characters[character]).length;
+    badgeAccentCount.textContent = `${collected} / ${characters.length}`;
+    badgeAccentTrack.setAttribute('aria-valuemax', String(Math.max(1, characters.length)));
+    badgeAccentTrack.setAttribute('aria-valuenow', String(collected));
+    badgeAccentTrack.setAttribute('aria-valuetext', `${collected} of ${characters.length} accented characters typed exactly`);
+    badgeAccentFill.style.width = `${characters.length ? Math.round((collected / characters.length) * 100) : 0}%`;
+    badgeAccentGlyphs.replaceChildren();
+    characters.forEach(character => {
+      const glyph = document.createElement('span');
+      const earned = !!progress.characters[character];
+      glyph.className = 'badge-accent-glyph';
+      glyph.classList.toggle('is-collected', earned);
+      glyph.setAttribute('role', 'listitem');
+      glyph.textContent = character;
+      glyph.title = `${character} · ${earned ? 'collected' : 'not yet typed exactly'}`;
+      badgeAccentGlyphs.appendChild(glyph);
+    });
   },
   getFragmentAtlas(){
     const lessonCounts = new Map();
@@ -4169,6 +4506,87 @@ const App = {
     addCheckpoints(localId, Storage.loadRunHistory());
     return { lessonCounts, reporters, profiles };
   },
+  getStrokeAtlas(){
+    if(this.strokeAtlasCache) return this.strokeAtlasCache;
+    const profiles = new Map();
+    const localId = this.identity && this.identity.userId;
+    const sources = [
+      ...(Array.isArray(this.staticPeerStats) ? this.staticPeerStats : []),
+      ...Storage.loadOtherUserStats()
+    ];
+    sources.forEach(profile => {
+      if(!isRecord(profile) || typeof profile.userId !== 'string') return;
+      const userId = profile.userId.trim();
+      if(!userId || userId === localId) return;
+      const current = profiles.get(userId);
+      profiles.set(userId, current ? mergePeerStats(current, profile) : profile);
+    });
+    const reporters = new Map();
+    profiles.forEach((profile, userId) => {
+      const reports = normalizeStrokeReports(profile.strokeReports);
+      if(!reports) return;
+      Object.entries(reports.lessons).forEach(([lessonId, lesson]) => {
+        if(!reporters.has(lessonId)) reporters.set(lessonId, new Map());
+        const byCharacter = reporters.get(lessonId);
+        Object.entries(lesson.characters).forEach(([character, report]) => {
+          if(!report.attempts) return;
+          if(!byCharacter.has(character)) byCharacter.set(character, new Set());
+          byCharacter.get(character).add(userId);
+        });
+      });
+    });
+    this.strokeAtlasCache = { profiles:Array.from(profiles), reporters };
+    return this.strokeAtlasCache;
+  },
+  updateStrokeSignals(){
+    const { profiles } = this.getStrokeAtlas();
+    const sources = [...profiles];
+    const localId = this.identity && this.identity.userId;
+    if(localId && this.achievements) sources.push([localId, { strokeReports:this.achievements.strokeReports }]);
+    const totals = new Map();
+    let reportingProfiles = 0;
+    sources.forEach(([userId, profile]) => {
+      const reports = normalizeStrokeReports(profile.strokeReports);
+      if(!reports) return;
+      let hasReport = false;
+      Object.values(reports.lessons).forEach(lesson => {
+        Object.entries(lesson.characters).forEach(([character, report]) => {
+          if(report.attempts > 0) hasReport = true;
+          if(report.misses <= 0) return;
+          let total = totals.get(character);
+          if(!total){
+            total = { misses:0, mistakeWeight:0, users:new Set() };
+            totals.set(character, total);
+          }
+          total.misses += report.misses;
+          total.mistakeWeight += report.mistakeWeight;
+          total.users.add(userId);
+        });
+      });
+      if(hasReport) reportingProfiles++;
+    });
+    const { badgeStrokeProfiles, badgeStrokeList } = this.dom;
+    if(!badgeStrokeProfiles || !badgeStrokeList) return;
+    badgeStrokeProfiles.textContent = `${reportingProfiles.toLocaleString()} reporting profile${reportingProfiles === 1 ? '' : 's'}`;
+    badgeStrokeList.replaceChildren();
+    const common = Array.from(totals.entries())
+      .sort((a, b) => b[1].mistakeWeight - a[1].mistakeWeight || b[1].misses - a[1].misses || a[0].localeCompare(b[0]))
+      .slice(0, 5);
+    if(!common.length){
+      const empty = document.createElement('li');
+      empty.className = 'badge-stroke-empty';
+      empty.textContent = 'No imperfect-stroke reports in the available snapshots yet.';
+      badgeStrokeList.appendChild(empty);
+      return;
+    }
+    common.forEach(([character, total]) => {
+      const item = document.createElement('li');
+      const label = character === '\n' ? '↵ newline' : character === '\t' ? '⇥ tab' : character === ' ' ? 'space' : character;
+      const weight = Math.round(total.mistakeWeight * 100) / 100;
+      item.textContent = `${label} · ${weight.toLocaleString()} weighted miss points · ${total.misses.toLocaleString()} imperfect attempts · ${total.users.size.toLocaleString()} profile${total.users.size === 1 ? '' : 's'}`;
+      badgeStrokeList.appendChild(item);
+    });
+  },
   updateFragmentSummary(atlas){
     const { badgeFragmentCount, badgeUnvisitedFragments, badgeFragmentTrack, badgeFragmentFill,
       badgePersonalFragmentCount, badgeFrontierCount } = this.dom;
@@ -4230,11 +4648,38 @@ const App = {
       this.badgeAnnouncementTimer = null;
     }, 5000);
   },
-  recordBadgeKeystroke(character, correct){
+  recordStrokeReport(progress, expected, quality){
+    if(!this.currentLesson || typeof expected !== 'string') return;
+    const character = expected.normalize('NFC');
+    if(Array.from(character).length !== 1) return;
+    const lessonId = this.currentLesson.id;
+    const reports = progress.strokeReports || (progress.strokeReports = { version:1, lessons:Object.create(null) });
+    const lesson = reports.lessons[lessonId] || (reports.lessons[lessonId] = { characters:Object.create(null) });
+    const firstReport = !lesson.characters[character];
+    if(firstReport){
+      const peerReports = this.getStrokeAtlas().reporters.get(lessonId);
+      const knownReport = !!(peerReports && peerReports.has(character) && peerReports.get(character).size);
+      if(!knownReport){
+        const claims = progress.strokeClaims[lessonId] || (progress.strokeClaims[lessonId] = []);
+        if(!claims.includes(character)) claims.push(character);
+      }
+    }
+    const report = lesson.characters[character] || (lesson.characters[character] = {
+      firstAt:new Date().toISOString(), attempts:0, misses:0, mistakeWeight:0
+    });
+    const grade = Number.isFinite(quality) ? clamp(quality, 0, 1) : 0;
+    report.attempts = Math.min(Number.MAX_SAFE_INTEGER, report.attempts + 1);
+    if(grade < 1){
+      report.misses = Math.min(Number.MAX_SAFE_INTEGER, report.misses + 1);
+      report.mistakeWeight = Math.min(Number.MAX_SAFE_INTEGER, report.mistakeWeight + (1 - grade));
+    }
+  },
+  recordBadgeKeystroke(character, correct, expected, quality){
     if(typeof character !== 'string') return;
     const progress = this.achievements || Storage.loadBadges();
     const previous = new Set(badgeStatuses(progress).filter(badge => badge.earned).map(badge => badge.id));
     let newCharacter = false;
+    this.recordStrokeReport(progress, expected, quality);
     if(correct){
       progress.correctCharacters = Math.min(Number.MAX_SAFE_INTEGER, progress.correctCharacters + 1);
       progress.currentCleanStreak = Math.min(Number.MAX_SAFE_INTEGER, progress.currentCleanStreak + 1);
@@ -4436,6 +4881,7 @@ const App = {
     this.stopTicker();
     this.updateStats();
     this.updateOverlay();
+    this.pauseMediaVideo();
     this.bus.dispatchEvent(new CustomEvent('paused', { detail:{ reason } }));
   },
   resumeTyping(){
@@ -4456,6 +4902,8 @@ const App = {
     this.updateStats();
     this.startTicker();
     this.updateOverlay();
+    this.syncMediaDeck();
+    this.resumeMediaVideo();
     this.focusInput();
     this.bus.dispatchEvent(new CustomEvent('resumed'));
   },
@@ -4480,6 +4928,7 @@ const App = {
       if(d.completeOverlay.classList.contains('open')){ this.hideCompletion(); return; }
       if(d.drawer.classList.contains('open')){ this.closeDrawer(); return; }
     }
+    if(t === d.mediaDeckVideo && e.key !== 'Escape') return;
     if(this.editing){
       if(e.key === 'Escape'){
         if(!escapeSwitchFocused && t !== d.captureInput && t && t.closest && t.closest('button, a, input, textarea, select, [contenteditable="true"]')) return;
@@ -4723,7 +5172,11 @@ const App = {
       const next = total + value;
       return Number.isFinite(next) ? next : Number.MAX_SAFE_INTEGER;
     }, 0);
+    const strokeInsights = buildCommunityStrokeInsights(Array.from(peersById.values()));
     const peers = Array.from(peersById.values()).map(peer => {
+      const strokeStats = strokeInsights.profileStats.get(peer.userId) || {
+        firstStrokeClaims:0, accentGlyphs:0, hasStrokeReports:false
+      };
       const summary = isRecord(peer.summary) ? peer.summary : {};
       const runSummary = isRecord(peer.runSummary) ? peer.runSummary : {};
       const runRecords = Array.isArray(peer.runs) ? peer.runs.filter(isRecord) : [];
@@ -4869,6 +5322,7 @@ const App = {
         latestRunAt:runTimes.length ? Math.max(...runTimes) : null,
         courseRows,
         lessonRows,
+        ...strokeStats,
         fossil:runRecords.length === 0 && hasArchive && hasReportedActivity
       };
     });
@@ -4912,11 +5366,14 @@ const App = {
       .slice(0, 8);
     this.communityPeers = peers;
     this.renderCommunityArchiveHighlights(peers, this.achievements.longestCleanStreak);
+    this.renderCommunityStrokeArchive(strokeInsights);
     const metrics = [
       { label:'archive learners', value:peers.length, format:value => Math.round(value).toLocaleString() },
       { label:'top WPM', value:bestWpm, format:value => Math.round(value).toLocaleString() },
       { label:'reported runs', value:totalRuns, format:value => Math.round(value).toLocaleString() },
       { label:'reported errors', value:totalErrors, format:value => Math.round(value).toLocaleString() },
+      { label:'known first traces', value:strokeInsights.firstReports.length, format:value => Math.round(value).toLocaleString() },
+      { label:'accent glyphs found', value:strokeInsights.discoveredAccentGlyphs, format:value => `${Math.round(value)} / ${strokeInsights.accentTrail.length}` },
       { label:'practice hours', value:totalTypingTimeMs / 3600000, format:value => value.toLocaleString(undefined, { maximumFractionDigits:1 }) },
       { label:'streak reports', value:peers.filter(peer => Number.isFinite(peer.longestCleanStreak)).length, format:value => Math.round(value).toLocaleString() },
       { label:'fossil snapshots', value:peers.filter(peer => peer.fossil).length, format:value => Math.round(value).toLocaleString() }
@@ -5022,7 +5479,9 @@ const App = {
       streak:{ label:'Clean streak', caption:'Longest reported run of consecutive correct keystrokes; histories without a streak record are excluded.', value:peer => peer.longestCleanStreak, format:value => `${Math.round(value).toLocaleString()} clean keystrokes`, direction:-1 },
       errors:{ label:'Cleanest', caption:'Fewest errors per 1,000 keystrokes; histories without both counts are excluded.', value:peer => peer.errorRate, format:value => `${value.toLocaleString(undefined, { maximumFractionDigits:1 })} / 1k`, direction:1 },
       runs:{ label:'Most runs', caption:'Completed runs reported by each imported history.', value:peer => peer.runs > 0 ? peer.runs : null, format:value => `${Math.round(value).toLocaleString()} runs`, direction:-1 },
-      time:{ label:'Practice time', caption:'Total recorded typing time; older aggregates without duration are excluded.', value:peer => peer.typingTimeMs > 0 ? peer.typingTimeMs : null, format:value => `${(value / 3600000).toLocaleString(undefined, { maximumFractionDigits:1 })} hr`, direction:-1 }
+      time:{ label:'Practice time', caption:'Total recorded typing time; older aggregates without duration are excluded.', value:peer => peer.typingTimeMs > 0 ? peer.typingTimeMs : null, format:value => `${(value / 3600000).toLocaleString(undefined, { maximumFractionDigits:1 })} hr`, direction:-1 },
+      strokes:{ label:'First strokes', caption:'First-known lesson/glyph reports by timestamp across the loaded snapshots; ties share credit.', value:peer => peer.firstStrokeClaims > 0 ? peer.firstStrokeClaims : null, format:value => `${Math.round(value).toLocaleString()} first traces`, direction:-1 },
+      accents:{ label:'Accent path', caption:'Distinct accent glyphs with at least one exact reported stroke in this profile.', value:peer => peer.accentGlyphs > 0 ? peer.accentGlyphs : null, format:value => `${Math.round(value)} / ${ACCENT_TRAIL_CHARACTERS.size} glyphs`, direction:-1 }
     };
     const definition = definitions[this.communityLeaderboardMetric] || definitions.wpm;
     this.dom.communityRankTabs.querySelectorAll('[data-rank-by]').forEach(button => {
@@ -5049,7 +5508,11 @@ const App = {
       score.className = 'community-podium-value';
       score.textContent = definition.format(value);
       const detail = document.createElement('small');
-      detail.textContent = `${peer.runs.toLocaleString()} run${peer.runs === 1 ? '' : 's'} · ${peer.courseCount} course${peer.courseCount === 1 ? '' : 's'}`;
+      detail.textContent = this.communityLeaderboardMetric === 'strokes'
+        ? `${peer.firstStrokeClaims} known first traces · ${peer.runs.toLocaleString()} runs`
+        : this.communityLeaderboardMetric === 'accents'
+          ? `${peer.accentGlyphs} exact accent glyphs · ${peer.runs.toLocaleString()} runs`
+          : `${peer.runs.toLocaleString()} run${peer.runs === 1 ? '' : 's'} · ${peer.courseCount} course${peer.courseCount === 1 ? '' : 's'}`;
       card.append(medal, id, score, detail);
       this.dom.communityDashboardPodium.appendChild(card);
     });
@@ -5074,7 +5537,11 @@ const App = {
       id.textContent = peer.userId.length > 18 ? `${peer.userId.slice(0, 10)}…${peer.userId.slice(-5)}` : peer.userId;
       id.title = peer.userId;
       const detail = document.createElement('small');
-      detail.textContent = `${peer.runs.toLocaleString()} runs · ${peer.courseCount} courses`;
+      detail.textContent = this.communityLeaderboardMetric === 'strokes'
+        ? `${peer.firstStrokeClaims} known first traces · ${peer.runs.toLocaleString()} runs`
+        : this.communityLeaderboardMetric === 'accents'
+          ? `${peer.accentGlyphs} exact accent glyphs · ${peer.runs.toLocaleString()} runs`
+          : `${peer.runs.toLocaleString()} runs · ${peer.courseCount} courses`;
       details.append(id, detail);
       if(peer.fossil){
         const fossil = document.createElement('span');
@@ -5088,6 +5555,92 @@ const App = {
       item.append(rank, details, score);
       this.dom.communityDashboardLeaderboard.appendChild(item);
     });
+  },
+  renderCommunityStrokeArchive(insight){
+    const shortId = userId => userId.length > 18 ? `${userId.slice(0, 10)}…${userId.slice(-5)}` : userId;
+    const formatGlyph = character => character === '\n' ? '↵ newline' : character === '\t' ? '⇥ tab' : character === ' ' ? 'space' : character;
+    this.dom.communityStrokeProfiles.textContent = `${insight.reportingProfiles.toLocaleString()} reporting profile${insight.reportingProfiles === 1 ? '' : 's'} · ${insight.totalAttempts.toLocaleString()} reported attempts`;
+
+    const lessonTitles = new Map(this.getAllCourses().flatMap(course =>
+      course.lessons.map(lesson => [lesson.id, lesson.title])));
+    this.dom.communityFirstStrokeList.replaceChildren();
+    insight.firstReports.slice(0, 6).forEach((report, index) => {
+      const item = document.createElement('li');
+      item.className = 'community-stroke-entry';
+      const glyph = document.createElement('strong');
+      glyph.className = 'community-stroke-glyph';
+      glyph.textContent = formatGlyph(report.character);
+      const detail = document.createElement('span');
+      detail.className = 'community-stroke-detail';
+      const lesson = document.createElement('strong');
+      lesson.textContent = lessonTitles.get(report.lessonId) || report.lessonId;
+      lesson.title = report.lessonId;
+      const meta = document.createElement('small');
+      const date = new Date(report.reportedAt).toLocaleDateString(undefined, { dateStyle:'medium' });
+      const reporters = report.userIds.map(shortId).join(', ');
+      meta.textContent = `${reporters} · ${date}${report.userIds.length > 1 ? ' · tied' : ''}`;
+      detail.append(lesson, meta);
+      const rank = document.createElement('span');
+      rank.className = 'community-stroke-rank';
+      rank.textContent = String(index + 1).padStart(2, '0');
+      item.append(rank, glyph, detail);
+      this.dom.communityFirstStrokeList.appendChild(item);
+    });
+    if(!insight.firstReports.length){
+      const empty = document.createElement('li');
+      empty.className = 'community-empty';
+      empty.textContent = 'No dated stroke reports in the loaded snapshots yet.';
+      this.dom.communityFirstStrokeList.appendChild(empty);
+    }
+
+    this.dom.communityStrokeMisses.replaceChildren();
+    insight.missLeaders.forEach((miss, index) => {
+      const item = document.createElement('li');
+      item.className = 'community-stroke-entry community-miss-entry';
+      const rank = document.createElement('span');
+      rank.className = 'community-stroke-rank';
+      rank.textContent = String(index + 1).padStart(2, '0');
+      const glyph = document.createElement('strong');
+      glyph.className = 'community-stroke-glyph';
+      glyph.textContent = formatGlyph(miss.character);
+      const detail = document.createElement('span');
+      detail.className = 'community-stroke-detail';
+      const weight = document.createElement('strong');
+      weight.textContent = `${(Math.round(miss.mistakeWeight * 100) / 100).toLocaleString()} miss points`;
+      const meta = document.createElement('small');
+      meta.textContent = `${miss.misses.toLocaleString()} imperfect attempts · ${miss.profileCount} profile${miss.profileCount === 1 ? '' : 's'} · ${miss.lessonCount} lesson${miss.lessonCount === 1 ? '' : 's'}`;
+      detail.append(weight, meta);
+      item.append(rank, glyph, detail);
+      this.dom.communityStrokeMisses.appendChild(item);
+    });
+    if(!insight.missLeaders.length){
+      const empty = document.createElement('li');
+      empty.className = 'community-empty';
+      empty.textContent = 'No imperfect-stroke reports in the loaded snapshots yet.';
+      this.dom.communityStrokeMisses.appendChild(empty);
+    }
+
+    const accentTotal = insight.accentTrail.length;
+    const discovered = insight.discoveredAccentGlyphs;
+    this.dom.communityAccentSummary.textContent = `${discovered} / ${accentTotal} glyphs collected exactly by at least one archive profile.`;
+    this.dom.communityAccentTrack.setAttribute('aria-valuemax', String(Math.max(1, accentTotal)));
+    this.dom.communityAccentTrack.setAttribute('aria-valuenow', String(discovered));
+    this.dom.communityAccentTrack.setAttribute('aria-valuetext', `${discovered} of ${accentTotal} accent glyphs have an exact stroke report in the loaded snapshots`);
+    this.dom.communityAccentFill.style.width = `${accentTotal ? Math.round(discovered / accentTotal * 100) : 0}%`;
+    this.dom.communityAccentGlyphs.replaceChildren();
+    insight.accentTrail.forEach(glyphData => {
+      const glyph = document.createElement('span');
+      glyph.className = 'community-accent-glyph';
+      glyph.classList.toggle('is-collected', glyphData.profileCount > 0);
+      glyph.setAttribute('role', 'listitem');
+      glyph.textContent = glyphData.character;
+      glyph.title = `${glyphData.character} · ${glyphData.profileCount} exact profile report${glyphData.profileCount === 1 ? '' : 's'}`;
+      this.dom.communityAccentGlyphs.appendChild(glyph);
+    });
+    const leader = insight.accentCollectors[0];
+    this.dom.communityAccentLeader.textContent = leader
+      ? `Accent path leader: ${shortId(leader.userId)} · ${leader.glyphs} / ${accentTotal} glyphs`
+      : 'No exact accent collections in these snapshots yet.';
   },
   renderCommunityArchiveHighlights(peers, localCleanStreak){
     const insight = buildCommunityArchiveInsights(peers, localCleanStreak);
@@ -5292,7 +5845,7 @@ const App = {
     const masking = this.masksOn && !this.editing;
     const visibleMarks = this.markRanges.filter(range => {
       const mark = this.marks.find(m => m.id === range.id);
-      return mark && !markHasFigures(mark);
+      return mark && !markHasMedia(mark);
     });
     this.textView.setMarks(visibleMarks.map(r => [r.s, r.e]), live('mark'));
     this.textView.setMasks(masking ? this.maskRanges.map(r => [r.s, r.e]) : [], this.soonRanges.map(r => [r.s, r.e]), live('mask'), this.hinted);
@@ -5417,8 +5970,27 @@ const App = {
     let added = 0;
     list.forEach(m => {
       if(!m || typeof m.text !== 'string' || !m.text || !m.lessonId) return;
-      if(m.id && have.has(m.id)) return;
       const kind = m.kind === 'mask' ? 'mask' : 'mark';
+      const existing = m.id ? this.marks.find(mark => mark.id === m.id) : null;
+      if(existing){
+        if(options.updateExisting){
+          const start = Number(m.start) || 0;
+          Object.assign(existing, {
+            kind,
+            lessonId:String(m.lessonId),
+            lessonTitle:String(m.lessonTitle || ''),
+            course:String(m.course || ''),
+            text:m.text,
+            start,
+            end:Number(m.end) || start + m.text.length
+          });
+          const media = normalizeMediaList(m.media, m.text);
+          if(media.length) existing.media = media;
+          else delete existing.media;
+        }
+        return;
+      }
+      if(m.id && have.has(m.id)) return;
       const id = m.id || uid(kind);
       have.add(id);
       const start = Number(m.start) || 0;
@@ -5465,15 +6037,14 @@ const App = {
     c.textContent = String(this.marks.length);
     c.classList.toggle('empty', !this.marks.length);
   },
-  /* ----- floating figure deck (PiP for marked passages) -----
-     Images live on marks, not on the lesson, so they travel with the mark through
-     export/import and follow it when the lesson text is edited. The deck shows
-     every figure attached to a mark whose range contains the caret; leaving the
-     range fades it out. Multiple figures on one mark become a little deck. */
+  /* ----- floating media deck (PiP for marked passages) -----
+     Media live on marks, not on the lesson, so they travel with the mark through
+     export/import and follow it when the lesson text is edited. Video cues can
+     be range-bound, play once and hold, loop, or form an activity-bound playlist. */
   updateFiguresToggleBtn(){
     const b = this.dom.figuresToggleBtn;
     if(!b) return;
-    b.textContent = `Figure deck: ${this.figuresOn ? 'on' : 'off'}`;
+    b.textContent = `Media deck: ${this.figuresOn ? 'on' : 'off'}`;
     b.setAttribute('aria-pressed', String(this.figuresOn));
   },
   toggleFigures(){
@@ -5486,41 +6057,75 @@ const App = {
     return this.figuresOn && this.currentLesson && this.engine && !this.editing &&
       (this.state === 'ready' || this.state === 'running' || this.state === 'paused');
   },
-  syncMediaDeck(){
+  mediaDeckCanPlay(){
+    return this.state === 'running' || (this.commandMode && this.readingStartedAt !== null);
+  },
+  mediaPlaybackRate(stats = null){
+    const currentStats = stats || (this.engine ? this.engine.getStats() : null);
+    const wpm = currentStats && Number.isFinite(currentStats.wpm) ? Math.max(0, currentStats.wpm) : 0;
+    const targetWpm = Math.max(1, Number(this.currentLesson && this.currentLesson.targetWPM) || 30);
+    return clamp(1 + 0.05 * (wpm / targetWpm - 1), 0.95, 1.05);
+  },
+  syncMediaPlaybackRate(stats = null){
+    const video = this.dom.mediaDeckVideo;
+    const slide = this.mediaDeckSlides[this.mediaDeckIndex];
+    if(!video || !slide || slide.type !== 'video') return;
+    video.playbackRate = slide.playback === 'playlist' ? this.mediaPlaybackRate(stats) : 1;
+  },
+  syncMediaDeck(restartVideo = false){
     const d = this.dom;
     if(!d.mediaDeck) return;
     const slides = [];
+    const seen = new Set();
+    let activeMark = null;
+    const addMarkSlides = (mark) => {
+      const mediaItems = mark.media.slice().sort((a, b) => Number(b.type === 'video') - Number(a.type === 'video'));
+      mediaItems.forEach(media => {
+        if(!media || !media.src || seen.has(media.id)) return;
+        seen.add(media.id);
+        slides.push({
+          id:String(media.id || media.src), type:media.type === 'video' ? 'video' : 'image', src:media.src,
+          alt:media.alt || '', caption:media.caption || '',
+          playback:media.type === 'video' && ['once', 'loop', 'playlist'].includes(media.playback) ? media.playback : 'range',
+          markId:mark.id, markText:mark.text || ''
+        });
+      });
+    };
     if(this.mediaDeckCanShow()){
       const pos = this.engine.pos;
-      const seen = new Set();
       this.markRanges.forEach(range => {
-        // Inclusive end: the figure stays up while you type the last character
-        // of the marked sentence, then disappears on the next keystroke.
+        // Inclusive end: range-bound media stays up through the last character.
         if(pos < range.s || pos > range.e) return;
         const mark = this.marks.find(m => m.id === range.id);
         if(!mark || (mark.kind || 'mark') === 'mask' || !Array.isArray(mark.media)) return;
-        mark.media.forEach(media => {
-          if(!media || !media.src || seen.has(media.id)) return;
-          seen.add(media.id);
-          slides.push({
-            id:String(media.id || media.src), src:media.src,
-            alt:media.alt || '', caption:media.caption || '',
-            markId:mark.id, markText:mark.text || ''
-          });
-        });
+        activeMark = mark;
+        addMarkSlides(mark);
       });
+      if(activeMark){
+        const holdsUntilNextCue = activeMark.media.some(media => media && media.type === 'video' && ['once', 'loop', 'playlist'].includes(media.playback));
+        this.mediaDeckHeldMarkId = holdsUntilNextCue ? activeMark.id : null;
+      }else if(this.mediaDeckHeldMarkId){
+        const heldMark = this.marks.find(mark => mark.id === this.mediaDeckHeldMarkId);
+        if(heldMark && Array.isArray(heldMark.media) && heldMark.media.some(media => media && media.type === 'video' && ['once', 'loop', 'playlist'].includes(media.playback))){
+          addMarkSlides(heldMark);
+        }else{
+          this.mediaDeckHeldMarkId = null;
+        }
+      }
     }
     if(!slides.length){ this.hideMediaDeck(); return; }
-    const key = slides.map(s => `${s.id}\u0000${s.caption}\u0000${s.alt}`).join('\u0001');
+    const key = slides.map(s => `${s.id}\u0000${s.type}\u0000${s.src}\u0000${s.caption}\u0000${s.alt}\u0000${s.playback || ''}`).join('\u0001');
     const changed = key !== this.mediaDeckKey;
     this.mediaDeckSlides = slides;
     this.mediaDeckKey = key;
     if(changed) this.mediaDeckIndex = 0;
     if(this.mediaDeckIndex >= slides.length) this.mediaDeckIndex = 0;
-    // Render the figure before snapshotting the new state so the incoming
+    // Render the media before snapshotting the new state so the incoming
     // card is not blank during the transition.
     if(changed) this.renderMediaDeck();
     this.showMediaDeck();
+    if(this.mediaDeckCanPlay() && (changed || restartVideo)) this.playMediaVideoFromStart();
+    else if(!this.mediaDeckCanPlay()) this.pauseMediaVideo();
   },
   figureTransition(update){
     // A slow view transition morphs the stage between the main area and the
@@ -5610,10 +6215,12 @@ const App = {
   hideMediaDeck(){
     const d = this.dom;
     if(!d.mediaDeck) return;
+    this.pauseMediaVideo(true);
     const wasFocused = this.figureFocusActive;
     this.mediaDeckSlides = [];
     this.mediaDeckIndex = 0;
     this.mediaDeckKey = '';
+    this.mediaDeckHeldMarkId = null;
     clearTimeout(this.mediaDeckHideTimer);
     this.mediaDeckHideTimer = null;
     const conceal = () => {
@@ -5632,28 +6239,75 @@ const App = {
     const many = slides.length > 1;
     d.mediaDeckPrev.hidden = !many;
     d.mediaDeckNext.hidden = !many;
-    const different = d.mediaDeckImage.getAttribute('src') !== slide.src;
-    if(different){
+    const isVideo = slide.type === 'video';
+    d.mediaDeck.dataset.mediaType = isVideo ? 'video' : 'image';
+    d.mediaDeckFallback.hidden = true;
+    if(isVideo){
+      this.pauseMediaVideo(true);
+      d.mediaDeckImage.hidden = true;
+      d.mediaDeckImage.removeAttribute('src');
+      d.mediaDeckVideo.hidden = false;
+      d.mediaDeckVideo.controls = true;
+      d.mediaDeckVideo.playsInline = true;
+      d.mediaDeckVideo.muted = false;
+      d.mediaDeckVideo.loop = slide.playback === 'loop';
+      this.syncMediaPlaybackRate();
+      if(d.mediaDeckVideo.getAttribute('src') !== slide.src){
+        d.mediaDeckVideo.src = slide.src;
+        d.mediaDeckVideo.load();
+      }
+      try{ d.mediaDeckVideo.currentTime = 0; }catch(e){ /* metadata may not be ready */ }
+    }else{
+      this.pauseMediaVideo(true);
+      d.mediaDeckVideo.hidden = true;
+      d.mediaDeckVideo.removeAttribute('src');
+      d.mediaDeckVideo.load();
       d.mediaDeckImage.hidden = false;
-      d.mediaDeckFallback.hidden = true;
-      d.mediaDeckImage.src = slide.src;
-      if(!prefersReducedMotion()){
-        d.mediaDeckImage.animate(
-          [{ opacity:0, transform:'scale(.985)' }, { opacity:1, transform:'none' }],
-          { duration:200, easing:'ease-out' }
-        );
+      if(d.mediaDeckImage.getAttribute('src') !== slide.src){
+        d.mediaDeckImage.src = slide.src;
+        if(!prefersReducedMotion()){
+          d.mediaDeckImage.animate(
+            [{ opacity:0, transform:'scale(.985)' }, { opacity:1, transform:'none' }],
+            { duration:200, easing:'ease-out' }
+          );
+        }
       }
     }
     d.mediaDeckImage.alt = slide.alt || slide.caption || 'Figure for the marked passage';
     d.mediaDeckCaption.textContent = slide.caption || '';
     d.mediaDeckCaption.hidden = !slide.caption;
-    d.mediaDeck.title = slide.caption || slide.markText || 'Figure';
+    d.mediaDeck.title = slide.caption || slide.markText || (isVideo ? 'Video' : 'Figure');
+  },
+  pauseMediaVideo(reset = false){
+    const video = this.dom.mediaDeckVideo;
+    if(!video) return;
+    video.pause();
+    if(reset){
+      try{ video.currentTime = 0; }catch(e){ /* metadata may not be ready */ }
+    }
+  },
+  playMediaVideoFromStart(){
+    const d = this.dom;
+    const slide = this.mediaDeckSlides[this.mediaDeckIndex];
+    const video = d.mediaDeckVideo;
+    if(!this.mediaDeckCanPlay() || !slide || slide.type !== 'video' || !video || video.hidden) return;
+    try{ video.currentTime = 0; }catch(e){ /* metadata may not be ready */ }
+    this.resumeMediaVideo();
+  },
+  resumeMediaVideo(){
+    const d = this.dom;
+    const slide = this.mediaDeckSlides[this.mediaDeckIndex];
+    const video = d.mediaDeckVideo;
+    if(!this.mediaDeckCanPlay() || !slide || slide.type !== 'video' || !video || video.hidden) return;
+    const playback = video.play();
+    if(playback && typeof playback.catch === 'function') playback.catch(() => {});
   },
   stepMediaSlide(delta){
     const count = this.mediaDeckSlides.length;
     if(count < 2) return;
     this.mediaDeckIndex = (this.mediaDeckIndex + delta + count) % count;
     this.renderMediaDeck();
+    if(this.mediaDeckCanPlay()) this.playMediaVideoFromStart();
   },
   toggleMediaDeckCollapsed(){
     this.mediaDeckCollapsed = !this.mediaDeckCollapsed;
@@ -5665,12 +6319,26 @@ const App = {
     if(!d.mediaDeck) return;
     d.mediaDeck.classList.toggle('is-collapsed', this.mediaDeckCollapsed);
     d.mediaDeckCollapse.setAttribute('aria-expanded', String(!this.mediaDeckCollapsed));
-    d.mediaDeckCollapse.setAttribute('aria-label', this.mediaDeckCollapsed ? 'Expand figure deck' : 'Collapse figure deck');
-    d.mediaDeckCollapse.title = this.mediaDeckCollapsed ? 'Expand figure deck' : 'Collapse figure deck';
+    d.mediaDeckCollapse.setAttribute('aria-label', this.mediaDeckCollapsed ? 'Expand media deck' : 'Collapse media deck');
+    d.mediaDeckCollapse.title = this.mediaDeckCollapsed ? 'Expand media deck' : 'Collapse media deck';
   },
 
-  /* ----- attach figures to a mark ----- */
+  /* ----- attach media to a mark ----- */
   mediaMark(){ return this.marks.find(m => m.id === this.mediaMarkId) || null; },
+  updateMediaFormType(){
+    const d = this.dom;
+    const isVideo = d.mediaType.value === 'video';
+    d.mediaUrlLabel.textContent = isVideo ? 'Direct video URL or relative file path' : 'Image URL or data URL';
+    d.mediaUrl.placeholder = isVideo ? 'https://…/clip.mp4 or videos/clip.webm' : 'https://… or figures/plate-01.png';
+    d.mediaFileField.hidden = isVideo;
+    d.mediaHint.textContent = isVideo
+      ? 'Use a direct video file URL/path (MP4 or WebM), not a YouTube/Vimeo page. Video audio is enabled; browser autoplay policies may require a user gesture. Set playback to once or loop in mark data to keep it through the next video cue.'
+      : 'Images appear in the floating media deck while the caret is inside this marked passage.';
+    if(isVideo && this.mediaPendingSrc){
+      this.mediaPendingSrc = '';
+      d.mediaFile.value = '';
+    }
+  },
   openMediaEditor(markId){
     const mark = this.marks.find(m => m.id === markId);
     if(!mark) return;
@@ -5680,7 +6348,7 @@ const App = {
     this.closeMarks();
     this.dom.mediaForm.reset();
     this.dom.mediaFile.value = '';
-    this.dom.mediaHint.textContent = 'Figures appear in a floating deck while the caret is inside this marked passage.';
+    this.updateMediaFormType();
     this.renderMediaEditor();
     this.dom.mediaScrim.classList.add('open');
     setTimeout(() => { if(this.dom.mediaScrim.classList.contains('open')) this.dom.mediaUrl.focus(); }, 50);
@@ -5692,6 +6360,7 @@ const App = {
     this.mediaPendingSrc = '';
     this.dom.mediaForm.reset();
     this.dom.mediaFile.value = '';
+    this.updateMediaFormType();
     if(this.mediaReturnToMarks){
       this.mediaReturnToMarks = false;
       this.openMarks();
@@ -5710,7 +6379,7 @@ const App = {
     if(!media.length){
       const empty = document.createElement('p');
       empty.className = 'media-empty';
-      empty.textContent = 'No figures attached to this mark yet. Paste an image URL or choose a file below.';
+      empty.textContent = 'No media attached to this mark yet. Add an image or a direct video file URL below.';
       list.appendChild(empty);
       return;
     }
@@ -5718,10 +6387,17 @@ const App = {
       const row = document.createElement('div');
       row.className = 'media-edit-item';
       row.dataset.mediaId = item.id;
-      const img = document.createElement('img');
-      img.src = item.src;
-      img.alt = item.alt || '';
-      img.loading = 'lazy';
+      let preview;
+      if(item.type === 'video'){
+        preview = document.createElement('span');
+        preview.className = 'media-edit-video';
+        preview.textContent = 'Video';
+      }else{
+        preview = document.createElement('img');
+        preview.src = item.src;
+        preview.alt = item.alt || '';
+        preview.loading = 'lazy';
+      }
       const fields = document.createElement('div');
       fields.className = 'media-edit-fields';
       const caption = document.createElement('input');
@@ -5742,33 +6418,37 @@ const App = {
       remove.className = 'media-edit-remove';
       remove.dataset.mediaRemove = item.id;
       remove.textContent = 'Remove';
-      row.append(img, fields, remove);
+      row.append(preview, fields, remove);
       list.appendChild(row);
     });
   },
   saveMediaChanges(){
     Storage.saveMarks(this.marks);
-    this.applyAnnotations(); // re-paint: adding/removing figures changes whether the mark is underlined
+    this.applyAnnotations(); // re-paint: adding/removing media changes whether the mark is underlined
     this.renderMarks();
   },
   submitMediaForm(e){
     e.preventDefault();
     const mark = this.mediaMark();
     if(!mark) return;
-    const src = this.mediaPendingSrc || normalizeMediaSrc(this.dom.mediaUrl.value);
+    const type = this.dom.mediaType.value === 'video' ? 'video' : 'image';
+    const src = this.mediaPendingSrc || normalizeMediaSrc(this.dom.mediaUrl.value, type);
     if(!src){
-      this.dom.mediaHint.textContent = 'Paste an image URL or choose an image file first.';
+      this.dom.mediaHint.textContent = type === 'video'
+        ? 'Paste a direct video file URL or relative path first.'
+        : 'Paste an image URL or choose an image file first.';
       this.dom.mediaUrl.focus();
       return;
     }
     const caption = this.dom.mediaCaption.value.trim().slice(0, 240);
-    const alt = (this.dom.mediaAlt.value.trim() || caption || mark.text || 'Figure').slice(0, 240);
+    const alt = (this.dom.mediaAlt.value.trim() || caption || mark.text || (type === 'video' ? 'Video' : 'Figure')).slice(0, 240);
     if(!Array.isArray(mark.media)) mark.media = [];
-    mark.media.push({ id:uid('fig'), src, alt, caption });
+    mark.media.push({ id:uid(type === 'video' ? 'vid' : 'fig'), type, src, alt, caption });
     this.mediaPendingSrc = '';
     this.dom.mediaForm.reset();
     this.dom.mediaFile.value = '';
-    this.dom.mediaHint.textContent = 'Figure added. It will appear while you type this marked passage.';
+    this.updateMediaFormType();
+    this.dom.mediaHint.textContent = `${type === 'video' ? 'Video' : 'Image'} added. It will appear while you type this marked passage.`;
     this.renderMediaEditor();
     this.saveMediaChanges();
   },
@@ -5798,7 +6478,7 @@ const App = {
     const empty = !this.marks.length;
     d.marksCopyBtn.disabled = empty;
     d.marksExportBtn.disabled = empty;
-    d.marksPracticeBtn.disabled = !this.marks.some(m => m.kind !== 'mask' && !markHasFigures(m));
+    d.marksPracticeBtn.disabled = !this.marks.some(m => m.kind !== 'mask' && !markHasMedia(m));
     if(empty){
       const li = document.createElement('li');
       li.className = 'marks-empty';
@@ -5825,16 +6505,16 @@ const App = {
       if(kind === 'mask' && m.attempts) info += ` · recalled cleanly ${m.clean || 0} of ${m.attempts}`;
       meta.append(chip);
       if(kind !== 'mask' && media.length){
-        const figureChip = document.createElement('span');
-        figureChip.className = 'kind-chip figure';
-        figureChip.textContent = 'figure';
-        meta.appendChild(figureChip);
+        const mediaChip = document.createElement('span');
+        mediaChip.className = 'kind-chip figure';
+        mediaChip.textContent = 'media';
+        meta.appendChild(mediaChip);
       }
       meta.appendChild(document.createTextNode(info));
       const actions = document.createElement('div');
       actions.className = 'mark-actions';
       const actionDefs = [['copy', 'Copy']];
-      if(kind !== 'mask') actionDefs.push(['media', media.length ? `Figures (${media.length})` : 'Add figure']);
+      if(kind !== 'mask') actionDefs.push(['media', media.length ? `Media (${media.length})` : 'Add media']);
       actionDefs.push(['del', 'Remove']);
       actionDefs.forEach(([act, label]) => {
         const b = document.createElement('button');
@@ -5849,12 +6529,20 @@ const App = {
         const strip = document.createElement('div');
         strip.className = 'mark-media-strip';
         media.slice(0, 3).forEach(item => {
-          const img = document.createElement('img');
-          img.src = item.src;
-          img.alt = item.alt || '';
-          img.title = item.caption || item.alt || 'Figure';
-          img.loading = 'lazy';
-          strip.appendChild(img);
+          if(item.type === 'video'){
+            const video = document.createElement('span');
+            video.className = 'mark-media-video';
+            video.textContent = 'Video';
+            video.title = item.caption || item.alt || 'Video';
+            strip.appendChild(video);
+          }else{
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.alt = item.alt || '';
+            img.title = item.caption || item.alt || 'Figure';
+            img.loading = 'lazy';
+            strip.appendChild(img);
+          }
         });
         if(media.length > 3){
           const more = document.createElement('span');
@@ -5879,9 +6567,21 @@ const App = {
       return !!ok;
     }catch(e){ return false; }
   },
+  async copyLessonText(){
+    if(!this.currentLesson) return;
+    if(this.editing){
+      this.endInlineEdit(true);
+      if(this.editing) return;
+    }
+    const copied = await this.copyText(this.lessonSource);
+    const label = this.dom.copyLessonTextBtn.querySelector('span');
+    label.textContent = copied ? 'Copied' : 'Copy failed';
+    clearTimeout(this.copyLessonTextTimer);
+    this.copyLessonTextTimer = setTimeout(() => { label.textContent = 'Copy lesson'; }, 1400);
+  },
   practiceMarks(){
-    // Figure anchors are for the media deck, not the reinforcement digest.
-    const src = this.marks.filter(m => m.kind !== 'mask' && !markHasFigures(m));
+    // Media anchors are for the deck, not the reinforcement digest.
+    const src = this.marks.filter(m => m.kind !== 'mask' && !markHasMedia(m));
     if(!src.length) return;
     let text = collapseWhitespace(src.map(m => m.text).join(' '));
     if(text.length > 1500) text = text.slice(0, 1500).replace(/\s+\S*$/, '');
@@ -6018,9 +6718,9 @@ const App = {
   persistEdit(text, options = {}){
     if(options.remapPending !== false && this.engine) this.remapPendingDeletions(this.engine.text, text);
     const sourceText = normalizeLessonText(options.sourceText === undefined ? text : options.sourceText);
+    const lesson = this.currentLesson;
     this.lessonSource = sourceText;
     this.lessonMarkdown = parseLessonMarkdown(sourceText, lesson);
-    const lesson = this.currentLesson;
     this.trackSessionLessonChange(lesson.id);
     if(lesson.custom){
       lesson.text = sourceText;
@@ -6338,6 +7038,20 @@ const App = {
   },
   showNotice(title, message){
     return this.showActionModal({ title, message, input:false, cancel:'Close' });
+  },
+  async resetLocalData(){
+    const confirmed = await this.showActionModal({
+      title:'Reset all local data?',
+      message:'This permanently deletes custom lessons, saved progress, statistics, badges, marks, course settings, and other Pomoudying data in this browser. Published lessons will return with their default state. This cannot be undone.',
+      input:false,
+      confirm:'Reset all'
+    });
+    if(!confirmed) return;
+    if(!Storage.clearLocalData()){
+      await this.showNotice('Reset incomplete', 'The browser did not allow all Pomoudying data to be cleared. Try again after checking your browser storage settings.');
+      return;
+    }
+    window.location.reload();
   },
   closeModal(){
     this.dom.modalScrim.classList.remove('open');
@@ -6887,6 +7601,7 @@ const App = {
       },
       summary:{ ...collectGlobalStats(Storage.loadStats()), longestCleanStreak:this.achievements.longestCleanStreak },
       fragmentCoverage:fragmentCoverageForProgress(this.achievements),
+      strokeReports:normalizeStrokeReports(this.achievements.strokeReports),
       courses,
       runSummary:this.summarizeRuns(runs),
       courseStats:Array.from(courseStats.values(), course => ({
@@ -6923,6 +7638,9 @@ const App = {
       result.readingTimeMs += finiteStat(stats.readingTimeMs) || 0;
       result.keystrokes += finiteStat(stats.keystrokes) || 0;
       result.correctKeystrokes += finiteStat(stats.correctKeystrokes) || 0;
+      result.weightedCorrectKeystrokes += finiteStat(stats.weightedCorrectKeystrokes)
+        ?? finiteStat(stats.correctKeystrokes)
+        ?? Math.max(0, (finiteStat(stats.keystrokes) || 0) - (finiteStat(stats.errors) || 0));
       result.errors += finiteStat(stats.errors) || 0;
       result.backspaces += finiteStat(stats.backspaces) || 0;
       const cleanStreak = finiteStat(stats.longestCleanStreak);
@@ -6935,7 +7653,7 @@ const App = {
       if(accuracy !== null){ result.accuracyTotal += accuracy; result.accuracyCount++; }
       return result;
     }, {
-      typingTimeMs:0, readingTimeMs:0, keystrokes:0, correctKeystrokes:0,
+      typingTimeMs:0, readingTimeMs:0, keystrokes:0, correctKeystrokes:0, weightedCorrectKeystrokes:0,
       errors:0, backspaces:0, longestCleanStreak:0,
       wpmTotal:0, wpmCount:0, accuracyTotal:0, accuracyCount:0
     });
@@ -6945,6 +7663,7 @@ const App = {
       totalReadingTimeMs:totals.readingTimeMs,
       keystrokes:totals.keystrokes,
       correctKeystrokes:totals.correctKeystrokes,
+      weightedCorrectKeystrokes:totals.weightedCorrectKeystrokes,
       errors:totals.errors,
       backspaces:totals.backspaces,
       averageWpm:totals.wpmCount ? Math.round(totals.wpmTotal / totals.wpmCount) : null,
@@ -6955,6 +7674,41 @@ const App = {
   exportStats(){
     const data = this.buildStatsExport();
     this.downloadJson(JSON.stringify(data, null, 2), `pomoudying-stats-${new Date().toISOString().slice(0,10)}.json`);
+  },
+  buildStatsArchive(){
+    const records = new Map();
+    const profiles = [
+      ...this.staticPeerStats,
+      ...Storage.loadOtherUserStats(),
+      this.buildStatsExport()
+    ];
+    profiles.forEach(profile => {
+      if(!isRecord(profile)) return;
+      const userId = typeof profile.userId === 'string' ? profile.userId.trim()
+        : isRecord(profile.identity) && typeof profile.identity.userId === 'string'
+          ? profile.identity.userId.trim()
+          : '';
+      if(!userId) return;
+      const normalized = profile.userId === userId ? profile : { ...profile, userId };
+      const current = records.get(userId);
+      records.set(userId, current ? mergePeerStats(current, normalized) : normalized);
+    });
+    return {
+      format:PEER_STATS_ARCHIVE_FORMAT,
+      exportedAt:new Date().toISOString(),
+      records:Array.from(records.values())
+    };
+  },
+  async exportAllStats(){
+    try{
+      const archive = this.buildStatsArchive();
+      this.downloadJson(JSON.stringify(archive, null, 2), `pomoudying-all-stats-${new Date().toISOString().slice(0,10)}.json`);
+    }catch(e){
+      console.warn('Pomoudying: could not export all stats', e);
+      await this.showNotice('Stats archive export failed', e && e.message
+        ? e.message
+        : 'The local or default-loaded stats could not be collected.');
+    }
   },
   importOtherUserStats(json){
     const raw = typeof json === 'string' ? JSON.parse(json) : json;
@@ -6968,7 +7722,9 @@ const App = {
     if(index < 0) records.push(peer);
     else records[index] = peer;
     Storage.saveOtherUserStats(records);
+    this.strokeAtlasCache = null;
     this.updateFragmentSummary();
+    this.updateStrokeSignals();
     return {
       status:index < 0 ? 'added' : 'updated',
       userId:peer.userId,
@@ -7697,6 +8453,8 @@ const App = {
       if(e.key === Storage.STATS_KEY) this.updateGlobalStats();
     });
     d.menuBtn.addEventListener('click', () => this.openDrawer());
+    d.resetLocalDataBtn.addEventListener('click', () => this.resetLocalData());
+    d.resetLocalDataToolBtn.addEventListener('click', () => this.resetLocalData());
     d.courseSearch.addEventListener('input', () => this.applyCourseSearch());
     d.badgeChallengeForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -7830,6 +8588,7 @@ const App = {
 
     d.newLessonBtn.addEventListener('click', () => this.openModal());
     d.exportStatsBtn.addEventListener('click', () => this.exportStats());
+    d.exportAllStatsBtn.addEventListener('click', () => this.exportAllStats());
     d.exportSessionLessonsBtn.addEventListener('click', () => this.exportLessonScope('session'));
     d.lessonExportJsonBtn.addEventListener('click', () => this.setLessonExportFormat('json'));
     d.lessonExportMarkdownBtn.addEventListener('click', () => this.setLessonExportFormat('markdown'));
@@ -7875,6 +8634,7 @@ const App = {
     d.restartBtn.addEventListener('mousedown', (e) => e.preventDefault());
     d.typeBtn.addEventListener('click', () => this.activateTyping());
     d.restartBtn.addEventListener('click', () => this.restart());
+    d.copyLessonTextBtn.addEventListener('click', () => this.copyLessonText());
     d.userIdCopyBtn.addEventListener('click', () => this.copyUserId());
     d.userIdRegenerateBtn.addEventListener('click', () => this.regenerateUserId());
     d.soundBtn.addEventListener('click', () => this.toggleSound());
@@ -7885,34 +8645,57 @@ const App = {
     d.mediaDeckNext.addEventListener('mousedown', (e) => e.preventDefault());
     d.mediaDeckCollapse.addEventListener('mousedown', (e) => e.preventDefault());
     d.mediaDeck.addEventListener('mousedown', (e) => {
-      if(!e.target.closest('button')) e.preventDefault(); // reading the figure must not steal typing focus
+      if(!e.target.closest('button, video')) e.preventDefault(); // media controls must remain interactive
     });
     d.mediaDeckPrev.addEventListener('click', () => this.stepMediaSlide(-1));
     d.mediaDeckNext.addEventListener('click', () => this.stepMediaSlide(1));
     d.mediaDeckCollapse.addEventListener('click', () => this.toggleMediaDeckCollapsed());
     d.mediaDeckImage.addEventListener('load', () => {
+      if(this.dom.mediaDeck.dataset.mediaType !== 'image') return;
       d.mediaDeckImage.hidden = false;
       d.mediaDeckFallback.hidden = true;
     });
     d.mediaDeckImage.addEventListener('error', () => {
+      if(this.dom.mediaDeck.dataset.mediaType !== 'image') return;
       d.mediaDeckImage.hidden = true;
       d.mediaDeckFallback.hidden = false;
       d.mediaDeckFallback.textContent = 'This figure could not be loaded. Check its URL or replace it from Marks & masks.';
+    });
+    d.mediaDeckVideo.addEventListener('loadeddata', () => {
+      if(this.dom.mediaDeck.dataset.mediaType !== 'video') return;
+      d.mediaDeckVideo.hidden = false;
+      d.mediaDeckFallback.hidden = true;
+    });
+    d.mediaDeckVideo.addEventListener('ended', () => {
+      const slide = this.mediaDeckSlides[this.mediaDeckIndex];
+      if(slide && slide.type === 'video' && slide.playback === 'playlist') this.stepMediaSlide(1);
+    });
+    d.mediaDeckVideo.addEventListener('error', () => {
+      if(this.dom.mediaDeck.dataset.mediaType !== 'video') return;
+      d.mediaDeckVideo.hidden = true;
+      d.mediaDeckFallback.hidden = false;
+      d.mediaDeckFallback.textContent = 'This video could not be loaded. Use a direct video file URL/path and check that the host allows playback.';
     });
     d.mediaCloseBtn.addEventListener('click', () => this.closeMediaEditor());
     d.mediaDone.addEventListener('click', () => this.closeMediaEditor());
     d.mediaScrim.addEventListener('click', (e) => { if(e.target === d.mediaScrim) this.closeMediaEditor(); });
     d.mediaForm.addEventListener('submit', (e) => this.submitMediaForm(e));
+    d.mediaType.addEventListener('change', () => this.updateMediaFormType());
     d.mediaUrl.addEventListener('input', () => {
       if(this.mediaPendingSrc){
         this.mediaPendingSrc = '';
         d.mediaFile.value = '';
-        d.mediaHint.textContent = 'Figures appear in a floating deck while the caret is inside this marked passage.';
+        this.updateMediaFormType();
       }
     });
     d.mediaFile.addEventListener('change', () => {
       const file = d.mediaFile.files[0];
       if(!file) return;
+      if(d.mediaType.value === 'video'){
+        d.mediaHint.textContent = 'Video uploads are not stored locally; paste a direct video file URL/path instead.';
+        d.mediaFile.value = '';
+        return;
+      }
       if(!file.type.startsWith('image/')){
         d.mediaHint.textContent = 'Choose an image file (PNG, JPEG, GIF, WebP, SVG…).';
         d.mediaFile.value = '';
@@ -7927,7 +8710,7 @@ const App = {
       reader.onload = () => {
         this.mediaPendingSrc = String(reader.result);
         d.mediaUrl.value = '';
-        d.mediaHint.textContent = `${file.name} selected (${Math.round(file.size / 1024)} KB). Add figure to attach it.`;
+        d.mediaHint.textContent = `${file.name} selected (${Math.round(file.size / 1024)} KB). Add media to attach it.`;
       };
       reader.onerror = () => { d.mediaHint.textContent = 'That file could not be read.'; };
       reader.readAsDataURL(file);
@@ -7953,7 +8736,7 @@ const App = {
       if(!btn || !mark || !Array.isArray(mark.media)) return;
       mark.media = mark.media.filter(x => x.id !== btn.dataset.mediaRemove);
       if(!mark.media.length) delete mark.media;
-      this.dom.mediaHint.textContent = 'Figure removed.';
+      this.dom.mediaHint.textContent = 'Media removed.';
       this.renderMediaEditor();
       this.saveMediaChanges();
     });
@@ -8083,6 +8866,7 @@ document.addEventListener('DOMContentLoaded', () => App.init());
      Pomoudying.getGlobalStats()          // -> { lessons, runs, avgWpm, avgAccuracy, ... }
      Pomoudying.getBadges()               // -> earned and in-progress badge list
      Pomoudying.exportStats()             // -> detailed local stats export JSON
+     Pomoudying.exportAllStats()          // -> merged archive of local and loaded profiles
      Pomoudying.importOtherUserStats(json) // -> store one user's stats separately
      Pomoudying.getOtherUserStats()        // -> imported users' stats snapshots
      Pomoudying.on('checkpoint', fn)      // events: start, keystroke, error,
@@ -8153,6 +8937,7 @@ window.Pomoudying = {
   getGlobalStats(){ return collectGlobalStats(Storage.loadStats()); },
   getBadges(){ return badgeStatuses(App.achievements || Storage.loadBadges()); },
   exportStats(){ return JSON.stringify(App.buildStatsExport(), null, 2); },
+  exportAllStats(){ return JSON.stringify(App.buildStatsArchive(), null, 2); },
   importOtherUserStats(json){ return App.importOtherUserStats(json); },
   getOtherUserStats(){ return JSON.parse(JSON.stringify(Storage.loadOtherUserStats())); },
   on(evt, fn){ App.bus.addEventListener(evt, fn); },
@@ -8206,5 +8991,9 @@ window.Pomoudying = {
 // Keep integrations written for the previous names working after the rename.
 window.Studyping = window.Pomoudying;
 window.TypingStudio = window.Pomoudying;
+
+if(typeof module === 'object' && module.exports){
+  module.exports = { TypingEngine, strokeQuality, normalizeStrokeReports, mergeStrokeReports, buildCommunityStrokeInsights };
+}
 
 })();

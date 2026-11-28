@@ -1,0 +1,493 @@
+{
+  "format": "pomoudying-user-stats.v1",
+  "exportedAt": "2026-11-28T22:04:18.695Z",
+  "app": {
+    "name": "Pomoudying",
+    "statsSchemaVersion": 1,
+    "historyNote": "Run-by-run history is recorded from the first export feature release; earlier activity is available only in lesson aggregates."
+  },
+  "identity": {
+    "userId": "ruyez905pren",
+    "firstSeenAt": "2026-11-28T22:02:30.158Z",
+    "idGeneratedAt": "2026-11-28T22:02:30.158Z",
+    "idStrategy": "coarse-derived.v1",
+    "persistent": true,
+    "currentSessionId": "session-adf11c9f-8428-4081-8487-93aa8d6c7b04",
+    "currentSessionStartedAt": "2026-11-28T22:02:30.159Z",
+    "sessionPersistent": true
+  },
+  "summary": {
+    "lessons": 0,
+    "runs": 0,
+    "avgWpm": null,
+    "avgAccuracy": null,
+    "bestWpm": null,
+    "lastAt": null,
+    "longestCleanStreak": 54
+  },
+  "fragmentCoverage": {
+    "version": 1,
+    "lessons": {
+      "plexnudpto": {
+        "fragmentCount": 4,
+        "visitedMask": 1
+      }
+    }
+  },
+  "courses": [
+    {
+      "courseId": "odos-odo",
+      "title": "TODOS",
+      "lessonIds": [
+        "day-ay"
+      ]
+    },
+    {
+      "courseId": "te-ate",
+      "title": "Invertabrates",
+      "lessonIds": [
+        "trod-to-th-nima-ingd",
+        "los-uat-etes-de-nth",
+        "los-inco-ilo-una-fo-de-cio",
+        "los-de-ida-la-dis-del-smo",
+        "lave-cot-uc",
+        "es-ages",
+        "mar-log-gl",
+        "arco-ico-al-is",
+        "rco-etic-bal-y-ori-ut-lave",
+        "um-ia-an-pene",
+        "ph-ul-san-ne",
+        "ph-ki-dra-de-barr",
+        "yly-ic",
+        "arb-net-hroz",
+        "iral-ia",
+        "ylu-eto-anos-fle",
+        "hyl-nath",
+        "phy-roti",
+        "hy-proc",
+        "lum-at-sano-lan"
+      ]
+    },
+    {
+      "courseId": "raw-ab",
+      "title": "raw-lab",
+      "lessonIds": [
+        "17-nov-ch-ibuj",
+        "10-nov-hyl-opod-ii-dra",
+        "16-ct-lum-cnid-cora",
+        "22-sep-ma",
+        "24-sep-st",
+        "6-oct-nnel",
+        "8-ubr-dos",
+        "13-oct-co-m",
+        "11-ctin-zoa",
+        "11-ep-mint",
+        "11-ep-phor",
+        "25-aug-me",
+        "15-sep-la-m",
+        "lmin-11-ep"
+      ]
+    },
+    {
+      "courseId": "bzoo-la",
+      "title": "labzoo",
+      "lessonIds": [
+        "1-lav-nom",
+        "2-ra-phyl-rif",
+        "unit-2-ara-ph-fe",
+        "8-um-ol",
+        "9-um-ra-hylu-dig",
+        "10-hylu-poda",
+        "itch-dos-ops-si-pal",
+        "pr-de-abor-13-ali-de-amp-ur",
+        "plexnudpto"
+      ]
+    },
+    {
+      "courseId": "rnit-to",
+      "title": "ornito",
+      "lessonIds": [
+        "prel-lud",
+        "que-es-un-ave-5d",
+        "ogy-mol",
+        "la-olid-st-y-el-ca-de-ma-tivo",
+        "ur-to",
+        "erm-y-ra-vi",
+        "i-la-enog-ic",
+        "ii-omia-y-la-ci-fosi-de-las-zas-de-ofen-a-los-ac",
+        "iii-pis-e-io-de-la-ienc-la-po-opo-f",
+        "iv-luc-de-as-ni-del-elo-y-om-evol",
+        "v-las-tera-el-on-y-epi",
+        "2do-nfo",
+        "nes-io",
+        "ar-no-as",
+        "tor-de-la-orn-col-us-on-tifi-in",
+        "ter-of-gene-ver-in-5-spp-of-fo-co-is-in-env-ient",
+        "wo-ex",
+        "cial-as",
+        "parcial-passeriformes-rasgos",
+        "yec-oye"
+      ]
+    },
+    {
+      "courseId": "aper-pape",
+      "title": "papers",
+      "lessonIds": [
+        "a-hy-of-xtan-uin-av-phen-bin-olog-and",
+        "mpa-of-ara-tio-ods-and-heir-mpa-on-eci-tree-to",
+        "an-ive-ston-ag-hamp-and-nze",
+        "ce-and-ligi-omp-or-ibl-pl-lms"
+      ]
+    },
+    {
+      "courseId": "ai-cai",
+      "title": "français",
+      "lessonIds": [
+        "in-1-ion",
+        "la-amm-he",
+        "la-ire-de-ha",
+        "nc-entr-a-y-a",
+        "ar-ks",
+        "le-yst-du-ary-le"
+      ]
+    },
+    {
+      "courseId": "fic-nai",
+      "title": "FICTIONAI",
+      "lessonIds": [
+        "que-es-el-acul-de-as-ram",
+        "el-cu-de-as-ama",
+        "mpt-de-cu-a-ui-ra",
+        "til-ion-sona",
+        "romp-oj-de-efe-son",
+        "omp-gen",
+        "prom-1-de-cena-a-pla",
+        "pro-2-de-fila-de-guio-ecn-a-romp-fin",
+        "montaje-fragmentado-pomoudying",
+        "salida-plano-tipeo-metaprompt1"
+      ]
+    },
+    {
+      "courseId": "ansk-ansk",
+      "title": "Sanskrit",
+      "lessonIds": [
+        "lv-hta",
+        "dr-hkha-dah-am-vaya-sto",
+        "irav-ca"
+      ]
+    },
+    {
+      "courseId": "ta-ndat",
+      "title": "metalhead-foundations",
+      "lessonIds": [
+        "ngo-fang"
+      ]
+    },
+    {
+      "courseId": "ndr-vin-ri",
+      "title": "Comprendre Evolving Crisis",
+      "lessonIds": [
+        "01-le-an-du-odu",
+        "02-le-rage-a-un-cont",
+        "02-la-uc-ml",
+        "03-des-ilit-dans-un-seul-ich",
+        "03-le-sig-qui-s-pt",
+        "04-un-ote-usi-acti",
+        "04-l-etat-et-le-yc-de-vi",
+        "05-le-text-es-plus-que-de-lyph",
+        "05-les-nnee-et-la-ance",
+        "06-si-sans-veu",
+        "06-le-oteu-de-pp",
+        "07-le-de-ten-la-mo",
+        "07-efi-dif-an-as",
+        "08-es-omm-com-ansa",
+        "09-se-uve-ns-eler",
+        "10-urer-le-emps-uit",
+        "11-vu-fina-nte-la-ite"
+      ]
+    },
+    {
+      "courseId": "apt-hr",
+      "title": "chapter-three",
+      "lessonIds": [
+        "ion-to-the-ma-ingd"
+      ]
+    },
+    {
+      "courseId": "el-ppeu",
+      "title": "développeur",
+      "lessonIds": [
+        "js-bas",
+        "yth-cs",
+        "ea-ec",
+        "glos-ecn-con-y-pra-op-fo-nee",
+        "ota-de-lase-er-de-rma-ops-y-hoot-de-on",
+        "ri-de-afo-vops-y-rou-de-uc",
+        "no-de-as-ii-ooti-anza-de-ento-lin-erpr-he-or-y-sili-en-oduc",
+        "ui-udio-ii-evo"
+      ]
+    },
+    {
+      "courseId": "ser-d-mid-op",
+      "title": "Observation d'Oedipomidas leucopus",
+      "lessonIds": [
+        "17-ct-20"
+      ]
+    },
+    {
+      "courseId": "tar-cap-geno",
+      "title": "Target Capture Phylogenomics",
+      "lessonIds": [
+        "01-act-and-ti",
+        "02-ling-and-nc-ly",
+        "03-ral-dent-kflo",
+        "04-nc-geno-hm",
+        "05-cies-ee-th",
+        "06-esu-ce-reco-nd-para-de",
+        "07-ult-eci-tr-and-ua-ng",
+        "08-lts-gene-rees-and-gy-co",
+        "09-cu-par-ra-etho",
+        "ogou-or",
+        "10-sion-omm-and-onc",
+        "iloe-pt"
+      ]
+    }
+  ],
+  "runSummary": {
+    "runCount": 0,
+    "totalTypingTimeMs": 0,
+    "totalReadingTimeMs": 0,
+    "keystrokes": 0,
+    "correctKeystrokes": 0,
+    "errors": 0,
+    "backspaces": 0,
+    "averageWpm": null,
+    "averageAccuracy": null,
+    "longestCleanStreak": null
+  },
+  "courseStats": [
+    {
+      "courseId": "odos-odo",
+      "title": "TODOS",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "te-ate",
+      "title": "Invertabrates",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "raw-ab",
+      "title": "raw-lab",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "bzoo-la",
+      "title": "labzoo",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "rnit-to",
+      "title": "ornito",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "aper-pape",
+      "title": "papers",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "ai-cai",
+      "title": "français",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "fic-nai",
+      "title": "FICTIONAI",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "ansk-ansk",
+      "title": "Sanskrit",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "ta-ndat",
+      "title": "metalhead-foundations",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "ndr-vin-ri",
+      "title": "Comprendre Evolving Crisis",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "apt-hr",
+      "title": "chapter-three",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "el-ppeu",
+      "title": "développeur",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "ser-d-mid-op",
+      "title": "Observation d'Oedipomidas leucopus",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    },
+    {
+      "courseId": "tar-cap-geno",
+      "title": "Target Capture Phylogenomics",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "totalReadingTimeMs": 0,
+      "keystrokes": 0,
+      "correctKeystrokes": 0,
+      "errors": 0,
+      "backspaces": 0,
+      "averageWpm": null,
+      "averageAccuracy": null,
+      "longestCleanStreak": null
+    }
+  ],
+  "lessonRunStats": {},
+  "lessonStats": {},
+  "sessions": [
+    {
+      "sessionId": "session-adf11c9f-8428-4081-8487-93aa8d6c7b04",
+      "startedAt": "2026-11-28T22:02:30.159Z",
+      "runCount": 0,
+      "totalTypingTimeMs": 0,
+      "courseIds": [],
+      "lessonIds": []
+    }
+  ],
+  "runs": []
+}

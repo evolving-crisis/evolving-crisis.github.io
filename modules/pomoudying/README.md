@@ -189,6 +189,15 @@ lesson text, individual typed characters, or browser/device details. Run history
 begins when this feature is deployed; older activity is represented only by
 existing lesson aggregates.
 
+The stats arcade also has **Export all stats**. It downloads one
+`pomoudying-stats-archive.v1` file containing this browser's personal export,
+locally imported profiles, and stats profiles already loaded from the static
+lesson archive, deduplicated by user ID. To publish that snapshot as the
+default archive, place the downloaded JSON file in `lessons/`; the generated
+manifest discovers it and loads every profile on refresh. The archive can
+contain pseudonymous IDs and detailed run history, so only publish data you
+intend to share.
+
 **Import other stats** accepts one stats export and stores it in a separate
 `pomoudying.otherUserStats.v1` collection. Imported stats never affect this
 browser's own scores, averages, lessons, or run history. The user ID is the
@@ -225,6 +234,12 @@ Clean-streak rankings require the new reported streak field; old aggregate
 exports cannot reconstruct consecutive correct keys from total counts. The
 dashboard's archive ghost/shadow comparison recalculates when snapshots are
 loaded or imported; it is a local comparison, not a live global service.
+The arcade's **Stroke atlas** combines available per-lesson stroke reports:
+first-known glyph traces use the earliest included `firstAt` timestamp (ties
+share credit), common snags add weighted misses across profiles, and the accent
+reliquary counts glyphs with at least one exact stroke. Its first-stroke and
+accent-path podiums, like the rest of the arcade, are snapshot comparisons; an
+older missing export can change who appears first, and the atlas is not live.
 Missing data is left out rather than treated as zero, and summaries may still
 reflect different time windows across exports.
 
@@ -374,7 +389,7 @@ shape/underline cues as well as color-independent correctness feedback. Devices
 that report a slow display update use a static stroke cue instead of per-key
 motion, and disable transitions and backdrop blur.
 
-### Marks, masks, and figures
+### Marks, masks, and media
 
 Marks save useful passages; masks hide passages so they can be recalled on a
 later run. Both are edited in Command mode and shown in the **Marks & masks**
@@ -389,13 +404,37 @@ drawer.
 - Completion reports how many masked passages were recalled cleanly.
 - **Practice these** turns ordinary marks into a reusable lesson. Marks and
   masks can be exported/imported independently of lessons.
+- Marks supplied by static lesson packs refresh an existing saved mark with the
+  same ID while preserving its local usage history.
 
-A mark may also carry a figure deck. Add images by URL or upload (uploads are
-stored as data URLs in that browser, with a 1.5 MB limit). Figures travel with
+A mark may also carry a media deck. Add images by URL or upload (uploads are
+stored as data URLs in that browser, with a 1.5 MB limit). Images travel with
 the mark and appear while its passage is active; a sufficiently detailed
 figure can take the main stage while the typing view moves to picture-in-
-picture. Masks never display figures, so hidden text stays hidden. The deck can
+picture. Masks never display media, so hidden text stays hidden. The deck can
 be disabled without deleting its media.
+
+Videos can also be attached from the media editor by choosing **Video** and
+providing a direct video-file URL or relative path. The optional `playback`
+field is set in the mark's media data, for example
+`{ "type": "video", "src": "videos/clip.mp4", "caption": "...", "playback": "once" }`.
+It may be `range` (the default), `once`, `loop`, or `playlist`. Existing media
+entries without a `type` continue to load as images. Video uploads and
+YouTube/Vimeo page URLs are not supported.
+
+When typing reaches a video cue, playback starts from the beginning. The
+`range` mode pauses and resets the video when the caret leaves the marked
+passage. `once` keeps the video visible after the caret leaves, plays it through,
+and holds its final frame until another video cue. `loop` repeats the current
+video until another cue. `playlist` advances through all video items on the mark
+in order, then restarts at the first item. It plays during active typing and
+active Command-mode reading, pauses when either activity pauses, and resumes at
+the same point. Playlist audio is enabled, and its playback rate follows live
+typing speed gently, bounded to 0.95×–1.05× around the lesson's target WPM.
+Clips remain whole; their playback is not cut or synchronized to individual
+words. The native controls can pause or seek. Browsers may block autoplay with
+audio until a user gesture. Only browser-supported direct video files should be
+used. Masks never display media, so hidden text stays hidden.
 
 Lesson text preserves internal line breaks and tabs, and normalizes typed
 input and lesson text to NFC so composed accents match. Spaces and tabs are
@@ -421,9 +460,10 @@ Pomoudying.on("lessonComplete", event => {
 ```
 
 The API also exposes `loadLesson`, `courses`, `marks`, `getState`,
-`getGlobalStats`, `exportStats`, `setSoundEnabled`, `setTheme`, `exportData`,
-and `importData`. `importOtherUserStats(json)` stores a stats export separately
-from local results; `getOtherUserStats()` returns those imported snapshots.
+`getGlobalStats`, `exportStats`, `exportAllStats`, `setSoundEnabled`, `setTheme`,
+`exportData`, and `importData`. `importOtherUserStats(json)` stores a stats
+export separately from local results; `getOtherUserStats()` returns those
+imported snapshots.
 Events include `start`, `keystroke`, `error`, `wordComplete`, `checkpoint`,
 `lessonLoaded`, `lessonComplete`, `lessonAdded`, `lessonEdited`, `ready`,
 `paused`, `resumed`, `markAdded`, and `markRemoved`. Use `off(event, handler)`

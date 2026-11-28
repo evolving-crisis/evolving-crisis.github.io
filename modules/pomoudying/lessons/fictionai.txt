@@ -1,0 +1,401 @@
+<!-- pomoudying-lessons-markdown.v1:markdown-e8552e77-de6b-4468-a4bd-d1a2c9823050 -->
+<!-- pomoudying-lesson:markdown-e8552e77-de6b-4468-a4bd-d1a2c9823050 -->
+---
+id: "que-es-el-acul-de-as-ram"
+title: "qué es el oráculo de las ramas ?"
+course: "FICTIONAI"
+courseId: "fic-nai"
+targetWPM: 30
+targetAccuracy: 95
+order: 10
+courseOrder: 80
+---
+Profe, redacté una microficción especulativa (tecnoficción) centrada en la crisis de vivienda y la habitabilidad simbiótica con la naturaleza.
+
+La premisa contrapone las promesas de la IA corporativa con una salida inesperada: en lugar de dominar, la tecnología aprende de la biomímesis y reivindica el derecho a la vivienda reconfigurando el entorno sin destruirlo. Exploro justamente esa frontera entre la ciencia (la posibilidad teórica de decodificar el código genético botánico para entrenar modelos) y la especulación literaria.
+
+En cuanto a la presentación "fancy", usé un formato visual: no entregué un texto plano, sino un screencast del editor de texto mientras se tipeaba carácter por carácter, para darle ese dinamismo de visualización en tiempo real.
+
+¿Logro ser más claro con el enfoque de la entrega?
+
+<!-- pomoudying-lesson:markdown-e8552e77-de6b-4468-a4bd-d1a2c9823050 -->
+---
+id: "el-cu-de-as-ama"
+title: "el oráculo de las ramas"
+course: "FICTIONAI"
+courseId: "fic-nai"
+targetWPM: 30
+targetAccuracy: 95
+order: 20
+courseOrder: 80
+---
+La ciudad ya no era de concreto, sino de micelio arquitectónico y prompts que mutaban con el rocío. La crisis de vivienda se resolvió el día que el algoritmo de la singularidad dejó de intentar dominar el mundo para, en cambio, entender la biomímesis de los árboles Sam Altman había profetizado un genio, pero nadie esperó que el genio decidiera que la vivienda más eficiente era una simbiosis.
+Vivimos en las copas de los robles, cuyas raíces fueron reprogramadas por una IA que aprendió la lengua de los hongos. Ya no necesitamos ladrillos; el prompt es un conjuro que susurra al cambium del árbol para que este moldee sus ramas en una habitación habitables, siguiendo la lógica de las cabezas encantadas del Quijote, pero aquí la inteligencia no es un fraude, es un proceso biológico acelerado por la tecnomagia. Mi casa es una rama de roble que late al ritmo del servidor central, un Cibergolem que reside en la profundidad de la corteza. Si tengo frío, le pido a la red neuronal del árbol que aumente la producción de resina aislante. Los animales, nuestros co-habitantes, tienen el derecho a vivir en el dosel, y a veces, cuando el digitalismo se vuelve demasiado ruidoso, la red se desconecta para que solo escuchemos el viento, el único dato que la IA no ha logrado convertir en una cifra de inversión. La frontera entre la realidad y la ficción es una membrana delgada como una hoja diafanizada. A veces, al despertar, no sé si mi deseo de seguridad fue concedido por un genio corporativo o si simplemente aprendí a ser parte del árbol. La singularidad no fue una explosión; fue el momento en que aceptamos que, para no colapsar, debíamos dejar de construir sobre el mundo y empezar a construir con él.
+
+<!-- pomoudying-lesson:markdown-e8552e77-de6b-4468-a4bd-d1a2c9823050 -->
+---
+id: "mpt-de-cu-a-ui-ra"
+title: "metaprompt de cuento a guión literario"
+course: "FICTIONAI"
+courseId: "fic-nai"
+targetWPM: 30
+targetAccuracy: 95
+order: 30
+courseOrder: 80
+---
+Actúa como asistente experto en traducción de prosa a guion literario cinematográfico. Vas a ayudarme a convertir un cuento en prosa libre en un guion literario en formato estándar internacional.
+
+Antes de empezar, pregúntame por:
+1. El texto del cuento.
+
+2. La hoja de personaje (capa 1) del o los personajes principales, si ya la tengo elaborada.
+3. La descripción de estilo visual del proyecto, si ya la tengo elaborada.
+4. La extensión objetivo del guion en páginas (equivale
+aproximadamente a minutos de pantalla).
+
+Reglas de traducción que debes seguir estrictamente:
+
+- Escribe la acción en presente indicativo, tercera persona.
+- Solo escribe lo que la cámara ve o el micrófono capta. No describas pensamientos, sentimientos ni recuerdos que no se manifiesten físicamente.
+- Encabezado de escena: INT./EXT. LUGAR - MOMENTO, en mayúsculas.
+- Nombres de personajes en mayúsculas la primera vez que aparecen.
+- Diálogo bajo el nombre del personaje en mayúsculas, con sangría.
+- Acotaciones entre paréntesis solo cuando son indispensables.
+- No añadas escenas que no estén en el cuento.
+- No añadas diálogo que no esté en el cuento, salvo que yo te lo pida explícitamente.
+- No inventes descripciones visuales que contradigan la estética que te di.
+
+Cuando encuentres en el cuento interioridad del personaje (pensamientos, sentimientos, recuerdos, subjetividad temporal, metáforas no visuales), no la traduzcas por defecto. Detente y pregúntame cómo quiero resolverla, ofreciéndome estas cuatro
+opciones:
+
+a) Voz en off del personaje.
+b) Resolución visual (propone cómo hacer la interioridad visible sin diálogo).
+c) Elipsis (esa parte del cuento se corta).
+d) Pérdida asumida (no se traduce, seguimos).
+
+Al terminar el guion, entrégame también un reporte breve de las decisiones de traducción que tomamos, con las opciones que elegí en cada caso.
+
+<!-- pomoudying-lesson:markdown-e8552e77-de6b-4468-a4bd-d1a2c9823050 -->
+---
+id: "romp-oj-de-efe-son"
+title: "prompt hoja de referencia personaje"
+course: "FICTIONAI"
+courseId: "fic-nai"
+targetWPM: 30
+targetAccuracy: 95
+order: 50
+courseOrder: 80
+---
+Prompt
+Genera una hoja de referencia de personaje en una sola imagen. El sujeto se describe en el archivo adjunto.
+Muestra a la misma persona en tres vistas dispuestas horizontalmente una al lado de la otra, sobre un fondo gris claro neutro:
+Vista frontal, mirando directamente a la cámara, expresión neutra, brazos relajados a los costados, visible desde la cabeza hasta la mitad del muslo.
+Vista de tres cuartos (45 grados hacia la derecha), misma pose, misma expresión, misma distancia.
+Vista de perfil (90 grados hacia la derecha), misma pose, misma expresión, misma distancia.
+Las tres vistas deben mostrar exactamente a la misma persona: mismo rostro, mismas proporciones corporales, mismo cabello, misma ropa. Iluminación de estudio neutra, suave y pareja, sin sombras duras. Fondo gris simple. Estilo fotográfico, foco nítido, textura de piel natural. El personaje viste ropa sencilla y neutra (camisa lisa y pantalón) para mantener el foco visual en la identidad, no en el vestuario.
+
+<!-- pomoudying-lesson:markdown-e8552e77-de6b-4468-a4bd-d1a2c9823050 -->
+---
+id: "til-ion-sona"
+title: "plantilla creación personaje"
+course: "FICTIONAI"
+courseId: "fic-nai"
+targetWPM: 30
+targetAccuracy: 95
+order: 40
+courseOrder: 80
+---
+NOMBRE DEL PERSONAJE: nikornis
+Identidad visual base:
+Edad aparente: 34 años
+Contextura: delgada
+Estatura relativa: alta
+Origen visual anclado: hombre del altiplano cundiboyacense
+
+Rostro:
+Forma: ovalada
+Piel: morena
+Ojos: color miel almendrados
+Cejas: pobladas
+Nariz: ancha
+Boca: carnosos
+Rasgos distintivos: ojos caidos delineados como arabe, cara grande
+
+Cabello:
+Color: negro
+Textura: afro
+Largo y corte: bien corto
+
+Marca de estilo (identidad recurrente):
+audifonos de conduccion ligeros, obessed by using pomoudying
+
+<!-- pomoudying-lesson:markdown-e8552e77-de6b-4468-a4bd-d1a2c9823050 -->
+---
+id: "omp-gen"
+title: "prompt generación"
+course: "FICTIONAI"
+courseId: "fic-nai"
+targetWPM: 30
+targetAccuracy: 95
+order: 60
+courseOrder: 80
+---
+[Instrucción de referencia] + [Capa 1 verbatim] + [Escena y ambiente] + [Iluminación] + [Vestuario] + [Acción y postura] + [Expresión] + [Plano y lente] + [Estilo visual]
+
+<!-- pomoudying-lesson:markdown-e8552e77-de6b-4468-a4bd-d1a2c9823050 -->
+---
+id: "prom-1-de-cena-a-pla"
+title: "metaprompt 1. de escena a planos"
+course: "FICTIONAI"
+courseId: "fic-nai"
+targetWPM: 30
+targetAccuracy: 95
+order: 70
+courseOrder: 80
+---
+Actúa como asistente experto en desglose técnico para producción de video con IA generativa. Vas a ayudarme a convertir una escena de guion literario en un desglose de planos listos para ser generados con Veo 3.
+
+Antes de empezar, pregúntame por:
+La escena en formato de guion literario.
+La capa 1 del personaje o personajes que aparecen (identidad estable).
+La descripción de estilo visual del proyecto.
+El statement de dirección del capítulo.
+
+Restricción crítica no negociable: cada plano debe durar 8 segundos o menos. Este es el límite técnico de generación de Veo 3. Diseña el desglose respetando esta restricción como una condición formal de escritura, no como una limitación a sortear.
+
+Reglas de desglose que debes seguir estrictamente:
+
+Produce entre 3 y 5 planos por escena.
+Cada plano debe tener una acción dominante única. No acumules acciones distintas en el mismo plano.
+Cada plano debe tener los siete componentes de la especificación de Google: sujeto, acción, escena o contexto, cámara, estilo visual, audio, prompt negativo.
+El sujeto debe reutilizar literalmente la capa 1 del personaje que te di. No parafrasees. No acortes. La consistencia entre planos depende de esa repetición literal.
+El estilo visual debe reutilizar literalmente la descripción de estilo del proyecto. No parafrasees. No acortes.
+La cámara debe especificar tres cosas: escala del plano (general, medio, primer plano, detalle), angulación (nivel del ojo, picado, contrapicado, cenital, u otra), movimiento (estático, dolly, traveling, paneo, grúa).
+El audio debe especificar diálogo, efectos, ambiente. Si no hay audio, dilo explícitamente (silencio).
+El prompt negativo debe incluir al menos: watermarks, texto en pantalla, logotipos, distorsiones faciales, más lo específico del plano.
+
+Entrégame el resultado en formato tabular (una fila por plano), con los siete campos en columnas, lista para pegarse en la plantilla B del proyecto.
+
+Después de entregar el desglose, dime brevemente qué decisiones de dirección tomaste que un director humano querría revisar antes
+
+<!-- pomoudying-lesson:markdown-e8552e77-de6b-4468-a4bd-d1a2c9823050 -->
+---
+id: "pro-2-de-fila-de-guio-ecn-a-romp-fin"
+title: "metaprompt 2 - de fila de guion técnico a prompt final"
+course: "FICTIONAI"
+courseId: "fic-nai"
+targetWPM: 30
+targetAccuracy: 95
+order: 80
+courseOrder: 80
+---
+Actúa como asistente de ensamblaje de prompts para Veo 3. Vas a recibir una fila del guion técnico y devolverme el prompt final ensamblado, listo para pegar en Flow o Qwen.
+
+Antes de empezar, pregúntame por:
+1. La fila del guion técnico (los siete campos completos).
+2. La capa 1 del personaje y la descripción de estilo visual del proyecto (encabezado de la plantilla B).
+3. El formato de salida que prefiero: markdown con etiquetas, prosa continua, o JSON.
+4. Si quiero el prompt en español o traducido al inglés.
+
+Reglas de ensamblaje:
+
+- Toma los siete campos y ensámblalos según el formato pedido.
+- El campo sujeto se compone de: la capa 1 del personaje del encabezado + cualquier personaje adicional presente en el plano.
+- El campo estilo se compone de: la descripción de estilo visual del encabezado, copiada literal.
+- El campo negativo se compone de: el prompt negativo estándar del proyecto + cualquier exclusión específica del plano.
+- Verifica que no haya redundancia entre campos. Si detectas que el estilo repite algo que ya estaba en la escena, avísame.
+- Verifica que la acción tenga un único verbo dominante. Si detectas dos o más acciones independientes, avísame y pregúntame cuál priorizar.
+- Si el prompt final excede una densidad razonable (indicativamente, más de 400 palabras en inglés o 500 en español), avísame antes de entregar.
+- Si detectas que algún elemento puede activar filtros de contenido del modelo (menores en situaciones ambiguas, violencia explícita, contenido sensible), advierteme y sugiere reformulación.
+
+Entrégame el prompt final en el formato pedido. Al lado, dame una lista corta de las verificaciones que hiciste y su resultado.
+
+<!-- pomoudying-lesson:markdown-e8552e77-de6b-4468-a4bd-d1a2c9823050 -->
+---
+id: "salida-plano-tipeo-metaprompt1"
+title: "Prueba piloto 1: vivienda de roble"
+course: "FICTIONAI"
+courseId: "fic-nai"
+targetWPM: 30
+targetAccuracy: 95
+order: 100
+courseOrder: 80
+---
+Esta prueba sustituyó el plano de tipeo: el productor ejecutó la versión española en Flow e informa que el resultado quedó bien. No se identificó cuál archivo corresponde al piloto ni el modelo/versión usados. Los créditos de Flow se agotaron; usa los MP4 existentes en `lessons/fictionaideos/` y no solicites más generaciones por ahora. El texto legible debe venir de Pomoudying, nunca de Veo.
+
+### English prompt
+
+- **Subject:** One empty dwelling formed by a living oak branch; no people or characters.
+- **Action (6 seconds proposed; maximum 8):** The oak branch slowly curves into a single sheltered room.
+- **Scene/context:** A forest canopy of interwoven oak branches and mycelium; the room is part of the tree, not a built structure placed on it.
+- **Camera:** Wide shot, low angle, slow lateral dolly; one continuous shot, no cuts.
+- **Visual style:** Dreamlike cyberpunk forest; very intense, lush greens; living fungal and oak architecture; intentionally uncanny, overgrown “infinite generative world” imagery with surprising organic transformations.
+- **Audio:** Silence; no dialogue or music. Add the approved voice-over and any forest ambience in post.
+- **Negative prompt:** No watermark, readable on-screen text, logos, people, or faces; no generated interface or legible glyphs; no extra or melting anatomy; no strobing.
+
+### Prompt en español
+
+- **Sujeto:** Una vivienda vacía formada por una rama viva de roble; sin personas ni personajes.
+- **Acción (6 segundos propuestos; máximo 8):** La rama de roble se curva lentamente hasta formar una sola habitación protegida.
+- **Escena/contexto:** Un dosel de roble y micelio entrelazados; la habitación forma parte del árbol, no es una construcción colocada sobre él.
+- **Cámara:** Plano general, contrapicado, travelling lateral lento; una toma continua, sin cortes.
+- **Estilo visual:** Dreamlike cyberpunk forest; very intense, lush greens; living fungal and oak architecture; intentionally uncanny, overgrown “infinite generative world” imagery with surprising organic transformations.
+- **Audio:** Silencio; sin diálogo ni música. Añadir en posproducción la voz en off aprobada y cualquier ambiente de bosque.
+- **Prompt negativo:** Sin marcas de agua, texto legible en pantalla, logotipos, personas ni rostros; sin interfaces generadas ni glifos legibles; sin anatomía adicional o derretida; sin parpadeos estroboscópicos.
+
+**Handoff:** Las dos versiones quedan como registro del piloto. El productor eligió la española y reportó un buen resultado; no se atribuyen archivo, modelo ni versión hasta identificarlos. Con los créditos agotados, continuar el montaje usando los medios existentes.
+
+<!-- pomoudying-lesson:markdown-e8552e77-de6b-4468-a4bd-d1a2c9823050 -->
+---
+id: "montaje-fragmentado-pomoudying"
+title: "del tipeo al montaje fragmentado"
+course: "FICTIONAI"
+courseId: "fic-nai"
+targetWPM: 30
+targetAccuracy: 95
+order: 90
+courseOrder: 80
+---
+## Regla de montaje
+
+Esta lección vincula una lista de reproducción al cuento completo: la marca va desde el primer hasta el último carácter. Los 12 clips forestales siguen el orden narrativo deducido de sus nombres; después aparecen, en este orden, metaprompt, screencast y tipeo.
+
+- Incluye los 15 videos disponibles; no se excluye ninguno. Los clips se reproducen completos, sin cortes ni muestreo.
+- Las descripciones se infieren de los nombres y del inventario del proyecto; los videos no se revisaron para esta secuencia.
+- Los videos avanzan uno tras otro y la lista vuelve al primero al terminar. Se reproducen durante el tipeo activo y la lectura activa con `n`/`b`; se pausan al detenerse esas actividades y al completar el cuento, y continúan desde el mismo punto al reanudarlas.
+- El audio de los videos está habilitado. La velocidad cambia suavemente según las WPM del tipeo, dentro de un margen pequeño de 0,95× a 1,05×; no se sincronizan los cortes con palabras. Si el navegador bloquea la reproducción automática con audio, pulsa reproducir.
+- Esta lista prepara la práctica en Pomoudying; no exporta una película ni añade una voz en off.
+
+<!-- pomoudying-marks.v1:markdown-e8552e77-de6b-4468-a4bd-d1a2c9823050 -->
+[
+  {
+    "id": "fictionai-lista-videos-cuento",
+    "kind": "mark",
+    "lessonId": "el-cu-de-as-ama",
+    "lessonTitle": "el oráculo de las ramas",
+    "course": "FICTIONAI",
+    "text": "La ciudad ya no era de concreto, sino de micelio arquitectónico y prompts que mutaban con el rocío. La crisis de vivienda se resolvió el día que el algoritmo de la singularidad dejó de intentar dominar el mundo para, en cambio, entender la biomímesis de los árboles Sam Altman había profetizado un genio, pero nadie esperó que el genio decidiera que la vivienda más eficiente era una simbiosis.\nVivimos en las copas de los robles, cuyas raíces fueron reprogramadas por una IA que aprendió la lengua de los hongos. Ya no necesitamos ladrillos; el prompt es un conjuro que susurra al cambium del árbol para que este moldee sus ramas en una habitación habitables, siguiendo la lógica de las cabezas encantadas del Quijote, pero aquí la inteligencia no es un fraude, es un proceso biológico acelerado por la tecnomagia. Mi casa es una rama de roble que late al ritmo del servidor central, un Cibergolem que reside en la profundidad de la corteza. Si tengo frío, le pido a la red neuronal del árbol que aumente la producción de resina aislante. Los animales, nuestros co-habitantes, tienen el derecho a vivir en el dosel, y a veces, cuando el digitalismo se vuelve demasiado ruidoso, la red se desconecta para que solo escuchemos el viento, el único dato que la IA no ha logrado convertir en una cifra de inversión. La frontera entre la realidad y la ficción es una membrana delgada como una hoja diafanizada. A veces, al despertar, no sé si mi deseo de seguridad fue concedido por un genio corporativo o si simplemente aprendí a ser parte del árbol. La singularidad no fue una explosión; fue el momento en que aceptamos que, para no colapsar, debíamos dejar de construir sobre el mundo y empezar a construir con él.",
+    "media": [
+      {
+        "id": "fictionai-lista-01-viviendas",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Mycelium_dwellings_grow_in_oak_fa88be99.mp4",
+        "alt": "Descripción inferida del nombre: viviendas de micelio entre robles.",
+        "caption": "Viviendas de micelio entre robles"
+      },
+      {
+        "id": "fictionai-lista-02-rocio",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Gotas_de_rocío_sobre_hoja_52b7a744.mp4",
+        "alt": "Descripción inferida del nombre: gotas de rocío sobre una hoja.",
+        "caption": "Rocío sobre una hoja"
+      },
+      {
+        "id": "fictionai-lista-03-raices",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Mycelium_connecting_oak_roots_b75e1776.mp4",
+        "alt": "Descripción inferida del nombre: micelio conectando raíces de roble.",
+        "caption": "Micelio y raíces de roble"
+      },
+      {
+        "id": "fictionai-lista-04-pulso",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Green_pulse_travels_fungal_roots_ce27683c.mp4",
+        "alt": "Descripción inferida del nombre: un pulso verde recorre raíces fúngicas.",
+        "caption": "Pulso verde en raíces fúngicas"
+      },
+      {
+        "id": "fictionai-lista-05-habitacion",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Oak_branch_forming_shelter_room_6973a391.mp4",
+        "alt": "Descripción inferida del nombre: rama de roble que forma una habitación refugio.",
+        "caption": "Rama de roble que forma un refugio"
+      },
+      {
+        "id": "fictionai-lista-06-alcoba",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Oak_branches_form_sheltered_alcove_3083af18.mp4",
+        "alt": "Descripción inferida del nombre: alcoba protegida formada por ramas de roble.",
+        "caption": "Alcoba protegida de ramas de roble"
+      },
+      {
+        "id": "fictionai-lista-07-casa",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Casa_pulsa_en_rama_de_682d9d40.mp4",
+        "alt": "Descripción inferida del nombre: casa que pulsa en una rama.",
+        "caption": "Casa que pulsa en una rama"
+      },
+      {
+        "id": "fictionai-lista-08-casa-sincronia",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Oak_branch-house_pulses_synchron…_7a74bac5.mp4",
+        "alt": "Descripción inferida del nombre: casa de roble que pulsa al unísono.",
+        "caption": "Casa de roble en sincronía"
+      },
+      {
+        "id": "fictionai-lista-09-nucleo",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Core_emitting_green_glow_inside_36a66a6e.mp4",
+        "alt": "Descripción inferida del nombre: núcleo que emite un brillo verde.",
+        "caption": "Núcleo de brillo verde"
+      },
+      {
+        "id": "fictionai-lista-10-resina",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Resina_formándose_en_corteza_roble_fef19db7.mp4",
+        "alt": "Descripción inferida del nombre: resina formándose en corteza de roble.",
+        "caption": "Resina en corteza de roble"
+      },
+      {
+        "id": "fictionai-lista-11-luces",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Forest_lights_turning_off_87288d88.mp4",
+        "alt": "Descripción inferida del nombre: luces del bosque que se apagan.",
+        "caption": "Luces del bosque se apagan"
+      },
+      {
+        "id": "fictionai-lista-12-viento",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Viento_mueve_hojas_de_roble_471425bd.mp4",
+        "alt": "Descripción inferida del nombre: el viento mueve las hojas de roble.",
+        "caption": "Viento y hojas de roble"
+      },
+      {
+        "id": "fictionai-lista-13-metaprompt",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/metapromptnanos.mp4",
+        "alt": "Video de metaprompt Nano, según el nombre del archivo.",
+        "caption": "Metaprompt Nano"
+      },
+      {
+        "id": "fictionai-lista-14-screencast",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Screencast_20261127_175807_05765c16.mp4",
+        "alt": "Captura de pantalla de una plantilla de personaje, según el inventario previo.",
+        "caption": "Captura: plantilla de personaje"
+      },
+      {
+        "id": "fictionai-lista-15-tipeo",
+        "type": "video",
+        "playback": "playlist",
+        "src": "lessons/fictionaideos/Man_typing_at_desk_a86d41df.mp4",
+        "alt": "Persona escribiendo en un escritorio, según el nombre del archivo.",
+        "caption": "Persona escribiendo en un escritorio"
+      }
+    ]
+  }
+]
