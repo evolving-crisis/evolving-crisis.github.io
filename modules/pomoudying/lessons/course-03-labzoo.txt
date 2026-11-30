@@ -1,0 +1,1907 @@
+<!-- pomoudying-lessons-markdown.v1:markdown-f1bd9d02-343b-4d04-8c71-839a8f0d0b7f -->
+<!-- pomoudying-lesson:markdown-f1bd9d02-343b-4d04-8c71-839a8f0d0b7f -->
+---
+id: "1-lav-nom"
+title: "1.  Claves Taxonómicas"
+course: "labzoo"
+courseId: "bzoo-la"
+targetWPM: 30
+targetAccuracy: 95
+order: 10
+courseOrder: 40
+---
+Práctica 1. Claves Taxonómicas
+
+Mario H. Londoño Mesa
+
+Generalidades
+
+A pesar de que a la fecha han sido descritas alrededor de 1.3 millones de especies válidas de animales, algunos zoólogos creen que las especies conocidas hoy día constituyen alrededor del 20% de las especies de animales, y que esta cantidad podría aumentar a 10 millones, o incluso a 200 millones (Edgecombe et al., 2011). Clasificación es el proceso de establecimiento, definición y ordenamiento de los taxa dentro de series jerárquicas de grupos (Lincoln et al., 1998). En las clasificaciones se crean grupos donde se reúnen los organismos con el mayor número de caracteres en común; esto es posible porque todos los organismos están relacionados entre sí en mayor o menor grado por vías evolutivas descendentes.
+El filósofo griego Aristóteles fue el primero en clasificar a los organismos. Su clasificación no fue sistemática, ni produjo un catálogo de sus especies. Tampoco desarrolló una terminología científica que le permitiera tratar de la ordenación de los diversos géneros y especies teniendo en cuenta una nomenclatura en lenguaje habitual. El Estagirita se basó, principalmente, en denominaciones habituales y del habla corriente para sustentar las distinciones y descripciones. Así, reconoce animales sanguíneos y no sanguíneos. En los primeros incluye la mayoría de vertebrados, junto con cefalópodos, crustáceos, insectos y moluscos. El resto conocido en la época, fueron considerados en la segunda agrupación (Aristóteles, 1992) No obstante, el florecimiento de la Sistemática Animal, muchos siglos después, culminó con el trabajo de Linneo (Linnaeus, Linné o L.), en el siglo XVIII, quien propuso una estandarización y simplificación de un sistema que ya comenzaba a ser usado (Winston, 1999). Linneo ideó un amplio sistema de clasificación tanto para plantas como animales; éste último fue publicado en la décima edición de su obra Systema Naturae, en 1758, en el que a través del uso de la morfología distribuyó los ejemplares en las colecciones; ordenó a los organismos en una serie ascendente de grupos, incluidos unos en otros en una sucesión siempre creciente, lo que se denomina Sistema Jerárquico de Clasificación. Las categorías principales en que se agrupan los organismos, fueron dotadas de un Rango Taxonómico, que tiene como finalidad indicar la inclusión otros grupos o categorías. El sistema de Linneo para denominar las especies se conoce como Nomenclatura Binomial, en la que cada especie tiene un nombre latinizado compuesto de dos palabras, género y especie.
+Conceptos Básicos
+Taxonomía viene del griego “tax”, que significa orden, y “nomos”, que significa ley o ciencia. Es una disciplina que pretende determinar el orden de las cosas. Su funcionamiento amerita que haya una agrupación, por propiedades (características), representada en una clasificación. Esta clasificación debe estar construida mediante propiedades inequívocamente nominadas o nombradas (Salazar-Vallejo, 1998). Así, se forma un sistema de clasificación animal, el cual usa una nomenclatura particular.
+El método más importante de la sistemática animal, es la taxonomía animal. Es la teoría y práctica de describir, nombrar y clasificar animales. Para este proceso se usan las Claves taxonómicas.
+Una clave es una herramienta taxonómica diseñada para facilitar la determinación de los organismos. La clave está dividida en grandes grupos, los cuales se van subdividiendo a su vez en otros más pequeños, mediante caracteres morfológicos fácilmente reconocibles u observables. Las claves pueden ser dicotómicas, politómicas o con sangría (Morrone et al., 2004).
+Generalmente se usan las claves del tipo dicotómico, las cuales están constituidas por una serie de dilemas encadenados, de tal modo que, eligiendo uno de los dos caminos que se ofrecen [aquel que concuerde con las características del ejemplar a clasificar], se va pasando de unos dilemas a otros hasta llegar a la caracterización completa e identificación final del animal. Estos dilemas van a determinar el camino a seguir, siendo en consecuencia los que actúan como criterios de clasificación.
+Dicotómica significa que, ante cualquier carácter del animal que estudies, siempre se encontrará dos caminos que son excluyentes, debiendo elegir sólo uno. No se pueden dar los dos supuestos a la vez, ni quedarse "en medio": o es blanco o es negro; o mide 8 cm o tiene otra medida; tiene sólo dos patas o no cumple esta característica, etc. Los caracteres deben ser fácilmente reconocibles u observables en el animal, de tal forma que involucre la menor cantidad de herramientas o equipo especializado para la identificación. No obstante, en algunos grupos (poríferos, platelmintos, oligoquetos, algunos poliquetos, sipúnculos, etc.), la clave obliga a hacer disecciones, pues los caracteres externos no son suficientes para la determinación. La finalidad de una clave taxonómica es poder identificar, de la manera más rápida y sencilla, pero igualmente confiable, los organismos que tenemos en frente de nosotros.
+No todas las claves pueden ser usadas indistintamente; es incorrecto usar claves taxonómicas para especies que se presentan en regiones distantes. Por ejemplo, será un error usar claves de las especies corales del Mar Rojo, para identificar las especies del Caribe. Cuando se usan claves de esta forma, debemos estar conscientes que podrían ser útiles sólo para categorías taxonómicas superiores (Clase, Orden, Familia, a veces para géneros), but no para especies.
+
+Igualmente, debemos usar claves especializadas en cada uno de los estados de desarrollo biológico. Será un error y un procedimiento casi imposible, usar claves de estados larvarios de crustáceos o polIquetos, cuando se tienen adultos, o viceversa.
+
+El adecuado uso de la clave, me podrá asegurar la correcta identificación del espécimen. Algunas normas para el seguimiento y correcto uso de las claves son:
+
+* En cualquier clave dicotómica, todos los dilemas están ordenados mediante un número o letra (o una combinación alfanumérica) en la margen izquierda. Constan de dos proposiciones o enunciados que se excluyen mutuamente y que llevan el mismo número o letra. Se debe observar detenidamente el ejemplar y, luego, admitir una y rechazar la otra.
+* La proposición elegida remite, mediante un número o letra en la margen derecha, a otra alternativa posterior; de esta forma, vamos progresando mediante el número o letra de la margen derecha, hasta llegar a su precisa identificación.
+* Si, al llegar a dilema, observamos que ninguna de las características descritas en las dos proposiciones coincide con nuestro ejemplar, significa que se ha seguido un camino falso. Entonces, se debe retroceder en la clave hasta el dilema en el que no se eligió correctamente la proposición, o bien, empezar de nuevo. Algunas claves tienen una indicación entre paréntesis, acompañando al número o letra de la margen izquierda, la dicotomía de la cual viene; es decir, indican el paso que se siguió anteriormente. Esto permite devolverse con facilidad, en caso de que no haya coincidencia con la información.
+* Por otra parte, si al llegar al final de la clave o de la ruta en la clave, no hay una correspondencia con las características observadas en el organismo, podríamos estar tratando de determinar un organismo correspondiente a una especie (o de la categoría taxonómica correspondiente) nueva para la ciencia.
+
+Bibliografía
+
+Aristóteles. 1992. Investigación sobre los animales. Editorial Gredos, Madrid. 612 pp.
+
+Edgecombe, G.D., Giribet, G., Dunn, C.W., Hejnol, A., Kristensen, R.M., Neves, R.C., Rouse, G.W., Worsaae, K y Sorensen, M.V. 2011. Higher-level metazoan relationships:recent progress and remaining questions. Organisms Diversity & Evolution, DOI 10.1007/s13127-011-0044-4, 1-22.
+
+Lincoln, R., Boxshall, G. Y Clark, P.A. 1998. A dictionary of Ecology, Evolution and Systematics. Cambridge University Press. Cambrige. 371 pp.
+
+Morrone, J.J., Castañeda-Sortibrán, A.N., Hernández-Baños, B.E. y Martínez, A.L. 2004. Manual de prácticas de sistemática. Las Prensas de Ciencias, Universidad Nacional Autónoma de México. 126 pp.
+
+Salazar-Vallejo, S.I. 1998. Historia de la taxonomía y escuelas contemporáneas. AzaCient, 24:12-19.
+
+Winston, J. 1999. Describing species. Columbia University Press, New York. 512 pp.
+
+Objetivos
+
+Al finalizar la práctica, el estudiante debe estar en capacidad de:
+
+1. Describir los caracteres que permiten clasificar a los Phyla más importantes de animales.
+2. Reconocer y discutir los principales sistemas de clasificación que se encuentran para los invertebrados, teniendo en cuenta los conceptos más relevantes.
+3. Ser capaz de construir una matriz de caracteres morfológicos únicos de 20 organismos que se le proporcionaran.
+4. Ubicar los especímenes en el Phylum (taxa) que corresponde a partir de una clave dicotómica.
+
+UNIVERSIDAD DE ANTIOQUIA
+
+---
+
+BIOLOGÍA ANIMAL 1
+
+INSTITUTO DE BIOLOGÍA
+
+LABORATORIO DE BIOLOGÍA ANIMAL 1
+INFORME DE PRÁCTICA No.1. Claves Taxonómicas
+
+PROFESOR
+FECHA DE INFORME
+
+INTEGRANTES | CÉDULA | CALIFICACIÓN
+
+1. | 1. |
+2. | 2. |
+3. | 3. |
+4. | 4. |
+
+Materiales
+Organismos representantes do los Phyla más representativos.
+Estereoscopio y microscopio compuesto
+Charolas y bandejas con parafina
+Cajas de petri
+Libreta de apuntes
+
+Actividad
+
+1. Describa los organismos proporcionados, usando los caracteres que considere más importantes y que expliquen cada phylum.
+2. Construya una matriz (taxones en filas y caracteres en columnas) de caracteres binarios (presente/ausente) para los organismos, teniendo en cuenta los caracteres encontrados en el punto 1.
+3. Construya una clave dicotómica para todos los organismos proporcionados. Tenga en cuenta los caracteres encontrados en los puntos 1 y 2.
+
+UNIVERSIDAD DE ANTIOQUIA
+
+Anexo 1
+
+Clave taxonómica para los principales Phyla de invertebrados
+
+1. Sin simetría, forma irregular. Pared corporal perforada por multitud de poros por los cuales entra el agua [poros inhalantes] o sale [ósculo, de mayor diámetro], carecen de tejidos organizados, generalmente fijos....................................................................................................................................... **PHYLUM PORIFERA**
+1a. Presentan simetría radial o bilateral, con tejidos organizados, fijos o libres...................................................................................................................................................[2]
+2. Pared corporal con un solo orificio: cumple las funciones de boca y ano. Simetría radial. Con células urticantes. Pueden presentar dos aspectos diferentes: pólipos [fijos al substrato] y medusas [de vida libre]........................................................................................................................................ **PHYLUM CNIDARIA**
+2a. No presentan las características anteriores...................................................................................................................................................................................[3]
+3. Endoesqueleto de placas calcáreas fijas o móviles; presentan pies ambulacrales tubulares; simetría bilateral en estado larvario y con simetría radial la mayoría de los adultos. Marinos....................................................................................................................................... **PHYLUM ECHINODERMATA**
+3a. No presentan las características anteriores...................................................................................................................................................................................[4]
+4. Cuerpo blando, no segmentado, formado por cabeza [salvo excepciones], pie y masa visceral; presentan un repliegue, el manto, que segrega una concha calcárea externa, de forma variable, puede ser entera, formada por dos valvas o desaparecer secundariamente....................................................................................................................................... **PHYLUM MOLLUSCA [5]**
+4a. No presentan las características anteriores...................................................................................................................................................................................[7]
+5. Con una concha dividida en dos mitades y articulada dorsalmente por la charnela; acéfalos; pie en forma de hacha; órganos sensoriales en el borde del manto; marinos o de agua dulce....................................................................................................................................... **CLASE BIVALVIA**
+5a. No presentan las características anteriores...................................................................................................................................................................................[6]
+6. Cabeza con dos pares de tentáculos: los mayores llevan los ojos y los otros son táctiles; boca con rádula [lengua] con multitud de picos que utilizan para capturar el alimento; pie plano; concha formada por una sola valva arrollada en espiral; en algunos hay un opérculo permanente; generalmente herbívoros; acuáticos o terrestres....................................................................................................................................... **CLASE GASTEROPODA**
+6a. Pie dividido en varios tentáculos rodeando la cabeza; con ventosas en sus extremos; boca con rádula y mandíbulas córneas [pico de loro]; con o sin concha interna [pluma]; respiración branquial; acuáticos....................................................................................................................................... **CLASE CEPHALOPODA**
+7. Forma cilíndrica, cuerpo segmentado. Presentan pelos o cerdas de quitina para locomoción o defensa....................................................................................................................................... **PHYLUM ANNELIDA**
+7a. No presentan las características anteriores...................................................................................................................................................................................[8]
+8. Con más de dos pares de patas articuladas. Cuerpo dividido en partes diferenciadas, con tegumento externo endurecido por quitina y en ocasiones presentan incrustaciones de carbonato cálcico....................................................................................................................................... **PHYLUM ARTHROPODA [9]**
+8a. Simetría bilateral a partir de un eje; sistema nervioso en posición dorsal; cuerpo con al menos tres regiones; cabeza con cráneo que encierra al encéfalo y órganos de los sentidos pares....................................................................................................................................... **PHYLUM CHORDATA**
+9. Cuerpo dividido en dos partes cefalotórax y abdomen; cefalotórax con 4 pares de patas articuladas; apéndices bucales: 2 quelíceros y dos pedipalpos; respiración filotraqueal o por libros pulmonares; sin mandíbulas ni antenas....................................................................................................................................... **CLASE ARACHNIDA**
+9a. Con uno o dos pares de antenas; mandíbulas; nunca con quelíceros...................................................................................................................................................................................[10]
+10. Tegumento externo, con incrustaciones de $\text{CO}_3\text{Ca}$; ojos pedunculados y dos pares de antenas [uno de antenas y otro de anténulas]; varios pares de patas de diferente tamaño; respiración branquial o cutánea; sufren mudas al ir creciendo....................................................................................................................................... **CLASE CRUSTACEA**
+10a. No presentan las características anteriores...................................................................................................................................................................................[11]
+11. Cuerpo formado por dos partes: cabeza y tronco; cabeza con un par de antenas y dos ojos simples; tronco formado por muchos segmentos articulados, portadores de patas articuladas los apéndices del primer segmento tienen forma de gancho y son venenosos; respiración traqueal....................................................................................................................................... **CLASE MYRIAPODA**
+
+UNIVERSIDAD DE ANTIOQUIA
+
+<!-- pomoudying-lesson:markdown-f1bd9d02-343b-4d04-8c71-839a8f0d0b7f -->
+---
+id: "2-ra-phyl-rif"
+title: "2. Parazoa: Phylum Porifera"
+course: "labzoo"
+courseId: "bzoo-la"
+targetWPM: 30
+targetAccuracy: 95
+order: 20
+courseOrder: 40
+---
+Práctica de Laboratorio 2. Parazoa: Phylum Porifera
+Generalidades
+Morfología
+Las esponjas son consideradas como unos de los animales más primitivos, los cuales constituyen el Phylum Porifera. La característica que las distingue del resto de los animales es la presencia de poros y canales a través de todo su cuerpo. De ahí el nombre de Porifera, que en latín significa poros= poro y ferre= poseer o llevar. Su constitución interna está compuesta de un conjunto de células careciendo de órganos específicos. La mayor actividad de una esponja se centra en bombear un gran volumen de agua de manera unidireccional a través de todo su cuerpo, para obtener el oxígeno y el alimento necesario para vivir, así como para expeler los productos reproductores y los deshechos alimenticios. La organización de su cuerpo se basa en el sistema acuífero que incluye: ostiolos, canales y diversas cámaras coanocíticas que conducen la corriente de agua de la superficie exterior al interior (inhalante) y del interior al exterior (exhalante).
+Las paredes del cuerpo de una esponja están construidas de tres capas:
+1. El pinacodermo, es la capa más externa  y más simple, no tiene lámina basal ni uniones intercelulares; las células que se encuentran en ella son llamadas pinacocitos y pueden ser de varios tipos.
+a) Ectopinacocitos, aplanados, a veces con forma de T, están solapados unos con otros.
+b) Endopinacocitos, aplanados y tapizan  los canales exhalantes.
+c) Basipinacocitos, producen filamentos y mucosidades para fijar la esponja al sustrato.
+d) Porocitos, son células cilíndricas, a modo de anillo, que dejan un poro en su interior para poner en comunicación el exterior con la cavidad interior de la esponja.
+2. Las células de las esponjas se disponen en una unión laxa dentro de la matriz gelatinosa llamada mesohilo, es la capa intermedia y es un tejido conjuntivo en él que se encuentran varios tipos de células ameboides, fibrillas y elementos esqueléticos. Este esqueleto (orgánico o inorgánico) hace la función de soporte celular y es bastante complejo. Puede estar formado por espículas, fibras o una mezcla de ambas.
+3. El coanodermo es la capa más interna y está formado por células que ocupan totalmente, o en parte, la cavidad interna de las esponjas; estas células reciben el nombre de coanocitos. Los coanocitos son células de aspecto ovoide y tienen un extremo hundido en la mesoglea y el otro saliente. Están sujetos por su base a un soporte filamentoso y en su parte superior tiene un collar de prolongaciones digitiformes o microvilli que rodean un largo flagelo. Tiene una doble función por un lado, producen las corrientes de agua mediante el batido de los flagelos y, por otro, recogen el alimento mediante la filtración que produce en su microvilli, que posteriormente es fagocitado.
+Sistemática
+La clasificación de las esponjas no solo tiene importancia para enriquecer el conocimiento sobre su biodiversidad, ecología y conservación de los ambientes donde se encuentran, sino también para propósitos de manejo de fauna y monitoreo con fines de detectar cambios en la comunidad marina.
+Las esponjas se agrupan taxonómicamente en tres clases, 21 órdenes y 107 géneros y 10000 especies; las tres clases de poríferos son Demospongiae, Hexactinellida y Calcarea, con aproximadamente el 95% de las esponjas dentro de Demospongiae.
+1. Clase Calcarea (Fig. 6): Posee un esqueleto formado por espículas de carbonato de calcio, casi siempre del tipo megascleras no fusionadas (monoaxonas, triaxonas, tetraxonas); generalmente de pequeñas y de colores pálidos; son marinas de aguas someras, los podemos encontrar en los tipos estructurales ascon, sicon, leucon.
+2. Clase Hexactinellida (Fig. 7): Conocidas como esponjas vítreas; con esqueleto formado por espículas silíceas, presentan micro y megascleras, a veces soldadas formando una red con una geometría regular, marinos de gran profundidad.
+3. Clase Demospongiae (Fig. 8): El esqueleto puede estar formado por espículas silíceas, por fibras de espongina o una mezcla de ambos, son marinas salobres e incluso hay una familia de agua dulce, se pueden encontrar a cualquier profundidad; representadas por el tipo estructural leucon.
+Evolución y filogenia
+Hexactinellida es más ancestral filogenéticamente que Demospongiae, mientras que Calcárea es más reciente.
+PRIMERA PARTE: Tipos estructurales
+Por el mayor o menos grado de complicación estructural del sistema acuífero, disposición de ostios, canales y cavidades, se consideran a las esponjas en tres grupos: ascon, sicon y leucon.
+1. Tipo Ascon o Asconoide: Es el tipo más simple de organización, tienen la capa externa o pinacodermo perforada por muchos orificios pequeños, llamados ostíolos o poros inhalantes, que comunican con una cavidad interior, el espongocele o atrio, tapizada por coanodermo, que se abre al exterior mediante un poro de mayor tamaño, el ósculo. Las corrientes de agua entran por los poros inhalantes, atraviesan el atrio y salen por el ósculo. Son por lo general esponjas pequeñas, como las calcáreas.
+2. Tipo Sicon o Siconoide: Tienen un cuerpo tubular y un único ósculo, pero la pared del cuerpo es más gruesa y más compleja que las asconoides. Existe un plegamiento de la pared del cuerpo, formando una especie de sacos que penetran en el cuerpo de la esponja desde el exterior (canales incurrentes) y una serie de evaginaciones que se proyectan al exterior desde el espongocele (canales radiales o inhalantes). El coanodermo se encuentra ramificado y forma canales radiales o flagelados al interior del cuerpo, consiguiendo así una capacidad de bombeo mayor; en las formas más evolucionadas se presenta un engrosamiento del mesohilo.
+Las invaginaciones que se producen en el lado del pinacodermo, los canales inhalantes, también están recubiertos por pinacocitos. Los diferentes tipos de sacos están conectados por unos pequeños poros llamados prosopilos, equivalentes a los poros inhalantes de las esponjas asconoides.
+3. Tipo Leucon o Leuconoide: Es la organización más compleja, la cavidad central está dividida en numerosas cámaras ciliadas tapizadas por coanocitos.
+Los canales flagelados se han transformado para originar una serie de cámaras vibrátiles, de coanocitos o flageladas, donde se encuentran los coanocitos. El agua entra atravesando los ostiolos y se dirige a los canales inhalantes subdérmicos o incurrentes que se encuentran ramificados; desemboca en las cámaras flageladas y sale de ellas atravesando otro poro, el apópilo. Desde aquí discurre por una serie de canales exhalantes o excurrentes, cubiertos por pinacocitos, que se van engrosando a medida que se unen hasta que por medio del canal más grueso sale al exterior por el ósculo. El mesohilo es bastante grueso y los porocitos se encargan de formar los ostíolos, apópilos y otros poros internos. Es el nivel más complejo y evolucionado de organización y al que pertenecen la mayoría de las esponjas, que pueden tener formas incrustantes, masivas, lobuladas, erectas, etc.
+SEGUNDA PARTE: Estructuras de las esponjas
+Existen una serie de propiedades que ayudan a describir las especies de esponjas y que podemos resumir en las siguientes:
+Forma: Aunque algunas especies sean muy polimórficas, por lo general existen esponjas de desarrollo masivo, lobulado, incrustante, de crecimiento vertical, etc.
+Color: Es un carácter útil para la identificación en el campo, ya que muchas especies poseen pigmentos que en contacto con el aire producen el oscurecimiento de la esponja. El rango de colores que tienen las esponjas es extremadamente variable y va desde el blanco al pardo negruzco o negro, pasando por amarillo, anaranjados, rojos brillantes, azules o incluso verdosos.
+Textura: Es posible, tras una cierta experiencia, conocer el esqueleto y la disposición de los canales observando la textura de la esponja. Así, una esponja fácil de comprimir o doblar, pero difícil de cortar indica la presencia de un sistema esquelético a base de fibras bien desarrollado; una esponja que tenga una textura más dura y de aspecto pétreo indica la presencia de un esqueleto compacto de espículas. A la organización celular de la que se compone una esponja, se incluyen unas estructuras muy importantes llamadas fibras y espículas, las cuales conforman el esqueleto que le da rigidez a la esponja y que varían de acuerdo a la especie. El arreglo esquelético puede estar constituido sólo por fibras, por espículas o una combinación de ambas. Las espículas tienen diferentes composición química, pueden ser de carbonato de calcio o de sílice. Las espículas se agrupan en dos clases de acuerdo a su tamaño y configuración en megascleras y microescleras; las primeras ocupan la mayor parte del armazón arquitectónico de las esponjas y en general tienen una mayor talla; suelen encontrarse asociadas o embebidas en las fibras de espongina o conformando los tractos; las microescleras se encuentran compactando al esqueleto base o aisladas en el mesohilo, suele tener menor tamaño y una complicada microestructura.
+Estas estructuras se usan normalmente para identificar las especies tras su extracción con HCl. Su clasificación se realiza atendiendo principalmente a 5 características:
+* Composición química, diferenciando entre calcáreas y silíceas.
+* Tamaño, distinguiéndose así entre megascleras (entre 100-1000 micrómetros) y microscleras (entre 10 y 100 micrómetros). Las primeras forman el diseño del esqueleto mientras que las segundas soportan las partes más blandas del animal.
+* Fusión de las espículas: generalmente se encuentran solitarias y distribuidas por el mesohilo, pero a veces se fusionan unas a otras.
+* Distribución de las espículas: la localización de las espículas en determinadas zonas es un fenómeno común. Es posible encontrar así espículas corticales, principales (en los canales principales o dentro de las fibras de espongina), auxiliares (fuera de las fibras) o accesorias (perpendiculares a las fibras, a modo de púas).
+* Geometría de la espícula: dada la gran variedad de formas, este carácter es el principal para determinar las especies en numerosas ocasiones.
+Así, las megascleras se clasifican atendiendo a:
+- Número de ejes: hay espículas monoaxónicas, triaxonas y tretraxonas, con uno, tres y cuatro ejes, respectivamente.
+- Número de radios: monoactinas (un radio con una zona de crecimiento, siendo los dos extremos por tanto asimétricos), diactinas (un radio con dos zonas de crecimiento, siendo los extremos simétricos) o tetractinas (con dos radios creciendo por sus extremos).
+TERCERA PARTE: Clasificación taxonómica
+La clasificación de las esponjas no solo tiene importancia para enriquecer el conocimiento sobre su biodiversidad, ecología y conservación de los ambientes donde ocurren, sino también para propósitos de manejo de fauna y monitoreo con fines de detectar cambios en la comunidad marina.
+Las esponjas se agrupan taxonómicamente en tres clases, 21 órdenes y 107 géneros y 10 000 especies; las tres clases de poríferos son Demospongiae, Hexactinellida y Calcarea, y aproximadamente el 95% de las esponjas se clasifican coo Demospongiae; Hexactinellida es más vieja filogenéticamente hablando que Demospongiae, mientras que la Calcarea se desarrolló más tarde.
+Objetivos
+Al finalizar la práctica, el estudiante debe estar en
+capacidad de:
+1. Reconocer las estructuras de soporte de las esponjas por medio de la observación microscópica y macroscópica.
+2. Aprender a diferenciar los tres tipos estructurales de esponjas.
+3. Identificar a nivel de orden y/o familia especímenes de la clase Demospongiae.
+Actividad
+1. Utilizando un microscopio estereoscópico y/o compuesto observe los ejemplares que se le entregue; ubíquelos en tipos estructurales considerando las características de forma, tamaño, consistencia, textura, ósculos, tipos de espícula, etc.
+2. Para la observación microscópica de las esponjas realice cortes superficiales (tangenciales), longitudinales y observe. Este tipo de cortes nos permiten distinguir el tipo de esqueleto, posición de las espículas. Para aislar las espículas tome un pequeño fragmento de esponja, coloque en un porta objetos y agregue hipoclorito de sodio, una vez que se desintegre la materia orgánica, enjuague agregando unas gotas de agua y coloque el cubreobjetos. Haga observaciones en el microscopio en los objetivos 10x y 40x. Realice esquemas tanto de los cortes como de las espículas.
+Solo si es posible: Con ayuda de la clave dicotómica y las descripciones, identifique las esponjas Desmospongiae al menos a nivel de orden.
+
+<!-- pomoudying-lesson:markdown-f1bd9d02-343b-4d04-8c71-839a8f0d0b7f -->
+---
+id: "custom-mx3hn4s4-oby2"
+title: "3. Phylum Cnidaria"
+course: "labzoo"
+courseId: "bzoo-la"
+targetWPM: 30
+targetAccuracy: 95
+order: 30
+courseOrder: 40
+---
+## Evolución y filogenia
+
+El Phylum Cnidaria es uno los metazoa más antiguos, junto con los poríferos. Se puede hablar de este phylum desde los inicios del Cámbrico, hace cerca de 570 millones de años. Antes de este período, no es posible encontrar registros fósiles debido a que sus cuerpos son blandos en los grupos más antiguos. El registro fósil comienza con individuos con estructuras quitinosas y exoesqueletos calcáreos. Aunque se han encontrado fósiles de las tres clases, el mayor número de fósiles de cnidarios son de corales (Wallace & Taylor, 2003).
+
+Los cnidarios son considerados como el grupo hermano de los bilaterales. Por lo tanto, es común encontrar a este phylum en la base de los árboles filogenéticos, compartiendo similitudes con los placozoos hacia los radiados o los asimétricos, y con los ctenóforos hacia los bilaterales (Giribet et al., 2007).
+
+No obstante, los cnidarios son más complejos que los poríferos, por lo que con este grupo comienzan los animales con tejidos verdaderos. Algunos analisis los consideran que el origen de las capas embrionarias son el carácter más plesiomórfico, por lo que, igualmente, ubican a los cndarios basalmente. Otros análisis hechos teniendo en cuenta la condición de protostomado / deuterostomado los ubican, igualmente, en la base. Siendo así, sea el carácter que se elija, los cnidarios permanecerán basales en cualquier análisis realizado de los Eumetazoa.
+
+## Morfología
+
+El término cnidarios viene del griego *Knide*= “ortiga”, ya que están provistos de células llamadas *cnidocitos*. Los cnidarios son animales multicelulares simples, que se caracterizan por presentar estructuras urticantes llamadas *nematocistos* (contenidas dentro de los cnidocitos), las cuales se usan a manera de arpones para capturar alimento y defenderse. Su cuerpo tiene forma de “saco” y las paredes están formadas por dos capas celulares (Fig. 1a), el endodermo y el ectodermo; estas capas rodean una cavidad llamada cavidad gástrica o *celenterón* (Fig. 1b), la cual funciona como cavidad digestiva y “sistema circulatorio”. La única abertura del cuerpo es a la vez boca y ano, y se encuentra rodeada por una corona de tentáculos.
+
+**a**
+
+* célula epiteliomuscular
+* célula epitelial
+* cnidoblasto en desarrollo
+* célula sensorial
+* cnidoblasto
+* músculos longitudinales
+* células nerviosas
+* músculos circulares
+* célula muscular
+* célula glandular
+* ectodermo
+* mesoglea
+* endodermo
+
+**b**
+
+* tentacle
+* mouth
+* gastrovascular cavity
+* mesoglea
+* gastrodermis (derived from endoderm)
+* ectoderm
+
+**Figura 1.** a) Capas celulares de los cnidarios, b) Celenterón o cavidad gastrovascular
+
+Dentro de los cnidarios existen individuos solitarios y fijos a los que se denomina pólipos (Fig. 2a). Además de los pólipos fijos al suelo de las clases Hydrozoa, Scyphozoa y Cubozoa, en el Phylum también existen estadios libres: las medusas (Fig. 2b). Estos estadios de pólipos y de medusas se pueden alternar (alternancia de generaciones).
+
+**a**
+
+* Boca
+* Tentáculo
+* Cavidad gastrovascular
+* Gastrodermis
+* Mesoglea
+* Epidermis
+* Columna del cuerpo
+* Disco pedio o de fijación
+* Pólipo
+
+**b**
+
+* Mesoglea
+* Cavidad gastrovascular
+* Gastrodermis
+* Epidermis
+* Manubrio
+* Boca
+* Tentáculos
+
+**Figura 2.** Formas de los Cnidarios: a) pólipo, b) medusa.
+
+Los cnidarios son reconocidos como depredadores bastante eficaces; esto es posible, en gran parte, por el equipamiento con los cnidocitos que tienen sus tentáculos. Cada cnidocito produce algún tipo de Cnido, como los nematocistos (Fig. 3), con los cuales los organismos pueden inyectar una toxina que sirve para captura de las presas, a la vez que les sirve de defensa.
+
+**a**
+
+* Cnidocilio
+* Opérculo
+* Filamento urticante
+* Estilete
+* Cápsula del nematocisto
+* Mitocondria
+* Núcleo
+
+**b**
+
+* Filamento urticante
+* Espinas
+* Estilete
+* Cnidocilio
+* Opérculo
+* Cápsula del nematocisto
+* Mitocondria
+* Núcleo
+
+**Figura 3.** a) y b) Cnidocitos con sus diferentes partes.
+
+Los pólipos se multiplican asexualmente por gemación o división y liberan las medusas; éstos se reproducen sólo sexualmente, mediante huevos fecundados de los cuales surgen los nuevos pólipos. En la gemación se forma una protuberancia de tejido en una parte del pólipo viviente y se desarrolla una boca funcional y tentáculos. Si la yema se desprende, da lugar a un clon, y si permanece unida forma una colonia. Cuando forman colonias, la cavidad gastrovascular puede ser compartida (común) y puede presentarse especialización de pólipos.
+
+Las paredes del cuerpo de un cnidario están constituida de dos capas de células (diblásticos):
+
+1. El *ectodermo*, representa la epidermis externa, formada principalmente por células epitelio-musculares que sirven para la contracción muscular.
+2. La *gastrodermis*, se deriva del endodermo; tapiza la cavidad digestiva e interviene principalmente en la digestión.
+
+La *mesoglea* es una capa gelatinosa de tejido conjuntivo situada entre el ectodermo y la gastrodermis. Contribuye al soporte del cuerpo y actúa como un “esqueleto” elástico.
+
+## Sistemática
+
+Los cnidarios están comprendidos en cuatro clases:
+
+**1. Clase Hydrozoa.** Incluye a los hidroides e hidromedusas. La mayoría son marinos y coloniales. Su ciclo de vida incluye un estadio de pólipo asexual y uno de medusa sexual.
+
+**a**
+
+* tentáculos
+* boca
+* cavidad gastrovascular
+
+**b**
+
+**c**
+
+* Flotador
+* Gastrozoide
+* Dactilozoide
+
+**Figura 4.** a) *Hydra*, b) Hidroideo con pólipos especializados, y c) *Physalia physalis* con neumatóforo y pólipos especializados.
+
+Un representante común es *Hydra* (Fig 4a, 4b), la cual tiene aspecto de tubo cilíndrico con el extremo aboral alargado, formando un tallo que termina en un disco basal o disco pedio para la fijación. Otros representantes son los sifonóforos, los cuáles forman colonias con pólipos y medusa modificadas, como:
+
+* b. *Gastrozoides*, pólipos alimentadores.
+* c. *Dactilozoides*, pólipos con tentáculos “pescadores”.
+* d. *Gonozoides*, pólipos con sacos que contienen ovarios o testículos.
+* e. *Cistozoides*, pólipos que acumulan productos de desecho.
+
+Existen, además, hidrozoarios que secretan esqueletos de Carbonato de Calcio y se les denomina Hidrocorales (Milleporina y Stylasterina).
+
+**2. Clase Anthozoa.** Incluye a las anémonas, plumas de mar y a los principales constructores de arrecifes, los corales. Todos los organismos de esta clase tienen en común que la generación de pólipos (Fig. 5a) es la única presente en todo su ciclo de vida. Son marinos, solitarios o coloniales. El celenterón está dividido por mesenterios longitudinales (Fig. 5b). Muchos de sus formas poseen esqueleto, dentro de los que están comprendidos los corales.
+
+**3. Clase Cubozoa.** Sus representantes son mejor conocidos como cubomedusas, ya que la forma predominante es la medusoide. Cada pólipo produce una medusa por metamorfosis completa. La umbrela de la medusa es casi cuadrada y en cada esquina se encuentra un tentáculo o grupo de tentáculos. El margen de la subumbrela forma un velario (Fig. 6), el cual incrementa la eficacia de la natación.
+
+**a**
+
+* Tentáculo
+* Boca
+* Sifonoglifo
+* Disco oral
+* Faringe
+* Septo completo
+* Filamentos mesentéricos
+* Septo incompleto
+* Músculo septal
+* Disco pedio
+* Acontias
+
+**b**
+
+* Gastrodermis
+* Mesoglea
+* Músculo septal del septo completo
+* Epidermis o ectodermis
+* Faringe
+* Septo incompleto
+
+**Figura 5.** Anthozoa: a) Pólipo característico, b) corte transversal de un pólipo.
+
+**4. Clase Scyphozoa.** Incluye muchas de las grandes medusas, “aguas vivas” o “aguamalas”. La generación de medusas está en primer plano; los individuos con tipo pólipo son inconspicuos. Son arrastradas por las corrientes o flotan. El movimiento se produce por pulsaciones rítmicas de la *umbrela*, la cual puede tener diferentes formas (platillo, globosa, etc.), careciendo de velo. La umbrela está rodeada por *tentáculos* y en sus bordes se encuentran *“muescas”*; cada muesca tiene un par de *pedalias* y una *ropalia*. La boca está situada en la parte inferior, en el extremo de una prolongación tubular llamada *manubrio*, que comunica con la cavidad gástrica (con 4 tentáculos orales, Fig. 7).
+
+**a**
+
+**b**
+
+* C
+* Radial pouch
+* Gonad
+* Manubrium
+* Transverse section at level of manubrium
+* Velarium
+* Radial pouch
+* Pedalium
+* Manubrium
+* Gonad
+* Radial canal
+* Rhopalium
+* Carybdea marsupialis
+* Longitudinal section
+
+**Figura 6.** a) y b) medusas características de Cubozoa, c) Corte transversal de una cubomedusa y d) Corte longitudinal.
+
+**a**
+
+* Brazo oral
+* Superficie subumbelar
+* Tentáculos marginales
+* Manubrio
+* Ropalia
+* Gónada en la cavidad gástrica
+
+**Figura 7.** Estructuras de un Scyphozoa: *Aurelia sp.*
+
+## Morfología de Anthozoa
+
+Este es el grupo de cnidarios más abundante. Hay unas 6000 especies; es característico de algunos de sus representantes tener simbiosis con dinoflagelados; aquí están incluidos los corales blandos, las actinias y las anémonas. Los corales poseen cnidos en el ectodermo y la gastrodermis; la cavidad gastrovascular en el eje oral-aboral está dividida por mesenterios longitudinales formando filamentos mesentéricos. Lo más común son 8 tentáculos o múltiplos de 6. Sus pólipos se pueden reproducir sexual y asexualmente. Las especies que comprende están divididas en 3 subclases:
+
+**1. Hexacorallia** (Zoantarios, Fig. 8). Incluye a las anémonas y los corales. Pueden ser solitarios o coloniales, estar desnudos, con esqueleto calcáreo o cutícula quitinosa; mesenterio pareado en múltiplos de 6 y ciliado, poseen uno a varios círculos de tentáculos huecos que proceden de endoceles y exoceles. Agrupa los ordenes: Actiniaria, Scleractinia, Zoanthidea y Corallimorpharia.
+
+**Figura 8.** Estructuras de una anémona.
+
+Morfología del esqueleto de corales (Scleractinia): el tejido calcáreo esta compuesto de cristales de $\text{CaCO}_3$. Los septos son una de las estructuras más relevantes y descansan en los endo y exoceles, dando soporte y separando los mesenterios. Son las primeras en aparecer después del disco basal. La columela es una estructura axial que se presenta en algunos corales.
+
+**2. Ceriantipatharia** (Figs 9a-c). Tienen el mesenterio completo, con 6 mesenterios primarios, pero otros se agregan inmediatamente opuestos a los sifonoglifos singulares. Incluye dos ordenes: Antipatharia y Ceriantharia.
+
+**a**, **b**, **c**
+
+* Oral tentacles
+* Marginal tentacles
+* Column
+* Terminal pore
+
+**Figura 9.** a) Colonia de *Antiphates* (Antipatharia), b) acercamiento de un pólipo de *Antiphates*, c) anémona de Ceriantharia.
+
+**3. Octocorallia** (Alcyonaria, Figs 10a-c). Son los octocorales; todos sus órdenes son coloniales, tienen pólipos con 8 tentáculos pinados, huecos, marginales y 8 mesenterios completos, con escleritos libres o fusionados embebidos en el mesénquima; los estolones (o cenénquima) conectan a los pólipos. Agrupa a 8 ordenes: Alcyonacea, Gastraxonacea, Gorgonacea, Heliporacea, Pennatulacea, Protoalcyonaria, Stolonifera y Telestacea.
+
+**a**
+
+**b**
+
+* Coenenchyme (mesenchyme)
+* Polyp
+* Pharynx
+* Coelenteron
+* Longitudinal section through polyp
+* Chondrified core of axial rod
+* Axial rod
+* Cross section of retracted polyp
+* Longitudinal axial canal
+
+**c**
+
+* Daughter polyp
+* Primary polyp
+* Stalk
+
+**Figura 10.** a) estructura general de una Gorgonacea, b) Corte transversal de *Pseudoplexaura* c) Morfología general de Pennatulacea.
+
+## Morfología de Scleractinia
+
+En este orden de Hexacorales se encuentran los formadores de arrecifes; incluyen unas 2500 especies. La taxonomía de este grupo está basada principalmente en la morfología del esqueleto. El tejido calcáreo está compuesto por fibras cristalinas de Aragonita (fig. 11), que radian de un centro de calcificación y, junto con una serie de fibras, forman los esclerodermitos que son unidades primarias de los septos. El tejido calcáreo está compuesto por cristales de $\text{CaCO}_3$. Los septos son una de las estructuras más relevantes y descansan en los endoceles y exoceles dando soporte y separando los mesenterios. Son las primeras en aparecer después del disco basal. La columela es una estructura axial que se presenta en algunos corales.
+
+El esqueleto o coralum es el conjunto de todos los cálices coralinos individuales o coralitos. Cada pólipo tiene una depositación de Carbonato de Calcio mientras esté vivo; la configuración de cada colonia depende de la especie y esto determina la modalidad de crecimiento y disposición de pólipos.
+
+* **SEPTOS:** Dan soporte y separan los mesenterios; son las primeras que aparecen después de la depositación del disco basal; su arreglo puede incluir septos completos (primarios) o incompletos (secundarios y terciarios). Su arreglo y aparición tiene correspondencia con los mesenterios.
+* **TECA:** Depósitos esqueléticos que encierran a la columna de un pólipo y que unen los bordes exteriores de los escleroseptos.
+* **COSTA:** Prolongación del esclerosepto fuera de la teca.
+* **PALI; LÓBULOS PALIFORMES:** Los pali son láminas o pilares verticales que crecen paralelos al borde interno de algunos septos y se producen por sustitución de septos; los lóbulos paliformes son parecidos y difíciles de diferenciar de los pali, pero no se producen por sustitución y pueden mezclarse para formar una columela.
+* **COLUMELA:** Estructura axial que se presenta en algunos corales; de acuerdo a su forma puede ser trabecular, fascicular, estiliforme o lamelar.
+* **SINAPTICULOS:** Varillas o barras que conectan las paredes opuestas de septos adyacentes y perforan los mesenterios entre éstos.
+* **PARED:** También llamada teca, de acuerdo a su estructura puede ser epiteca, septoteca, parateca o sinapticuloteca.
+
+**SCLERACTINIA**
+
+* corallite
+* colony
+* polyp
+* tentacles
+* oral disc
+* column
+* calyx
+* corallite
+* septa
+* base
+* CALICE
+* EXSERT SEPTUM
+* SEPTAL FACE
+* PALUS
+* TRABECULAR COLUMELLA
+* THECA
+* COSTA
+* PEDICEL
+* BASE
+* INNER SEPTAL EDGE
+
+**Figura 11.** Arriba) estructura general de una colonia; en medio) Corte transversal y estructuras calcáreas de una colonia; abajo) representación de un coralito.
+
+## Bibliografía
+
+* Beltrán-Torres, A.U y J.P. Carricart-Ganivet. 1999. Lista revisada y clave para los corales pétreos zooxantelados (Hydrozoa: Milleporina, Anthozoa: Scleractinia) del Atlántico mexicano. Rev. Biol. Trop. 47 (4) 813-829.
+* Brusca, R.C. y G.J. Brusca. 2002. Invertebrates. Segunda Edición, EUA. 946 pp.
+* Giribet, G., Dunn, C.W., Edgecombe, G.D. & Rouse, G. 2007. A modern look at the Animal Tree of Life. Zootaxa, 1668: 61-78.
+* Menéndez-Valderrey, J.L. 2005. "Las anemones, corales, medusas e hidrozoos, los cnidarios y los ctenóforos". Asturnatura.com [en línea] Num. 40, 12/09/2005 [consultado el 22/11/2008]. Disponible en: [http://www.asturnatura.com/articulos/cnidarios/inicio.php](http://www.asturnatura.com/articulos/cnidarios/inicio.php) . ISSN 1887-5068.
+* Walace, R.L. & Taylor, W.K. 2003. Invertebrate Zoology. A laboratory Manual. Prentice Hall, Inc., New Jersey. 356 pp.
+
+## Objetivos
+
+Al finalizar la práctica, el estudiante debe estar en capacidad de:
+
+1. Reconocer, tanto las estructuras principales de las cuatro clases de cnidarios por medio de la observación microscópica y macroscópica, como las dos formas básicas de los cnidarios.
+2. Para la clase Anthozoa, identificar las estructuras más relevantes e identificar, con la clave taxonómica proporcionada, hasta el nivel de género, si es posible.
+
+
+<br>**INFORME DE PRÁCTICA No.3. Phylum Cnidaria** |  |
+| --- | --- | --- |
+| **PROFESOR** |  | **FECHA DE INFORME** |
+| **INTEGRANTES**<br>
+
+<br>1.<br>
+
+<br>2.<br>
+
+<br>3.<br>
+
+<br>4. | **CÉDULA** | **CALIFICACIÓN** |
+
+## Materiales
+
+* Anémonas, Medusas, Hexacorales, octocorales, placas permanentes de pólipos, etc.
+* Estereoscopio
+* Microscopio compuesto
+* Charola
+* Caja de petri
+* Placas para preparaciones
+
+## Informe
+
+1. Utilizando un microscopio estereóscopico observe los ejemplares que se le entreguen. Realice esquemas de organismos representantes de cada una de las cuatro clases de cnidarios. Además, reconozca las dos formas que presentan los cnidarios (pólipo y medusa).
+2. Esquematice la morfología general de hexacorales y octocorales proporcionados. Además, realice observaciones en el estereoscopio de la estructura esquelética, identificando y dibujando las partes más importantes de cada uno de los coralitos.
+3. Identifique, a nivel de género si es posible, los ejemplares de Scleractinios que se le proporcionen.
+
+<!-- pomoudying-lesson:markdown-f1bd9d02-343b-4d04-8c71-839a8f0d0b7f -->
+---
+id: "custom-mx3hvtex-4dbd"
+title: "4. Phylum Platyhelminthes"
+course: "labzoo"
+courseId: "bzoo-la"
+targetWPM: 30
+targetAccuracy: 95
+order: 40
+courseOrder: 40
+---
+### Generalidades
+
+Los platelmintos son gusanos planos. Su nombre viene del griego *platys*, que significa plano, y de *helmins*, que significa gusano. Son aplanados dorsoventralmente, como una hoja delgada, amplia o con forma de cinta. Son organismos de vida libre o parásitos (ecto o endo). Pueden tener longitudes desde 1 mm hasta varios metros. Aquellos de vida libre corresponde a los turbelarios o planarias, así como también a algunas larvas de céstodos. Aquellos parásitos pueden tener un solo hospedador (monogéneos) o varios (digéneos). Se han descrito cerca de 3 mil especies, entre parásitas y de vida libre. Algunas de estas especies han sido detalladamente estudiadas, pues poseen una importancia médica, al ser parásitos de humanos y de otros vertebrados usados para consumo humano.
+
+### Evolución y filogenia
+
+Los estudios morfológicos tradicionales los han hubicado como los primeros verdaderamente triblásticos, que aún existen. No obstante, estudios morfológicos y moleculares más recientes sugieren que es un grupo polifilético, sólo con los órdenes **Acoela** y **Nemertodermatida**, como representantes bilaterales basales (Fig. 1). No poseen muda, por lo que han sido hubicados en un superclado denominado **Lophotrochozoa**.
+
+Hickman *et al.* (2006) considera a los turbelarios como el grupo más ancestral, tal vez debido a que son de vida libre. Luego, demuestran que se derivó un grupo denominado **Trematoda**, conformado por **Aspidogastrea** y **Digenea**, los cuales son endoparásitos. Posteriormente, se derivan los monogéneos, que son ectoparásitos. Por último, el grupo más derivado corresponde a **Cestoda**, con adaptaciones y transformaciones, diferentes a aquellas de los tremátodos, pero igualmente para la vida endoparásita.
+
+Lecointre & Le Guyader (2006) agrupan a los platelmintos con los nemertinos, formando un clado denominado **Parenchymia**. Este clado hace parte de una polifilia denominada **Spiralia**, en la que están moluscos, entoproctos, sipúnculos y anélidos. No obstante, Edgecombe *et al.* (2011) consideran al grupo parafilético. Agrupan **Nemertodermatida** y **Acoela** en un clado denominado **Acoelomorpha**, con **Xenoturbellida** como grupo hermano, y ambos conformando la polifilia de Bilateria. Luego, consideran al grupo de los platelmintos cercanos a los gastrotricos, en un clado denominado **Platyzoa**. Las investigaciones siguen desarrollando nuevas hipótesis, en un grupo que, por ser ampliamente parásito, resulta con dificultades al tratar de encontrar homologías. Muchas estructuras desaparecen en este nicho, por lo que es difícil encontrar las relaciones con otros grupos.
+
+### Sistemática
+
+La sistemática de los gusanos planos ha sido difícil de aclarar. Grupos como Acoela y Nemertodermatida, así como Catenulida, han sido agrupados en posibles phyla aparte. De acuerdo con Valentine (2006), el phylum **Platyhelminthes** es mejor llamado **Rhabditophora**. Este último incluye las clases **Turbellaria**, **Monogenea**, **Trematoda** y **Cestoda**. Tres de éstas pertenecen a organismos parasitos: Monogenea, Trematoda y Cestoda (tenias y fasciolas), y una cuarta, Turbellaria, tiene organismos de vida libre (terrestres, dulceacuícolas o marinos). El reconocimiento de estos organismos requiere muchas veces identificación microscópica de cortes que incluyan estructuras de reproducción.
+
+* **Figura 1. Filogenia del phylum Platyhelminthes.**
+* *(Etiquetas del diagrama: Rhabdocoela, Tricladida, Polycladida, Others, Turbellaria, parasitic, Trematoda, Monogenea, Cestoda, Acoela, Platyhelminthes)*
+
+
+* **Figura 2. Morfología externa de un turbelario.**
+* *(Etiquetas del diagrama: Ocelos, Superficie dorsal, Aurículas, Poro genital, Superficie ventral, Boca, Faringe)*
+
+
+
+### Morfología
+
+Los platelmintos poseen, en la parte anterior, los órganos de los sentidos conformados por un par de ocelos o manchas oculares y un par de aurículas (Fig. 2); tienen cefalización y sistema nervioso central constituido por un par de ganglios nerviosos grandes; tienen un tubo digestivo incompleto con un único orificio (que hace las veces de boca y ano), y la excreción es por medio de protonefridios (células flamígeras).
+
+Su reproducción es de tipo hermafrodita (cruzada) y en ocasiones se presenta autofertilización. No poseen sistema circulatorio, ni respiratorio, por lo que el transporte de nutrientes se lleva a cabo por difusión celular, al igual que el intercambio de gases.
+
+Capas del cuerpo (Fig. 3):
+
+1. **Ectodermo, epidermis o tegumento:** Puede ser celular o sincitial; muchas veces en esta capa hay rabditos. También se encuentran órganos adhesivos glandulares (células viscosas, de liberación y de anclaje). Entre el ectodermo y endodermo hay un tejido de relleno denominado parénquima, en el cual hay células musculares que permiten gran movilidad a los organismos.
+2. **Mesodermo:** Por la presencia de esta capa aparecen órganos excretores (protonefridios), que además de secretar sustancias nitrogenadas tienen función de osmorregulación; también aparecen órganos reproductores complejos que permiten la fecundación cruzada interna. El aparato reproductor masculino posee un número variable de testículos, cada uno se conecta con un conducto y todos ellos confluyen en un conducto deferente, que se continúa en la vesícula seminal. Ésta, a su vez, termina en el cirro (órgano copulador), el cual es transitorio. El aparato reproductor femenino está dividido en un ovario y las glándulas vitelógenas; ambos desembocan en el ootipo; a partir del ootipo surgen el receptáculo seminal y el útero.
+
+* **Figura 3. Anatomía interna de un turbelario en corte transversal.**
+* *(Etiquetas del diagrama: Músculos Circulares, Faringe, Cavidad Faringea, Epidermis, Epitelio columnar, Células Glandulares, Músculos Parenquimales, Rabditos, Músculos Longitudinales, Célula de Rabditos, Intestino, Cordón Nervioso, Parénquima, Músculos Faringeos, Cilios)*
+
+
+
+3. **Endodermo:** De éste se deriva el tubo digestivo, el cual carece de ano y funciona como cavidad gastrovascular, que puede presentar numerosas ramificaciones.
+
+### Clase Turbellaria
+
+Esta clase comprende planarias (Fig. 4) acuáticas o terrestres, de vida libre (aunque hay pocas especies parásitas o comensales); tienen forma acintada, discoidal o foliósa, y entre más ancho sea el animal más plano es. La mayoría de las especies presentan colores oscuros. Las especies bentónicas viven en el fondo de aguas lóticas o lénticas, principalmente bajo o sobre las rocas o algas; las especies terrestres viven bajo troncos o entre material vegetal en descomposición. No poseen esqueleto externo, sólo una lámina basal, la cual es un tejido conjuntivo o parénquima en el que existen fibras; en algunas especies se sintetizan espículas calcáreas.
+
+* **Figura 4. Principales estructuras reproductivas de un turbelario.**
+* *(Etiquetas del diagrama: célula flamígera, túbuls, Glándulas vitelinas, ovario, oviducto, vesícula seminal, testículos, pene, canal deferente, receptáculo seminal, vagina, poro genital)*
+
+
+
+En el parénquima podemos encontrar células de reemplazo, **neoblastos** (totipotenciales) y **cromatóforos**. Es difícil reconocer regiones; sin embargo, la parte anterior o cabeza es triangular y roma, y a los lados están las **aurículas u órganos auriculares** con función quimioreceptora. Hacia la parte ventral y cerca del centro está la boca, por la cual puede salir una **probóscide o faringe tubular** musculosa que le sirve para capturar alimento. El sistema digestivo es incompleto y ramificado. Lateralmente a la superficie dorsal se hallan aberturas excretoras (**protonefridios**) con **células flamígeras**; estas últimas tienen forma de copa con un penacho de flagelos. Cuando han alcanzado la madurez sexual poseen un pequeño poro genital en la superficie ventral, detrás de la boca.
+
+### Clase Trematoda
+
+Los tremátodos incluyen organismos parásitos, y se dividen en dos subclases:
+
+1. **Subclase Aspidogastrea:** La mayoría con un sólo hospedero en su ciclo de vida, un molusco; en el caso de un hospedero secundario, un pez o una tortuga. Sin ventosa oral, ventosa ventral alargada y dividida por septos como una hilera de ventosas.
+2. **Subclase Digenea:** Son conocidos como duelas. Tienen ciclos de vida muy complejos, cuyos adultos son siempre endoparásitos de vertebrados, donde pueden estar presentes en casi todos los órganos; sin embargo, son más abundantes en los conductos pancreáticos, pulmones, intestino, conductos biliares del hígado y sangre. Tienen tamaño variable (0.2 mm-6 cm), tienen el cuerpo ovalado y aplanado dorsoventralmente; en el extremo anterior hay una ventosa llamada **ventosa oral o anterior**, en el tercio anterior de la superficie ventral hay otra ventosa que recibe el nombre de **acetábulo o ventosa ventral**.
+
+El sistema digestivo comprende la boca, la faringe muscular, un cordón esófagico y un intestino formado por dos ramas con numerosas subdivisiones ciegas que se extienden por todo el cuerpo. La msculoatura es complicada y el parénquima llena los espacios existentes entre los órganos internos. El sistema excretor posee numerosas células flamígeras unidas a un conducto principal que se abre en un poro excretor posterior. Son hermafroditas, con fecundación cruzada e interna. El aparato reproductor masculino está formado por dos testículos, que continúan en un espermiducto, terminado en común (vesícula seminal). Esta vesícula se continúa con el órgano copulador (cirro), que se evagina hacia el exterior por el poro genital.
+
+El aparato reproductor femenino (Fig. 5) se divide en un ovario (permiario) y un vitelario (produce glándulas vitelógenas). El ovario continúa con el oviducto, y éste desemboca en un ootipo (cámara); el ootipo continúa con el útero, el cual es muy largo, llegando hasta el extremo anterior donde se abre por el gonoporo común.
+
+Un representante de los tremátodos es *Fasciola hepatica*, monoica, con un sistema reproductor masculino que consiste en dos testículos muy ramificados, situados en la parte media del cuerpo. Cada uno de ellos está comunicado con una vesícula seminal única, mediante un conducto deferente. A la vesícula está también unida una glándula prostática.
+
+* **Figura 5. Principales estructuras reproductivas en un tremátodo.**
+* *(Etiquetas del diagrama: Ventosa oral, Intestino, Ventosa ventral, Útero, Vitelario, Ovario, Receptáculo seminal, Testículo anterior, Vejiga excretora, Poro excretor, Testículo posterior, Espermatozoides, Canal de Laurer, Viteloducto, Vesícula seminal, Gonoporo, Tubo excretor)*
+
+
+
+Las duelas habitan en los conductos biliares, invadiendo algunas veces otros órganos. Lo más frecuente es encontrarla en el hígado del ganado vacuno, aunque a veces se halla en otros mamíferos y, ocasionalmente, en el hombre. Produce una enfermedad grave llamada Caquexia ictero-verminosa. La infección se propaga en las zonas del pasto donde hay áreas pantanosas en las que pueden desarrollarse los caracoles apropiados como hospederos intermediarios.
+
+### Clase Cestoda
+
+Son parásitos cuyos adultos suelen ser parásitos intestinales de vertebrados. Los céstodos son delgados y alargados, con el cuerpo plano, por lo general formado por numerosos “segmentos” o divisiones que son los proglotides, cortos y semejantes. Se dividen en dos subclases:
+
+1. **Subclase Cestodaria:** Grupo pequeño y poco común; son aplanados sin escolex ni proglótides; algunos con ventosas. Son endoparásitos de algunos peces y tortugas. Tienen un estadio de vida poco estudiado.
+2. **Subclase Eucestoda:** Son las tenias; pueden llegar a alcanzar hasta 10 m de longitud. Un representante típico de las tenias es *Taenia solium*, conocido como tenia de cerdo; puede medir 2-7 m cuando alcanzan la madurez. Tienen el cuerpo dividido en tres regiones:
+
+a. Región anterior o cefálica, en la que hay una pequeña cabeza en forma de botón llamada escolex (Fig. 5); está provista de cuatro ventosas a los lados y un circulo de ganchos en el extremo, formando el rostelo; las ventosas y ganchos sirven para adherir el escolex a la pared intestinal del huésped.
+
+* **Figura 5. Extremo anterior o escolex de un céstodo mostrando ganchos y ventosas.**
+
+b. Cuello, región proliferativa de la cual surge el resto del cuerpo. El cuello es corto y une el escolex al cuerpo o estróbilo (Fig. 6).
+
+* **Figura 6. Cuerpo de un céstodo mostrando escólex y estróbilo con tres proglótides: la superior inmadura, la media madura y la inferior grávida.**
+* *(Etiquetas del diagrama: Escólex, Testículo, Útero, Poro genital, Ovario, Huevos, Proglótide maduro)*
+
+
+
+c. Estróbilo, formado por los proglótides; cada proglótide contiene músculo, parénquima, secciones de los conductos excretores, numerosas células flamígeras y los nervios. Los proglótides se diferencian internamente en tres clases.
+
+a) Proglótides inmaduros, son los más cercanos al cuello; son los que se acaban de formar.
+
+b) Proglótides maduros, en el cual el aparato reproductor está desarrollado completamente. Aquellos de la región inmediatamente a los inmaduros con progrótides masculinos, y los siguientes son proglótides femeninos.
+
+c) Proglótides grávidos, aquellos en el que el aparato reproductor fue funsional y el proglótide está cargado de huevos fecundados; se desprenden continuamente y son expulsados con las heces del hospedero.
+
+### Regeneración en planarias
+
+Las planarias han sorprendido a los biólogos desde hace mucho tiempo por su habilidad para regenerarse (Fig. 7). Un gusano dividido en dos o más partes, da lugar a nuevos especímenes; incluso una parte fraccional de una planaria crece hasta formar un nuevo gusano. Los científicos saben que las células madre de las planarias, llamadas neoblastos, juegan un papel central en la regeneración, pero hasta ahora no se había podido empezar a comprender su funcionamiento exacto.
+
+En un estudio realizado en la universidad de Utah, se encontró que cuando una célula madre animal se divide, da lugar a dos células hijas: una que es otra célula madre y una segunda que se puede diferenciar en una célula que forme parte de huesos, tejidos, u otras partes del organismo. Este segundo tipo de células son esenciales en la regeneración y en el mantenimiento de la forma y función de los tejidos, mediante el reemplazo de las células que mueren; este proceso es conocido como homeostasis. Al eliminar el gen SMEDWI-2, los investigadores han dejado al descubierto el papel de esta proteína, que regula la diferenciación normal y las funciones de las células hijas.
+
+* **Figura 7. Cortes de una planaria demostrando regeneración.**
+
+### Bibliografía
+
+* **Brusca, R.C. y G.J. Brusca. 2002.** *Invertebrates*. Segunda Edición, EUA. 946 pp.
+* **Edgecombe, G.D., Giribet, G., Dunn, C.W., Hejnol, A., Kristensen, E.M., Neves, R.C., Rouse, G.W., Worsaae, K. & Sorensen, M.V. 2011.** Higher-level metazoan relationships: recent progress and remaining questions. *Organisms Diversity & Evolution*, doi:10.1007/s13127-011-0044-4.
+* **Hickman, C.P., L.S. Roberts, A. Larson, H. I'Anson & D.J. Eisenhour. 2006.** *Principios Integrales de Zoología*. McGraw-Hill, 13th ed. Madrid, España. 1022 pp.
+* **Lecointre, G. & Le Guyader, H. 2006.** *The Tree of Life*. Harvard University Press, Cambridge. 560 p.
+* **MENÉNDEZ VALDERREY, J.L.** *"Las Planarias; los gusanos planos"*. Asturnatura.com [en línea] Num. 50, 21/11/2005 [consultado el 29/11/2008]. Disponible en:
+* **Peter W. Reddien et al. 2005.** Planarian Stem Cells SMEDWI-2 Is a PIWI-Like Protein That Regulates. *Science*, 310: 1327-1330.
+* **Valentine, J.W. 2006.** *On the origin of Phyla*. The University of Chicago Press, Chicago. 614 p.
+
+### Objetivos
+
+Al finalizar la práctica, el estudiante debe estar en capacidad de:
+
+1. Reconocer las estructuras básicas externas de ejemplares representantes de las diversas clases de platelmintos, realizando observación macro y microscópica.
+2. Reconocer las partes corporales más relevantes de los platelmintos y relacionarlas con su función.
+3. Realizar un experimento de regeneración con planarias dulceacuícolas, del género *Girardia*, con el fin de registrar los resultados y hacer análisis respectivos.
+
+---
+
+**UNIVERSIDAD DE ANTIOQUIA**
+
+**LABORATORIO DE BIOLOGÍA ANIMAL 1**
+
+**INFORME DE PRÁCTICA No. 4. PHYLUM PLATYHELMINTHES**
+
+| PROFESOR | FECHA DE INFORME |  |
+| --- | --- | --- |
+| **INTEGRANTES** | **CÉDULA** | **CALIFICACIÓN** |
+| 1. |  |  |
+| 2. |  |  |
+| 3. |  |  |
+| 4. |  |  |
+
+### Materiales
+
+* Planarias fijadas, en placas y vivas.
+* Fasciolas fijadas y en placas
+* Tenias fijadas y en placas
+* Estereoscopio y microscopio compuesto
+* Charola, cuchillas
+* Caja de petrí y tubos de ensayo
+
+### Informe
+
+1. A través de observaciones en los microscopios estereóscopico y compuesto esquematice la morfología externa de una planaria viva y de planarias fijadas en placas permanentes proporcionadas en clase. Realice los esquemas que considere pertinentes. De la planaria viva, describa su movimiento, reacción a la luz y capacidad de regresar a su posición normal.
+2. Esquematice el cuerpo en forma de hoja de una *Fasciola hepatica*, así como las demás estructuras de la morfología externa e interna básica de un ejemplar preservado en alcohol y de un ejemplar montado en placa permanente proporcionado en clase, bajo un microscopio estereóscopico.
+3. Esquematice la morfología general externa e interna de una tenia (*Taenia sp.*). Además, usando el microscopio compuesto, esquematice las estructuras como el escólex y los proglótides, señalando cada una de sus partes de la estructura interna.
+4. Haga un experimento de regeneración con las planarias (*Girardia tigrina*). Realice cortes de, al menos, 3 planarias (#1. tres cortes tranversales; #2. dos cortes longitudinales). Cada fragmento se colocará en un tubo de ensayo distinto y adecuadamente rotulado por el grupo de laboratorio y por tipo de corte. Describa el procedimiento de los cortes y de las partes en las que cortan al organismo, así como tres observaciones generales: día cero, día cuatro y día siete, según se denota en el siguiente cuadro.
+
+**Tome en cuenta que las planarias tienen fototaxismo negativo, o sea que huyen de la luz, por lo que deben colocarlas en un tubo de ensayo con agua, y dejarlas en un lugar oscuro.*
+
+<!-- pomoudying-lesson:markdown-f1bd9d02-343b-4d04-8c71-839a8f0d0b7f -->
+---
+id: "custom-mx3ij3yn-b5jd"
+title: "6. Phylum Annelida"
+course: "labzoo"
+courseId: "bzoo-la"
+targetWPM: 30
+targetAccuracy: 95
+order: 50
+courseOrder: 40
+---
+### Generalidades
+
+El phylum Annelida son gusanos segmentados. Su nombre proviene del latín *Annellus* que significa anillo. De acuerdo con Wallace & Taylor (2003) incluye a los animales con forma de gusano más desarrollados y avanzados. El phylum tiene cerca de 15000 especies; incluye gusanos marinos, lombrices de tierra y sanguijuelas. Su principal característica es que tienen el cuerpo segmentado o metamerizado; es decir, está formado por una serie de segmentos o metámeros que se repiten longitudinalmente; este carácter se considera una ventaja en la especialización y formación de regiones en el cuerpo mediante la fusión de segmentos (cabeza, tórax, abdomen). Brusca & Brusca (2005) mencionan que esta segmentación surgió, posiblemente, como estrategia para cavar galerías y túneles en sustratos blandos por medio de movimientos peristálticos. Dentro de cada segmento hay celoma que conforma un esqueleto hidráulico, además de setas (sedas, cerdas o pelos) laterales que ayudan a la locomoción por tracción.
+
+### Evolución y filogenia
+
+El origen de los anélidos está asociado con el origen de su segmentación y de la condición de eucelómico. Se sabe que los compartimentos celómicos están más desarrollados en poliquetos excavadores, y que son reducidos en poliquetos sedentarios (Valentine, 2006).
+
+El registro fósil más antiguo de un anélido data del Cámbrico Inferior, encontrado en Chengjiang. No obstante, el primer registro de un poliqueto data del Cámbrico Medio, encontrado en Burguess Shale. Estos registros pertenecen tanto a formas excavadoras como nadadoras. Las estructuras más comúnmente encontradas son fascículos de setas y piezas bucales como mandíbulas. El registro más antiguo de un oligoqueto data del Carbonífero, y el hirudíneo más antiguo del Jurásico (Valentine, 2006). De esta forma, podemos interpretar que, en los anélidos, el grupo más ancestral está conformado por los poliquetos, seguidos por los oligoquetos. Los hirudíneos, un grupo de parásitos de vertebrados, son más recientes.
+
+De acuerdo con Lecointre & Le Guyader (2006), los anélidos forman un clado polifilético llamado **Spiralia**, conformado además por sipunculos, moluscos, entoproctos, platelmintos y nemertinos. Su grupo hermano es denominado **Syndermata**, en el cual se incluyen algunos pseudocelomados como rotíferos, acantocéfalos y ciclioforos. Ambos clados forman el gran grupo denominado **Eutrochozoa**. No obstante, no incluyen grupos como los equiuros, tal vez considerados dentro de los anélidos, como igualmente lo hace Valentine (2006).
+
+Por otro lado, según Edgecombe *et al.* (2011), los sipúnculos y equiuros deben estar dentro de los anélidos, formando un clado polifilético con moluscos, nemertinos, brachipodos y forónidos, al cual denominan **Trochozoa**.
+
+### Sistemática
+
+Algunas clasificaciones antiguas mencionan que el phylum estaba dividido en dos clases, Polychaeta y Clitellata, esta última incluyendo a las subclases Oligochaeta e Hirudinea. No obstante, las clasificaciones más recientes elevan de categoría a estas dos subclases, convirtiéndolas en clases. Para fines de este manual, el phylum incluye tres clases, dejando por fuera, como prácticas separadas, a los phyla Sipuncula y Echiura.
+
+1 **Polychaeta** (muchas setas): Se diferencian de otros anélidos por tener una cabeza bien diferenciada con órganos sensoriales y por presentar apéndices o parápodos pares en cada segmento. Carecen de clitelo, pero tienen gran diferenciación de segmentos y especialización de órganos sensoriales en forma de antenas, cirros y palpos.
+
+2 **Oligochaeta** (pocas setas): Incluye a las lombrices de tierra, aunque también hay especies de agua dulce, marina o salobre. Tienen setas, pero son menos numerosas que en los poliquetos, pero no tienen parápodos. Tienen clitelo, el cual produce moco que es útil para la reproducción.
+
+3 **Hirudinea** (del latín *hirudo*, sanguijuela): llamadas sanguijuelas; son muy abundantes en aguas tropicales; algunos pueden atacar a las personas. Algunos pueden clavar su faringe o proboscide en tejidos blandos, pero otros tienen mandíbulas quitinosas especializadas que pueden cortar la piel. Han perdido las setas y han desarrollado ventosas para sujetarse mientras succionan.
+
+### Morfología
+
+La morfología de los anélidos puede ser compleja, de acuerdo al grupo. Se pueden observar tres regiones (Fig. 9.1):
+
+A. La región anterior o prostomio, en la cual internamente se encuentra el cerebro, y externamente se pueden encontrar tentáculos u órganos sensoriales. Esta región es considerada algunas veces como un segmento. No obstante, está anterior a la boca. Igualmente, en la región anterior se encuentra el peristomio, el cual es un anillo que rodea la boca. Tiene también órganos sensoriales en algunos organismos, como antenas o palpos.
+
+B. Tronco, con una segmentación en anillos evidente, que divide al cuerpo en secciones. Presenta internamente un par demembranas peritoneales que aislan un segmento del otro. Este aislamiento forma un septo transversal, uno del propio segmento y otro del adyacente (entre ellos hay una capa de tejido conjuntivo).
+
+C. La región posterior o pigidio, representada por el último segmento, en el cual se encuentra el ano. Pueden presentar estructuras como cirros o ventosas, con funciones sensoriales o de sujeción a sustratos o presas.
+
+* **Figura 9.1. Representación de un anélido típico señalando las diferentes partes.**
+* *(Etiquetas del diagrama: ganglios cerebrales, vasos sanguíneos, boca, nefridios, clitelo, anillos, cordon nervioso con ganglios, ano, quetas)*
+
+
+
+
+
+La capa externa del cuerpo de los anélidos está formada por una cutícula de fibras de colágeno (que endurece la pared del cuerpo), una epidermis (glandulosa e inervada) y una dermis (espesa, formada por tejido conjuntivo). Tienen un tubo digestivo rectilineo localizado en la parte central del cuerpo y tienen digestión extracelular. Su sistema circulatorio es cerrado y el excretor está formado por un par de nefridios en cada segmento. El sistema nervioso está compuesto por una masa ganglionar en la zona dorsal-anterior, un par de conexiones que rodean el intestino en forma de un anillo esofágico y un cordón nervioso ventral con ganglios y nervios laterales en cada segmento.
+
+### Clase Polychaeta.
+
+La gran mayoría de los poliquetos son marinos e incluye un número grande de familias. Su tamaño va desde unos cuantos milímetros hasta los 3 m, pero en promedio miden 10 cm de longitud. La parte anterior de su cuerpo es el prostomio; el primer segmento es el peristomio y junto con el prostomio forman la cabeza. La boca se encuentra entre ambos en posición ventral. Sobre el prostomio se encuentran los cirros tentaculares (que cumplen también función de órganos sensoriales), o dos largos palpos tentaculares con función alimenticia. La región terminal del cuerpo es el pigidio y ahí está el ano (Fig. 9.2).
+
+* **Figura 9.2. Morfología externa e interna de un poliqueto.**
+
+
+
+A los lados de cada segmento hay un parápodo o parapodio (Fig. 9.3), que son apéndices o expansiones carnosas. Cada parápodo tiene estructuras de soporte interno llamadas acículas y consta de dos partes o ramas, una superior o notopodio y una inferior o neuropodio. En muchas especies de poliquetos tanto el notopodio como el neuropodio pueden tener expansiones con aspecto tentacular, llamados cirros. Los cirros dorsales del notopodio pueden modificarse en forma de escama o élitro, que en muchas especies cubren la superficie del cuerpo formando una especie de escudo protector. Las ramas parapodiales presentan invaginaciones llamadas sacos setígeros que secretan setas, las cuales pueden tener muchas funciones (locomoción, excavación, natación, defensa).
+
+* **Figura 9.3. Segmento de poliqueto en corte transversal mostrando los parápodos y estructuras internas.**
+* *(Etiquetas del diagrama: Músculo circular, Músculo dorsal longitudinal, Notopodio, Intestino, Acicula, Sedas, Músculos oblicuos, Músculo ventral longitudinal, Celoma, Cordón nervioso, Neuropodio)*
+
+
+
+
+
+### Clase Oligochaeta.
+
+Son las lombrices de tierra, aunque tienen un número importante de especies acuáticas. Tienen la segmentación característica de los anélidos; el número de segmentos aumenta con la edad y la zona de crecimiento está en el extremo posterior. A diferencia de los poliquetos, están desprovistos de parápodos y sus setas son pequeñas y escasas. Su morfología externa está conformada por tres regiones (Fig. 9.4):
+
+1 Cabeza: En esta región no hay apéndices, y está compuesta por el prostomio o peristomio en donde se ubica la boca.
+
+2 Tronco o región media: Constituida por metámeros homómeros (desde 7 a 600). Casi todos los oligoquetos presentan cuatro pares de setas por metámero (sirven para desplazamiento y excavación). El clitelo es un engrosamiento ubicado en la región anterior entre los segmentos 32 a 37. Tienen setas dispuestas a cada lado de los segmentos en un par central y uno lateral.
+
+3 Pigidio: último segmento en el que se encuentra el ano que aparece como una abertura.
+
+* **Figura 9.4. Morfología externa de un oligoqueto.**
+* *(Etiquetas del diagrama: Prostomium, Mouth, Seta, Male pore, Anus, Clitellum)*
+
+
+
+
+
+La morfología interna presenta diversas partes y regiones, al disectar al organismo por la superficie dorsal (parte más oscura) (Fig. 9.5). Se pueden identificar los vasos dorsal y ventral muy ramificados; el primero propulsa sangre y el segundo transporta fluido sanguíneo a la parte posterior del cuerpo. Entre los segmentos 7 y 11 hay 5 pares de arcos vasculares (corazones) que rodean al esófago. En el extremo anterior está la boca y enseguida está la faringe que desemboca en un esófago tubular y el estómago. En la zona del intestino pueden observarse los metanefridios que son los órganos de excreción. Los órganos reproductores masculinos y femeninos son masas blanquecinas y redondeadas. Como parte del aparato reproductor masculino están las vesículas seminales, localizadas en los segmentos 9 al 13 (tienen forma de ampollas), las cápsulas seminales en los segmentos 10 y 11 (ahí están los testículos); del aparato reproductor femenino están un par de ovarios pequeños y cónicos y dos pares de receptáculos seminales.
+
+* **Figura 9.5. Morfología interna de un oligoqueto.**
+
+
+
+### Clase Hirudinea.
+
+En esta clase están las sanguijuelas; la mayor parte de ellas tiene entre 2 y 6 cm de longitud, pero algunas pueden alcanzar hasta 30 cm. Son por lo general aplanadas dorsoventralmente y presenta colores oscuros (entre negro y verde oliva). Algunos poseen una faringe o probóscide que puede perforar tejidos blandos, en tanto que otros tienen mandíbulas quitinosas en forma de sierra que pueden cortar la piel. Poseen ditelo que aparece en época de reproducción para proteger los huevos. En lugar de setas han desarrollado ventosas que les sirven para sujetarse mientras succionan sangre de sus presas, además tienen un aparato digestivo en el que se puede almacenar gran cantidad de sangre. Una característica relevante es que tienen un número fijo de segmentos (la mayoría con 34, puede haber especies con 15 ó 30), pueden parecer más porque se tienen surcos transversales que forman anillos superficiales (Fig. 9.6).
+
+* **Figura 9.6. Anatomía externa e interna de un hirudídeo.**
+* *(Etiquetas del diagrama: head, salivary cells, crop (blood-storage organ), intestine, rectum, anus, posterior sucker, mouth parts, jaws, ridge of teeth, salivary ductules, salivary cells, head sucker, pharynx)*
+
+
+
+
+
+### Bibliografía
+
+* **Brusca, R.C. y G.J. Brusca. 2005.** *Invertebrados*. 2ª Edición, McGraw-Hill Interamericana, Madrid, España. 1005 pp.
+* **Edgecombe, G.D., Giribet, G., Dunn, C.W., Hejnol, A., Kristensen, E.M., Neves, R.C., Rouse, G.W., Worsaae, K. & Sorensen, M.V. 2011.** Higher-level metazoan relationships: recent progress and remaining questions. *Organisms Diversity & Evolution*, doi:10.1007/s13127-011-0044-4.
+* **Hickman, C.P., L.S. Roberts, A. Larson, H. I'Anson & D.J. Eisenhour. 2009.** *Principios Integrales de Zoología*. McGraw-Hill, 14ª ed. Madrid, España. 1022 pp.
+* **Lecointre, G. & Le Guyader, H. 2006.** *The Tree of Life*. Harvard University Press, Cambridge. 560 p.
+* **Valentine, J.W. 2006.** *On the origin of Phyla*. The University of Chicago Press, Chicago. 614 p.
+* **Wallace, R.L. & Taylor, W.K. 2003.** *Invertebrate Zoology. A laboratory Manual*. Prentice Hall, Inc., New Jersey. 356 pp.
+
+
+
+### Objetivos
+
+Al finalizar la práctica, el estudiante debe estar en capacidad de:
+
+1. Identificar las estructuras externas más relevantes de algunos representantes de la clase Polychaeta.
+2. Reconocer las estructuras externas e internas de las lombrices de tierra (Oligochaeta) por medio de observación macro y microscópica, y realización de esquemas.
+3. Realizar observaciones y esquemas sobre la morfología externa de las sanguijuelas (Hirudinea). Observar algunos aspectos de comportamiento de ejemplares que se les proporcionaran.
+
+
+
+---
+
+**BIOLOGÍA ANIMAL 1**
+
+**INSTITUTO DE BIOLOGÍA**
+
+**LABORATORIO DE BIOLOGÍA ANIMAL 1**
+
+**INFORME DE PRÁCTICA 6. Phylum Annelida**
+
+| PROFESOR | FECHA DE INFORME |  |
+| --- | --- | --- |
+| **INTEGRANTES** | **CÉDULA** | **CALIFICACIÓN** |
+| 1. |  |  |
+| 2. |  |  |
+| 3. |  |  |
+| 4. |  |  |
+
+### Materiales
+
+* Poliquetos fijados
+* Lombrices fijadas y vivas
+* Sanguijuelas fijadas
+* Estereoscopio, Microscopio compuesto, Charola, Caja de petri, Pinzas, Bisturí y Alfileres
+* Claves taxonómicas para los diferentes grupos taxonómicos
+
+
+
+### Informe
+
+I. Observación de poliquetos. A) Observe, esquematice y señale la morfología externa de tres familias de poliquetos suministradas, tomando en cuenta las estructuras cefálicas, parápodos (notópodos, neurópodos), branquias, setas y pigidio. Realice los esquemas que considere pertinentes, señalando cada una de las partes. B) Extraiga las setas de los parápodos usando pinzas finas y proceda a hacer un montaje en porta y cubreobjetos, con una gota de glicerol. Haga esquemas de lo observado y nombre el tipo estructuras y de setas presentes. Con la información hallada, siga una clave taxonómica para familias e identifique los organismos de las familias suministradas.
+
+II. Observación y estudio de la lombriz de tierra. Coloque una lombriz viva en una caja de petri; observe bajo el estereoscopio y haga un esquema de ella; tome en cuenta movimiento, color, forma, etc.; localice y señale la parte anterior y posterior, el clitelo y las regiones setales.
+
+III. Disección de la lombriz de tierra. Coloque la lombriz colectada, en una bandeja con parafina. Relájela en mucho hielo, hasta que no presente movimiento. Identifique la región dorsal y ventral y proceda a hacer la disección por la región dorsal, desde la boca, hasta unas ¾ partes de la longitud del organismo. Sostenga el tejido con alfileres clavados diagonalmente en la parafina. Tener en cuenta que es una disección en húmedo, por lo que se sugiere que la lombriz siempre esté en agua para la identificación más fácil de los órganos y sistemas. Esquematice y señale todas las partes.
+
+IV. Prueba de regeneración de una lombriz de tierra. Tome una lombriz viva y proceda a seccionarla, transversalmente, en tres partes. Haga un esquema de los cortes y proceda a guardarla en un recipiente con tierra húmeda (no inundada). Espere una semana y observe los fragmentos. Haga esquemas de estos fragmentos y concluya lo que ha sucedido.
+
+**BIOLOGÍA ANIMAL 1**
+
+**INSTITUTO DE BIOLOGÍA**
+
+V. Observación y estudio de la sanguijuela fijada. A) Coloque la sanguijuela que se le suministró. Observe bajo el estereoscopio y haga esquemas, señalando las estructuras vistas; tome en cuenta color, pigmentación y forma; localice la parte anterior y posterior. B) Observe si presenta clitelo y regiones setales. C) Observe, esquematice y señale las estructuras internas de una sanguijuela ya disectada proporcionada.
+
+**UNIVERSIDAD DE ANTIOQUIA**
+
+<!-- pomoudying-lesson:markdown-f1bd9d02-343b-4d04-8c71-839a8f0d0b7f -->
+---
+id: "8-um-ol"
+title: "8. Phylum Mollusca"
+course: "labzoo"
+courseId: "bzoo-la"
+targetWPM: 30
+targetAccuracy: 95
+order: 60
+courseOrder: 40
+---
+Generalidades
+
+Los moluscos son el segundo grupo más importante después de los artrópodos; se agrupan en el Phylum Mollusca e incluye unas 120.000 especies; está dividido en siete clases con organismos tan diferentes como los quitones, caracoles, almejas y pulpos. En este grupo se encuentran organismos de vida libre, parásitas o comensales, cuyo tamaño varía entre unos pocos milímetros, hasta casi 20 m (calamares gigantes); se los puede localizar en casi todos los sitios en la tierra, en agua dulce y en el mar. Muchos viven adheridos toda la vida a un sustrato y tienen que filtrar su alimento, otros pueden nadar o desplazarse como los peces y son activos depredadores usando la visión para guiarse, otros raspan la superficie de las rocas para recolectar pequeñas algas; pueden ser carnívoros, parásitos o detritívoros.
+
+Sistemática
+
+Los caracteres taxonómicos más empleados en moluscos están relacionados con la concha y las partes blandas, estos animales se clasifican en siete clases diferentes:
+
+1. Aplacophora: incluye animales con forma de gusano y sin concha, la mayoria de ellos vive en fondos lodosos marinos, el pie está restringido a un escudo pedal anterior o surco estrecho, puede o no poseer rádula.
+2. Monoplacophora: poseen una sola concha que puede tener desde forma de placa plana hasta la de cono; poseen tres a ocho pares de cicatrices de inserción en la concha.
+3. Polyplacophora: incluye a los quitones o cucarachas de mar que viven sobre fondos rocosos, principalmente en el litoral marino, tienen 8 placas articuladas unidas por un cinturón del manto, tienen un pie bien desarrollado y rodeado por un surco.
+4. Gasteropoda: incluye a los caracoles, las babosas, las lapas y liebres de mar. Las babosas y liebres de mar tienen una concha reducida que no es visible porque se localiza debajo del tegumento. Los caracoles y lapas possen una concha de una sola pieza que está envuelta espiralmente y que es asimétrica; poseen una cabeza visible y tentáculos cefálicos reducidos con un ojo en la base, tienene un pie bien desarrollado que usan para desplazarse.
+5. Bivalvia: incluye las almejas y mejillones. Tienen dos valvas conectadas por un ligamento flexible. La cavidad del manto está alargada, la masa visceral y otros orgános internos están encerrados; el pie está lateralmente comprimido y recibe el nombre de Pelecypoda o pie de hacha. No hay diferenciación corporal o región cefálica y carecen de rádula.
+6. Scaphopoda: incluye a los llamados colmillos de elefante, todos sus integrantes son excavadores, se alimentan de detritus y microorganismos con la ayuda del captáculo y el pie. Poseen conchas tubulares abiertas en ambos extremos, ligeramente curvada.
+7. Cephalopoda: incluye a los calamares, pulpos, jibias o sepias y nautilos. Todos son marinos y bénticos
+
+Morfología
+
+A pesar de su plasticidad morfológica, todos los moluscos están formados de acuerdo a un plan básico de organización llamado arquetipo (molusco ideal, Fig. 10.1), un molusco ancestral que poseía las características consideradas como primitivas, con las que se compara el desarrollo morfológico que se ha dado en cada una de las clases. Como la mayoría de los moluscos actuales, el cuerpo estaba dividido en dos regiones:
+
+Ventrículo
+Aorta
+Gónada
+Glándula digestiva
+Concha
+Tentáculos
+Boca
+Rádula
+Pie
+Anillo nervioso
+Esófago
+Estómago
+Intestino
+Cordones nerviosos
+Branquia
+Cavidad paleal
+Borde del manto
+Nefridióporo
+Metanefridio
+Nefrostoma
+Aurícula
+Pericardio
+
+Figura 10.1. Molusco arquetipo, se observan las estructuras más relevantes.
+
+1. Cefalopedal (cabeza y pie, Fig. 10.2a): La mayoría de los moluscos tiene una cabeza desarrollada en la cual se encuentra la boca y una serie de órganos especializados (p.ej. fotosensibles), tentáculos y rádula. La boca está situada en la parte anterior en posición ventral, dentro de ella hay un órgano cartilaginoso, el odontóforo, recubierto por una lengua quitinosa y provista de numerosos dientecillos, la rádula (Fig. 10.2b). La rádula sirve a los moluscos para alimentarse raspando la superficie de las rocas; por ellos está sometida a un desgaste continuo y por tanto puede ser continuamente renovada a partir de una zona de crecimiento que está en una bolsa secretora, el saco de la rádula, que se ubica en la parte posterior dorsal del odontóforo. Al día pueden reponerse entre 4 y 6 filas de dientes. Por la forma y disposición de los dientes que suele ser variada, esta estructura tiene caracter taxonómico.
+
+En la boca hay dos glándulas salivares que producen moco, por lo que desde el principio el alimento pasa a formar parte de un cordón mucoso que se dirige al estómago. El pie está en la superficie ventral, es plano y tiene forma de suela; está formado por muchos músculos y presenta muchos cilios y glándulas mucosas que participan en la excavación, locomoción y/o fijación al sustrato.
+
+a.
+Esófago
+Saco radular
+Odontóforo
+Rádula
+Glándula salivar
+Cavidad bucal
+Boca
+Músculo protractor del odontóforo
+Músculo protractor de la rádula
+Músculo retractor del odontóforo
+Músculo retractor de la rádula
+
+b.
+
+Figura 10.2. Región cefalopedal: a) cabeza; b) dientes de la rádula.
+
+2. Masa visceral (vísceras y manto): está situada dorsalmente sobre el pie, es blanda, sin músculos y está protegida por la concha; envolviendo la masa visceral se encuentra el manto o palio (epidermis dorsal), que tiene la función de secreción de la concha mediante glándulas epeciallizadas que se localizan en su borde. Entre la pared del cuerpo y el manto se crea una cavidad, la cavidad del manto o branquias o ctenidios; éstos dividen la cavidad en dos cámaras, una ventral inhalante y otra dorsal exhalante; además de la función respiratoria, los productos de los sistemas digestivos, excretor y reproductivo son vaciados en esta cavidad.
+
+La superficie dorsal tiene una concha (Fig. 10.3) ovalada que protege la masa visceral; sin embargo algunos moluscos tienen una concha reducida y otros la han perdido totalmente. Las conchas están formadas de cristales de carbonato de calcio unidos por una matriz orgánica proteínica, la conquiolina, la que unida a sales cristalizadas se deposita en capas secuenciales de calcita, aragonita y valerita. La concha está formada por dos capas:
+
+a) Periostraco, es la capa más externa, formada por conquiolina.
+
+b) Ostraco, parte interna y se divide en otras dos capas, el ostraco y el hipostraco. La primera, formada en el borde del manto por calcita o aragonita; está dispuesta formando unidades verticales prismáticas rodeadas por una capa de conquiolina. El hipostraco está formado por láminas paralelas a la superfice de la concha y va aumentando de grosor durante toda la vida del animal.
+
+Periostraco
+Cavidad extrapaleal
+Epitelio del manto
+Lóbulo del manto superior (secretor)
+Lóbulo del manto medio (sensorial)
+Lóbulo del manto inferior (muscular)
+Capa prismática (ostraco)
+Capa nacarada (hipostraco)
+Músculo paleal
+Epitelio del manto
+
+Figura 10.3. Concha de un molusco: periostraco y el ostraco.
+
+Clase Polyplacophora (Fig. 10.4)
+
+En esta clase se ubican los quitones los cuales tienen hábitat marino, principalmente en aguas costeras, someras del intermareal, en donde viven adheridos a las rocas. Tienen forma oval alargada y aplanada dorso-ventralmente; su superficie dorsal es convexa y está provista de 8 placas, bordeando las placas se encuentra un borde expandido del manto que forma un cinturón carnoso o perinoto, el cual a menudo contiene cerdas o espinas cortas y escamas. La parte ventral ocupa gran parte del pie (ancho y aplanado), hacía la región anterior está la cabeza, la cual en su parte media tiene una hendidura bucal transversa, carece de ojos y tentáculos. Entre el pie y el manto existe un surco o cavidad paleal, en el que se encuentran las branquias pectinadas o ctenidios (6-88 pares); la corriente de agua oxigena las branquias y al quedar expuestos al aire son capaces de levantar ligeramente el manto para respirar aire atmosférico. En la parte posterior están los orificios genitales situados de derecha a izquierda y próximos a ellos se ven los orificios excretores (nefridióporos). La cabeza y los órganos sensoriales cefálicos están reducidos, pero las estructuras fotosensibles con forma de “ojos” o estetes están presentes.
+
+Clase Gasteropoda (Fig. 10.5).
+
+Es el grupo más diverso entre los moluscos e incluye lapas, caracoles, babosas y liebres de mar, con representantes marinos y terrestres. Los gasterópodos tienen una cabeza dotada de dos tentáculos que tienen en su base un órgano fotosensible y en ella se encuentra la boca; su cuerpo se alarga en sentido vertical al eje del cuerpo, presentan torsión (enrollamiento de la masa visceral) lo cual hace que sean asimétricos (conchas conspirales).
+
+a.
+Placa anterior
+Area lateral
+Manto (cintura)
+Area central
+Placa posterior
+
+b.
+Boca
+Canal inhalante
+Borde del manto
+Pie
+Surco paleal
+Ctenidio
+Canal exhalante
+Ano
+
+c.
+Rádula
+Nervio
+Boca
+Pie
+Cordón Nervioso
+Esófago
+Glándula Digestiva
+Intestino
+Gonoporo
+Riñón
+Nefridióporo
+Ano
+Nefrostoma
+Cintura del manto
+Pericardio
+Corazón
+Placa
+Gónada
+Aorta
+
+d.
+Aorta
+Gónada
+Placa
+Intestino
+
+e.
+Cintura del manto
+Pie
+Riñón
+Boca
+Gonoporo
+Nefridióporo
+Nefrostoma (abertura al pericardio)
+Ano
+Gónada
+Canal Paleal con branquias
+Nervios ventrales
+
+Figura 10.4. Estructuras más relevantes de un quitón, a) vista dorsal externa; b) vista ventral externa; c) vista corte longitudinal; d) vista corte transversal; e) vista ventral interna.
+
+Poseen una concha que es de una sola pieza (univalva); la concha inicia con el ápice que contiene la espiral más pequeña y antigua (protoconcha), los espirales se hacen más grandes sucesivamente alrededor del eje central o columnela. El sentido del giro de la concha puede ser dextrógiro o levógiro, el espacio entre vuelta y vuelta se llama sutura. Son más comunes las conchas dextrógiras. La apertura de la concha está limitada por dos labios que a menudo contienen dientes y un canal sifonal. Muchos caracoles tienen en la superficie dorsal del pie un opérculo, que es una placa cornea que cubre la concha cuando el animal se retrae dentro de la concha.
+
+a.
+Protoconcha
+Apice
+Columnella
+Sutura
+Labio externo
+Apertura
+Labio interno
+Canal sifonal
+Espiras
+Vuelta corporal
+
+b.
+Cavidad del manto
+Branquia
+Ano
+Tentáculo
+Boca
+Concha
+Pie
+
+Figura 10.5. Gasterópodos, a) concha en espiral con algunas estructuras señaladas y, b) otra vista de una concha y cuerpo de un caracol.
+
+Los gasterópodos son generalmente animales sedentarios ya que la mayoría de ellos tiene una concha pesada y locomoción lenta, sin embargo, algunos están especializados para trepar, nadar o enterrarse. La concha representa su principal defensa.
+
+Clase Bivalvia (Fig. 10.6).
+
+En esta clase están ubicadas las almejas, mejillones y ostras; se caracterizan por tener el cuerpo blando aplanado lateralmente, el cual está protegido dentro de una concha rígida formada por dos piezas o valvas. Los bivalvos tienen la cabeza poca desarrollada, en tanto que la cavidad paleal es grande, dentro de ella están sus branquias que son delgadas en forma de lámina. Tienen el pie en forma de hacha y lo emplean para excavar en fondos arenosos o fangosos.
+
+Concha de bivalvo: Está formada por dos valvas ovaladas y convexas, unidas por una banda no calcificada llamada ligamento que está formado por una proteína elástica. La zona de articulación de la concha o charnela tiene protuberancias o dientes, y sirve para encajar una valva con la otra y/o de pivote cuando la concha se abre o cierra. Hay un umbo hinchado o grueso en cada valva que representa la porción más antigua, alrededor de éste hay numerosas líneas de crecimiento concéntricas, que indican los intervalos entre las sucesivas fases de crecimiento, las anuales son las más evidentes. La región ventral de la concha tiene el borde más fino y delgado, hacia la superficie interna de la valva se ven las huellas que corresponden a las inserciones de los músculos abductores, anterior y posterior que juntan las valvas.
+
+a.
+DORSAL
+Ligamento
+Umbo
+Diente
+Diente lateral de la charnela
+Cicatriz posterior del músculo retractor
+POSTERIOR
+Cicatriz posterior del músculo aductor
+Cicatriz paleal
+VENTRAL
+Cicatriz anterior del músculo aductor
+ANTERIOR
+Cicatriz anterior del músculo retractor
+
+b.
+Extremo anterior
+Umbo
+Sifón Excurrente
+Pie
+Sifón Incurrente
+
+Figura 10.6. Concha de un bivalvo en, a) vista interna; b) vista lateral.
+
+Clase Cephalopoda (Figuras 10.7a y b).
+
+Los representantes más típicos son los pulpos, calamares y los nautilus (únicos con concha externa desarrollada). Los calamares tienen el cuerpo largo y cónico, y éste está dividido en dos regiones, una anterior y una posterior.
+
+La anterior, el cefalopodio, formada por la cabeza, por una corona de tentáculos, brazos o apéndices móviles y por el sifón. La cabeza es grande y tienen dos ojos bien visibles y una boca central rodeada por diez brazos carnosos que tienen ventosas en forma de copa; el cuarto par de brazos tiene forma de tentáculos largos, delgados y cilíndricos y están provistos de ventosas solo en el extremo engrosado; existe un tejido, umbela, velo o membrana protectora que une a los brazos. La boca está ubicada en la mitad del penacho de brazos, dentro de ésta hay unas mandíbulas córneas que permanecen ocultas y que por su aspecto reciben el nombre de pico de loro.
+
+El sifón es un embudo cónico estrecho que está en la parte anterior y se meplea para la locomoción al expulsar el agua antes inhalada a presión.
+
+La cabeza y el cuerpo están unidos por un cuello o constricción nucal, alrededor del cual el borde libre del manto forma un collar. Debajo del cuello hay un embudo muscular o sifón por donde el animal expulsa el agua.
+
+a.
+Ventral
+Tentáculo
+Ojo
+Brazo
+Constricción nucal
+Sifón
+Superficie dorsal
+Lado derecho
+Lado izquierdo
+
+b.
+Dorsal
+Ciego
+Manto
+Pluma
+Gónada
+Cavidad paleal
+Corazón sistémico
+Corazón branquial
+Nefridio
+Gonoducto
+Branquia
+Glándula de la tinta
+Ano
+Intestino
+Glándula salival
+Rádula
+Pico
+Tentáculo
+Ventosa
+Brazos
+Ganglio cerebral
+Ganglio pedio
+Ganglio visceral
+Cerebro
+Esófago
+Glándulas digestivas
+Sifón
+
+Figura 10.7. Calamar (Cephalopoda): a) vista dorsal; b) vista interna.
+
+Y la posterior, el visceropaleo, formada por el manto que forma un saco y en cuyo interior están las vísceras y branquias, dejando la cavidad paleal vacía. El manto no es mas que un saco muscular en cuyo interior se encuentran las vísceras, su forma tiene relación con el hábitat del animal; así, los calamares tienen un manto ahusado (con aletas estabilizadoras al final). La parte externa del manto está formada por un epitelio en el que se observan pequeñas manchas oscuras que son los cromatóforos con pigmento amarrillo o pardo dentro de una capsula elástica rodeada de células musculares, éstas se contraen y dilatan rítmicamente haciendo que el animal adquiera alternativamente un tronco oscuro o claro.
+
+Bibliografía
+
+Brusca, R.C. y G.J. Brusca. 2002. Invertebrates. Segunda Edición, EUA. 946 pp.
+
+Hickman, C.P., L.S. Roberts, A. Larson, H. I´Anson & D.J. Eisenhour. 2006. Principios Integrales de Zoología. McGraw-Hill, 13th ed. Madrid, España. 1022 pp.
+
+Menéndez Valterrey, J.L. & Lorenzo Corchón, A. "Los Moluscos". Asturnatura.com [en línea] Num. 70, 10/04/2006 [consultado el 29/12/2008]. Disponible en [http://www.asturnatura.com/moluscos/index.html](http://www.asturnatura.com/moluscos/index.html) .ISSN 1887-5068
+
+Objetivos
+
+Al finalizar la práctica, el estudiante debe estar en capacidad de:
+
+1. Reconocer las estructuras más importantes de ejemplares representantes de las clases: Polyplacophora, Bivalvia, Gasteropoda, Cephalopoda y Scaphopoda por medio de observación macro y microscópica, y realización de esquemas.
+2. Identificar, a través de claves taxonómicas, las diferentes especies proporcionadas.
+3. Elaborar una clave taxonómica para los bivalvos del laboratorio.
+
+<!-- pomoudying-lesson:markdown-f1bd9d02-343b-4d04-8c71-839a8f0d0b7f -->
+---
+id: "9-um-ra-hylu-dig"
+title: "9. Phylum Onychophora & Phylum Tardigrada"
+course: "labzoo"
+courseId: "bzoo-la"
+targetWPM: 30
+targetAccuracy: 95
+order: 70
+courseOrder: 40
+---
+Los onicóforos (gusanos terciopelo) y tardígrados (osos de agua) son un par de filos con características particulares que los diferencian con el resto de los animales. Ambos grupos tienen un celoma reducido, pero un hemocele y sistema circulatorio abierto, un conjunto de apéndices ventrales con uñas y un crecimiento por mudas. Los onicóforos, por su parte, no presentan una segmentación externa evidente, presenta unos tubérculos o escamas en la superficie corporal, papilas orales únicas, apéndices en forma de lobopodios con almohadillas y uñas, unas glándulas anteriores que secretan una sustancia pegajosa o baba y un sistema traqueal para la respiración. Comparativamente, los tardígrados presentan túbulos de Malpighy como órgano excretor, patas telescópicas con garras, estiletes bucales y son capaz de reducir su metabolismo hasta un nivel muy reducido, lo que se le llama criptobiosis. Esta última condición los ha hecho muy estudiados, pues son resistentes a altas y bajas temperaturas, salinidades altas, desecación y hasta a radiaciones que son dañinas para los demás animales.
+
+Phylum Onychophora
+
+Los onicóforos son el único grupo de Metazoa que no posee representantes marinos, pero que sólo tuvo ancestros marinos. Son organismos relativamente grandes, que van desde unos pocos centímetros hasta 18-20 cm. Viven entre la hojarasca o bajo las piedras, en los lugares frescos y húmedos del bosque, donde se alimentan de invertebrados pequeños, a quienes cazan usando las glándulas anteriores. Eyectan una sustancia lechosa y pegajosa que somete a la presa y la inmoviliza al secarse rápidamente. Poseen un par de antenas anteriores y un par de ojos en la base, un par de patas modificadas que usan para la eyección de la baba, una boca armada con mandíbulas en su interior, numerosos pares de lobópodos con uñas para sujetarse del medio, un cuerpo cilíndrico y consistente. El ano es terminal y ventral.
+
+Los onicóforos presentan dos familias, Peripatidae, con distribución circuntropical, y Peripatopsidae, con distribución sólo en el hemisferio sur.
+
+Phylum Tardigrada
+
+Los tardígrados viven en todos los ambientes. Se encuentran desde los cuerpos de agua dulce y el mar, hasta en las altas montañas. Se encuentran generalmente en los líquenes, musgos y hepáticas. Miden pocas milésimas de milímetro, por lo que es necesario equipo de aumento para poder observarlos. Se alimentan de otros invertebrados más pequeños (rotíferos, nematodos, etc.), a quienes capturan con un sistema de estiletes que posee en la boca. Estos estiletes son eversibles y los puede evertir al momento de captar la presa al frente, mediante un par de antenas pequeñas. Poseen cuatro pares de patas telescópicas, que sacan a medida que regresan de la criptobiosis, el cual es un proceso de anabiosis en la cual los organismos cambian su apariencia y disminuyen su ritmo fisiológico hasta en un 95%. Sus uñas tienen una alta importancia taxonómica para la diferenciación, tanto de categorías altas, como bajas.
+
+<!-- pomoudying-lesson:markdown-f1bd9d02-343b-4d04-8c71-839a8f0d0b7f -->
+---
+id: "10-hylu-poda"
+title: "10. Phylum Artropoda"
+course: "labzoo"
+courseId: "bzoo-la"
+targetWPM: 30
+targetAccuracy: 95
+order: 80
+courseOrder: 40
+---
+Generalidades
+
+Los artrópodos deben su nombre a dos palabras griegas, Artho, que significa articulación, y Pod, que significa pata. Son el grupo más diverso de los metazoos, y en él se incluyen cerca del 85% de las especies animales. Hay unas 1’100.000 especies descritas, diversidad que se ha logrado gracias a su gran facultad de adaptarse y colonizar diversos hábitats, llegando a ser dominantes de ambientes acuáticos y terrestres. Se pueden encontrar desde varios miles de metros sobre el nivel del mar, hasta varios miles de metros de profundidad en el mar (Wallace & Taylor, 2003). Los artrópodos pueden ser desde microscópicos hasta tener varios metros de longitud.
+
+Las características más relevantes de los artrópodos, son:
+
+A. Segmentación, al menos en el desarrollo embrionario; sin embargo, en las formas más recientes, los segmentos pueden desaparecer, fusionarse o diferenciarse estructural y funcionalmente.
+B. Cerebro en la región dorsal anterior, del cual sale un cordón nervioso ventral que forma un ganglio en cada segmento. Esto hace que haya diversas estructuras sensoriales anteriores, como antenas, ojos simples y compuestos y uno órgano bucal complejo, en la mayoría de los grupos.
+C. Apéndices articulados pares, aunque los más recientes pueden haberlos perdido, fusionado o diferenciado.
+D. Los insectos han desarrollado el vuelo, lo cual representa al único grupo de invertebrados que lo puede hacer. Esto facilita la dispersión y colonización de diversos hábitats.
+E. Exoesqueleto quitinoso, que ayuda a la protección, desecación y mimetismo, así como tener un cuerpo rígido.
+
+Tienen una importancia a nivel medicinal y veterinario, pues son vectores de enfermedades sanguíneas, producidas por virus o bacterias. Igualmente se usan para crear vacunas o medicamentos contra venenos que ellos mismos pueden inyectar a los animales. También tienen una importancia económica, ya que muchos son considerados plagas en cultivos para consumo humano. Por último, ecológicamente, algunas especies pueden ser consideradas indicadoras de estados ambientales.
+
+Evolución y filogenia
+
+Sobre artrópodos se podría hablar mucho con respecto a la gran cantidad de hipótesis que se han desarrollado acerca de su aparición y desarrollo evolutivo a lo largo de la historia animal. Aunque los primeros artrópodos del Cámbrico Temprano, no tenían un exoesqueleto mineralizado, el registro fósil ha sido numeroso, mostrando todas las formas corporales que han existido. Esto ha sido muy útil en la aplicación de los principios de la sistemática (Valentine, 2006). Los primeros artrópodos fueron los trilobites, de los cuales se ha demostrado que tuvieron una gran diversidad a través del registro fósil. La mayoría apareció en el Cámbrico Temprano y Medio, con formas que no se pueden equiparar con alguno de los artrópodos existentes.
+
+No obstante, los primeros registros fósiles de un artrópodo verdadero, presentaban apéndices con los cuales podría excavar en el sedimento, lo cual daba indicios de una alta actividad de las extremidades. Es decir, ya no eran organismos nadadores, sino que podían ser bentónicos y desplazarse para capturar su presa o formar galerias en las cuales podían esconderse, tal vez de otros artrópodos depredadores nadadores. Esto pudo ejercer una alta presión de selección, con lo cual, se mantuvieron las estrategias que eran más eficientes, y desaparecieron aquellas que daban desventajas. Estos organismos podrían haber tenido un plan corporal tipo crustáceo. Valentine (2006) hace una detallada descripción y un completo análisis acerca de la aparición e hipótesis de extinción de cada uno de los grupos ancestrales de los artrópodos actuales.
+
+De acuerdo a los estudios morfológicos, pero principalmente moleculares, hechos por Giribet et al. (2007) y Edgecombe et al. (2011), los artrópodos sensu lato, pueden incluir a los onicóforos y tardígrados, en un clado al que han denominado Panarthropoda, o todos los atrópodos. No obstante, para referirnos a los artrópodos como grupo particular, ellos los denominan más precisamente como Euartropoda, o artrópodos verdaderos. Tal como se ha comentado en onicóforos y tardígrados, son animales que, por presentar el fenómeno de muda, pertenecen al clado Ecdysozoa, junto con los clados Loricifera, Kynorhyncha-Priapulida y Nemata-Nematomorpha (Giribet et al., 2007).
+
+Acerca de las relaciones filogenéticas al interior de los artrópodos, Lecointre & Le Guyader (2006) demuestran que los arácnidos (arañas, escorpiones y ácaros) y merostomata (Cacerolas de mar), forman un clado, el cual tiene a los picnogónidos (arañas de mar) como grupo hermano. A este clado le han llamado Cheliceriformes. A la vez, éste es el grupo hermano de un gran clado, Mandibulata o Antennata, al cual presentan como politómico, sólo con Myriapoda definido, y el resto llamado Pancrustacea, con Hexapoda incluído.
+
+Sistemática
+
+Los artrópodos son un grupo muy amplio que incluye cinco Subphyla:
+
+A. Subphylum Trilobitomorpha: Animales ya extintos.
+B. Subphylum Crustacea: Cangrejos, gambas y langostas. Presenta la Clase Malacostraca, y ésta el Orden Decapoda.
+C. Subphylum Chelicerata: Incluye a los escorpiones, arañas y ácaros. Incluye tres clases. La primera es la Clase Merostomata. La segunda la Clase Arachnida, con cuatro órdenes, Aranae, Scorpionida, Amblypygi y Acari. Por último, la Clase Pycnogonida.
+D. Subphylum Myriapoda: Posee tres clases: Clase Chilopoda Cuerpo aplanado dorsoventralmente, segmentos con un par de patas, tienen un par de antenas largas y el primer segmento modificado en uñas venenosas. Clase Diplopoda: Tienen los segmentos fusionados por pares, cada diplosegmento lleva dos pares de apéndices, son de cuerpo subcilíndrico, cabeza con antenas cortas y ojos simples. Y por último, Clase Pauropoda: tienen cuerpo cilíndrico formado por segmentos dobles, con 9 a 10 pares de patas, antenas ramificadas y no tienen ojos.
+E. Subphylum Hexapoda: Se caracterizan, como su nombre lo indica, por presentar tres pares de patas. Comúnmente se refiere a los exápodos más ancestrales, a la vez representados por la Clase Entognatha, es decir, aquellos con una disposición interna del aparato bucal; nunca desarrollaron el vuelo, no-voladores. Un grupo derivado es la Clase Insecta o Exognatha, con una disposición externa de su aparato bucal. Los más ancestrales, la subclase Apterigota, son aquellos insectos desprovistos de alas, mientras que los más derivados, la subclase Pterigota, son los provistos de alas 
+Morfología
+
+Uno de sus características más importantes es la presencia de un exoesqueleto quitinoso que cubre el cuerpo del animal (secretado por células epiteliales de la epidermis) (Fig. 14.1). Éste está dividido en placas separadas para permitir el movimiento; en algunos cada placa está limitada a un segmento y conectado a la otra por una membrana interna, en tanto que otros tienen fusionadas las placas de varios segmentos para formar regiones o tagmas (como la cabeza, el tórax y el abdomen). El exoesqueleto de cada segmento está formado por cuatro placas principales: un terguito dorsal, un esternito ventral y dos pleuritos laterales. Los apéndices también tienen un esqueleto transformado en estructuras tubulares articulados entre sí, que reciben el nombre de artejos, los cuales están conectados por membranas y en los que se desarrollan los cóndilos y alveolos para las inserciones musculares.
+
+El esqueleto está formado por dos capas segregadas a partir de la epidermis (Fig. 1a):
+
+1. La epicutícula, formada por proteínas y ceras que evitan la pérdida de agua.
+2. La procutícula es mucho más gruesa que la primera y puede subdividirse en exocutícula y endocutícula, ambas formadas por proteínas y quitina; en algunos especies marinas se pueden formar cúmulos de carbonatos o fosfatos. Este exoesqueleto no crece con el animal y por ello debe deshacerse de él y formar uno nuevo, este proceso recibe el nombre de muda o ecdisis (controlado por la ecdisona). Muchos artrópodos tienen varias mudas durante su vida y cada período entre mudas se llama estadío.
+
+Seda
+Abertura de las glándulas dérmicas
+Epicutícula
+Exocutícula
+Endocutícula
+Epidermis
+Membrana basal
+Glándula dérmica
+Poro
+Procutícula
+Figura 14.1. Estructura interna de la cutícula de un artrópodo.
+
+Los artrópodos tienen el celoma muy reducido y en él se encuentran las gónadas y en algunos grupos también los órganos excretores. La mayor parte del cuerpo está ocupada por el hemocele o cavidad sanguínea, que sumada al corazón y vasos sanguíneos forman el sistema circulatorio. Poseen receptores de estímulos luminosos o sensilas en la cutícula, comúnmente con forma de pelo, fosetas o hendídrus; receptores oculares u ocelos, aunque los crustáceos e insectos poseen ojos compuestos (formados por numerosos omatidios).
+
+Subphylum Crustacea
+
+El nombre de Crustacea está relacionado con el duro caparazón que poseen la mayoría de sus integrantes; es un grupo muy conocido por incluir langostas y cangrejos, que son organismos de gran importancia alimenticia; sin embargo, están también incluidos en este grupo los copépodos, los ostrácodos, las pulgas de agua, y el "krill", entre otros. La mayoría son marinos, aunque tienen representantes dulceacuícolas y terrestres. Hay bentónicos (caminan o se arrastran en el fondo), excavadores, sésiles, nadadores y planctónicos. Al incluir una diversidad tan grande solo trataremos los modelos anatómicos más comunes.
+
+1. La cabeza es la zona más uniforme en los crustáceos, en ella podemos encontrar cinco pares de apéndices: las antenas primarias, antenas secundarias, las mandíbulas, las maxilas primarias y las secundarias. Las mandíbulas suelen poseer un borde dentado para triturar el alimento y se encuentra cubriendo la boca.
+2. El tronco es menos uniforme; en los más primitivos está formado por segmentos y un telsón final (en el que está el ano); en los más evolucionados los tres primeros segmentos se fusionan formando un escudo cefálico con los apéndices dirigidos hacía la parte anterior y reciben el nombre de maxilípedos y sirven para la alimentación. En otros, el tórax y los primeros segmentos abdominales están cubiertos por un caparazón dorsal que sobresale de la cabeza y cubre o se fusiona con esos segmentos. Los apéndices están generalmente formados por dos ramas (birrámeos) la porción basal del apéndice se llama protopodio (con dos articulaciones la coxa y la base), y lleva un exopodio lateral y un endopodio mediano.
+
+Clase Malacostraca
+
+Es la clase más grande de crustáceos y por ello tiene una gran diversidad. Su estructura corporal incluye (Fig. 14.2):
+
+1. Una cabeza con cinco segmentos fusionados.
+2. Un tórax que puede estar cubierto por un caparazón con 8 segmentos que llevan apéndice (pereiópodos).
+3. Un abdomen con 6 segmentos (en algunos 7).
+
+Rostro
+Cefalotórax
+Abdomen
+Urópodos
+Telson
+Pleópodos
+Pereiópodos
+Ojo
+Anténula
+Caparazón
+Antena
+Maxilípedo
+Quelípedo
+Figura 14.2. Estructuras más relevantes de crustáceo
+
+Las primeras y segundas antenas son birrámeas; el segundo o tercer apéndice torácico puede funcionar como maxilípedo. El caparazón puede cubrir la cabeza diferenciándose en el cuerpo un cefalotórax y un abdomen. Los cinco primeros segmentos abdominales o pleópodos son iguales y se emplean para la natación, ventilación, llevar huevos o los machos tienen el primero o segundo modificado como órganos copuladores. El sexto apéndice tienen los segmentos aplanados y hacia atrás formando urópodos. En el extremo anterior está el rostro y en el posterior el telsón, ambos sin segmentar; el telsón, junto con el último segmento y sus urópodos forman el abanico caudal.
+
+Orden Decapoda
+
+Es el más conocido, grande y comercialmente importante dentro de la clase Malacostraca. Su característica más importante es la presencia de un caparazón que cubre la cabeza y el tórax (formando el cefalotórax), así como la presencia de cámaras branquiales laterales. Las regiones corporales son (Fig. 14.3 y 14.4): patas marchadoras. El abdomen es ancho y tienen un telsón largo, posee seis pares de apéndices anchos y delgados que están fusionados en la línea media; los apéndices abdominales presentan branquias planas como hojas situadas debajo los opérculos branquiales. Sobre el caparazón hay dos ojos compuestos y dos simples.
+
+Ojo simple
+simple a
+Opistosoma
+ojo
+Telsón
+Caparazón
+Quelíceros
+Boca
+Pedipalpos
+Patas marchadoras
+Opérculo branquial
+ano
+Opérculo genital
+Telsón
+Figura 14.5. Cangrejo cacerola (Limulus sp.), a) vista dorsal y, b) vista ventral.
+
+Clase Arachnida
+
+Estos organismos tienen gran variación morfológica. Además de las arañas en este grupo están incluidos los escorpiones, los pseudoescorpiones, las garrapatas, los ácaros y otros. La principal diferencia en estos grupos tiene que ver con la forma general y los apéndices. Todos los arácnidos tienen dos tagmas: un cefalotórax (cabeza y tórax) y un abdomen. El cefalotórax generalmente tiene 4 pares de quelíceros, un par de pedipalpos y cuatro pares de patas marchadoras. El abdomen encierra los órganos reproductores y respiratorios (tráqueas y los pulmones en libro). El cefalotórax y el abdomen están unidos por un delgado pedicelo. La mayoría de los arácnidos son depredadores y poseen pedipalpos y quelíceros modificados en uñas o garfios, además poseen glándulas venenosas o aguijones. Muchas tienen una faringe succionadora muy fuerte con la que chupan los líquidos de los tejidos blandos de sus presas.
+
+Orden Araneae.
+
+Los integrantes de este grupo están distribuidos por todo el mundo. Las arañas tienen un cuerpo compacto (Fig. 14.6), con un cefalotórax (prosoma) y un abdomen (opistosoma) no segmentados (algunas pocas especies tienen un abdomen segmentado) y unidos por un pedicelo delgado. Los apéndices anteriores son un par de quelíceros con uñas terminales provistas de conductos con glándulas venenosas, un par de pedipalpos (semejantes a patas) con función sensorial y cuatro pares de patas marchadoras que terminan en uñas. Todas son depredadoras y se alimentan básicamente de insectos, para ello algunos emplean la carrera, otros trampas, red de seda,etc. una vez que los han atrapado, les inyectan veneno, los trazan con sus quelíceros, licúan los tejidos con un fluido digestivo y succionan el jugo hacía su estómago.
+
+Orden Scorpionida.
+
+Los escorpiones parecen ser el grupo más antiguo dentro de los artrópodos. Generalmente son animales huidizos que se ocultan durante el día en galerías y por las noches salen para alimentarse de insectos y arañas a los que sujetan con los pedipalpos y desgarran con los quelíceros. Los tagmas de los escorpiones (Fig. 14.7) incluyen un corto cefalotórax que tiene los quelíceros, pedipalpos, patas, un par de ojos medios y de dos a cinco pares de ojos laterales; un preabdomen (mesosoma) con siete segmentos y un postabdomen (metasoma) o cola formado por cinco segmentos y un aparato punzante. Los quelíceros son pequeños y articulados, los pedipalpos son grandes y con pinzas (quelas), y las patas marchadoras están compuestas de siete artejos. En el lado ventral del abdomen tienen los peines, órganos sensoriales táctiles que usan para explorar el terreo y reconocimiento del sexo.
+
+a
+abdomen
+cephalothorax
+chelicerae
+pedipalps
+b
+Ojos
+Glándula venenosa
+Pedipalpo
+Cerebro
+Estómago succionador
+Corazón
+Ganglio
+Boca
+Quelícero
+Ceco
+Pulmón
+Tubo digestivo
+Glándula sericígena
+Ovario
+Hileras
+Figura 14.6. Anatomía de una araña, a) anatomía externa, y, b) anatomía interna.
+
+Orden Amblypygi
+
+Son organismos similares a arañas, a los cuales les llaman arañas látigo, arañas escorpión, o escorpiones látigo. Se reconocen fácilmente porque sus pedipalpos son generalmente espinosos y largos, dirigidos hacia delante, los cuales usan para cazar a las presas. Tienen cuatro pares de patas, los cuales su primer par son generalmente largos, hasta 25 cm, con un uso sensorial, en forma de látigo, por lo cual llevan el nombre (Fig. 14.8). Además, tienen quelíceros que usan para manipular la presa y mecerla hacia la boca, con el fin de succionar todos sus líquidos.
+
+Los amblipígidos se distribuyen ampliamente en zonas húmedas y calientes, donde se encuentran bajo troncos y hojarasca, además de ser comúnmente encontrados en cavernas. Hay cerca de 70 especies.
+
+Chela
+Pedipalp
+Coxa
+Pretarsus
+Tarsus
+Prosoma
+Opisthosoma
+Mesosoma
+Metasoma
+Telson
+Aculeus
+Trochanter
+Femur
+Tibia
+Patella
+Median eyes
+Chelicera
+Figura 14.7. Anatomía externa de un escorpión.
+
+Orden Acari
+
+Se conocen como ácaros, garrapatas y coloradillas. Poseen un prosoma sin dividir, cubierto por un escudo semejante a un caparazón, que está unido al opistosoma. Poseen 4 pares de patas, y un par de quelíceros en forma de estilete o pinza (Fig. 14.9). Son organismos generalmente parásitos de vertebrados, a los cuales les chupan sangre para sus procesos vitales. No obstante, hay especies depredadoras de otros invertebrados artrópodos como hormigas, ciempiés, milpiés y principalmente escarabajos. No obstante hay unos pocos que son dulceacuícolas, e incluso asociados a las algas marinas. Es el grupo más grande de la clase, con cerca de 30000 especies. Es un taxón difícil de caracterizar debido a su tamaño y diversidad, por lo que generalmente resulta como un grupo polifilético.
+
+Figura 14.8. Anatomía externa de un amblipígido.
+
+Clase Pycnogonida
+
+Se conocen generalmente como arañas de mar, debido a su semejanza con las terrestres. Poseen una probóscide, con un par de quelíceros a los lados, sostenidos en una estructura llamada quelíforo. Luego, hay un par de palpos más cortos y con más artejos. Estas estructuras se sostienen en un cefalón pedunculado, con ojos en su base. Poseen cuatro pares de patas, en algunos casos muy espinosas, y muchos artejos. El tórax o tronco es delgado, con extensiones laterales hacia las patas. El abdomen está totalmente reducido a un tubérculo posterodorsal, al final del cual se encuentra el ano. Los machos son los encargados de cargar los huevos en un par de estructuras anteriores llamadas ovígeros (Fig. 14.10).
+
+Hipóstomo
+Pedipalpo
+Basis capituli
+Coxa
+Orificio genital
+Surco genital
+Ano
+Placa adanal
+Placa subanal
+Festones
+Macho (vista ventral)
+Figura 14.9. Anatomía externa de una garrapata.
+
+Terminal claw
+Tarsus
+Tibia
+Patella
+Femur
+Oviger
+Fourth walking leg
+Chelicera
+Proboscis
+Palp
+Ocelli
+Coxa
+First trochanter
+Second trochanter
+Abdomen
+Anus
+Mouth
+Proboscis
+Oviger
+Gonopores
+Figura 14.10. Anatomía externa de un picnogónido.
+
+<!-- pomoudying-lesson:markdown-f1bd9d02-343b-4d04-8c71-839a8f0d0b7f -->
+---
+id: "labdoce"
+title: "12. Phylum Echinodermata"
+course: "labzoo"
+courseId: "bzoo-la"
+targetWPM: 30
+targetAccuracy: 95
+order: 90
+courseOrder: 40
+---
+Generalidades
+
+*Echinodermata* quiere decir “piel con espinas”. Los equinodermos son deuterostomados que incluye a uno de los grupos de invertebrados marinos más conocidos (estrellas de mar, estrechas quebradizas u ofiuras, erizos de mar y pepinos o cohombros de mar), a tal punto que las estrellas de mar son reconocidas, por muchos, como símbolo de la vida marina. Son organismos exclusivamente marinos, que pueden ocupar desde la zona litoral hasta las profundidades abisales, siendo la mayoría bénticos. Las principales características de estos organismos son:
+
+a) **La simetría pentámera secundaria.** Tienen simetría bilateral en las larvas y pentámera o pentarradial (cuerpo dividido en 5 partes iguales) en los adultos. Por esta razón, se dice que tienen una simetría birradial.
+b) **Esqueleto interno.** Todo el animal está cubierto por una capa de tejido epidérmico, y debajo está la dermis. En ella hay inmersos numerosos osículos calcáreos o placas que pueden articularse entre sí (estrellas y ofiuras), o fusionarse unos con otros (erizos). Estos osículos muchas veces llevan espinas o tubérculos que sobresalen del cuerpo.
+c) **Presencia de un sistema de tubos o canales derivados del celoma**, los cuales llevan apéndices superficiales asociados, que constituyen el **sistema vascular acuífero o sistema ambulacral** (Fig. 1) con función locomotora. Estos canales están cubiertos, en su interior, por un epitelio ciliado y se encuentran rellenos de un líquido. En la superficie aboral hay una placa llamada **madrepórica**, con un poro llamado **madreporito**, que comunica este sistema acuífero con el exterior; esta placa comunica con el **canal hidróforo o pétreo**. A su vez, este canal desemboca en otro con forma circular denominado **canal anular**, que está rodeando la boca y del que surgen 5 **canales radiales**, situados en la parte oral de los osículos de cada brazo. De los canales radiales surgen los **canales laterales**, que atraviesan la placa ambulacral para dar lugar a una **ampolla** muscular; esta ampolla se proyecta al interior del cuerpo y da lugar al **canal ambulacral**, ocupado por el **pie ambulacral o podio**, el cual termina en una **ventosa**.
+
+**Figura 1. Sistema ambulacral de equinodermos. Esquema general.**
+*Etiquetas:* Madreporito, Canal anular, Cuerpo de Tiedemann, Pies ambulacrales, Ventosa, Ampolla, Vesícula de Poli, Canal hidróforo, Canal radial, Canal lateral.
+
+
+
+En el canal anular podemos encontrar pares de bolsas o vesículas rugosas llamadas **cuerpos de Tiedemann**; en algunos asteroides puede haber otras vesículas llamadas **vesículas de Poli**, unidas a la parte interna del canal anular.
+
+Otra característica que puede ser relevante en los equinodermos es la presencia de **pedicelarios** sobre la epidermis; tienen función defensiva, alimentaría y limpiadora, o pueden estar conectados a glándulas venenosas para mantener alejados a los depredadores. Los pedicelarios (Fig. 2) pueden ser:
+
+**Tridentados:** son los más grandes y numerosos; tienen 3 dientes con 2 ó 3 espinas en la cara interna; su función es principalmente limpiadora.
+**Ofiocefálicos:** semejantes a los anteriores, pero la cara interna está cubierta con espinas.
+**Globíferos:** tienen 2 ó 3 osículos conectados a glándulas venenosas; sirven para repeler animales grandes, incluso nos pueden causar heridas.
+**Trifilosos:** con osículos en forma de pala u hoja, con función limpiadora y alimenticia.
+
+
+
+**Figura 2. Pedicelarios**
+
+
+
+
+Sistemática
+
+Los equinodermos se clasifican en 5 clases:
+
+**Crinoidea:** incluye a los Lirios de mar y las comátulas. Tienen la cara oral hacia arriba y los brazos ramificados. Permanecen bastante tiempo de su vida adheridas al sustrato.
+**Asteroidea:** Estrellas de mar; los brazos no están diferenciados del disco oral central, los surcos ambulacrales son abiertos.
+**Concentricycloidea:** Daysis de mar, cuerpo en forma de disco, con espinas marginales pero sin brazos, placas esqueléticas arregladas en forma concéntrica.
+**Ophiuroidea:** tienen brazos delgados que los diferencian de la parte central; no tienen surcos ambulacrales.
+**Echinoidea:** Erizos de mar, no tienen brazos, su cuerpo tiene forma esférica-aplanada; sus osículos están fusionados y tiene púas móviles.
+**Holothuroidea:** Pepinos de mar; tienen el cuerpo alargado en sentido oral-aboral, los pies ambulacrales están transformados en tentáculos móviles; su endoesqueleto se reduce a unos osículos microscópicos.
+
+
+
+
+Morfología
+
+Clase Asteroidea
+
+Son el grupo más conocido dentro de los equinodermos. Sus representantes son bénticos (algunos pueden enterrarse) y comúnmente presentan 5 brazos. Hay especies con brazos muy gruesos y cortos tomando apariencia de un pentágono; en éstas los brazos están unidos por la base y el disco central no se diferencia bien. Pueden tener el cuerpo cubierto por espinas, pedicelarios o tenerlo liso. Tienen colores vivos.
+
+La morfología externa (Fig. 3) consta de:
+
+**Parte oral:** Es la que esté en contacto con el sustrato. En el centro del disco está la **boca** rodeada de una gruesa membrana peristomial. De ésta surgen los **surcos ambulacrales** en los que hay dos o cuatro filas de **pies ambulacrales** (en sus flancos suelen estar una serie de espinas).
+
+**Parte aboral:** En el centro de ella está el **ano**; el madreporito está ubicado en posición lateral entre dos brazos.
+
+Las estrellas de mar (Figs. 3 y 4) presentan una capa de **epidermis** externa en la que hay células glandulares, mucosas, sensoriales y epiteliales, con o sin cilios; debajo de la epidermis se encuentra la **dermis**, en la que está el esqueleto interno formado por pequeños osículos de formas variables interconectados por tejido conjuntivo (con perforaciones para reducir peso). En la superficie puede haber numerosas **espinas** o **tubérculos**; en algunos, hay unas estructuras especializadas llamada **paxilas**, que surgen al exterior en forma de sombrillas; las paxilas tienen la función de proteger la superficie aboral de ser bloqueada por arena (excavadores).
+
+Algunos asteroideos presentan **pedicelarios** pedunculados con tres osículos móviles por todo el cuerpo o en la base de las espinas, o sésiles formados por dos osículos. También se presentan evaginaciones de la pared del cuerpo llamadas **pápulas** que tienen función locomotora.
+
+**Figura 3. Estructuras externas de una estrella de mar.**
+*Etiquetas:* Superficie aboral (Madreporito, Ano, Brazos, Espinas) | Superficie oral (Surcos ambulacrales, Boca, Pie ambulacral).
+
+
+
+**Figura 4. Corte de pared corporal de un asteroideo**
+*Etiquetas:* Región oral, Surco ambulacral, Espina ambulacral, Ventosa del pie ambulacral, Espina.
+
+
+
+
+Clase Ophiuroidea
+
+A sus integrantes se les considera los más evolucionados dentro del grupo. Se les conoce como ofiuras, cestas de mar o estrellas quebradizas; viven sobre fondos arenosos o rocosos. Estos organismos son pequeños y tienen 5 brazos delgados no interconectados, por lo que el disco central subpentagonal está bien diferenciado.
+
+La superficie aboral del disco puede tener tubérculos o pequeñas espinas, pero es más frecuente es lisa, granulosa o con pequeñas placas o escudos. Estas placas o escudos se disponen en hileras longitudinales y parecen servir de articulación a los brazos. Dos están en posición lateral, otra oral y otra aboral. La oral y aboral pueden estar reducidas cuando las laterales son grandes y con 2 a 10 espinas. No hay surcos ambulacrales ya que las placas ambulacrales se han transformado en unos osículos llamados **“vértebras”**; éstas son gruesas y ocupan casi todo el espacio interior del brazo. El sistema ambulacral está ubicado entre las vértebras y las placas orales del brazo.
+
+El disco oral (Fig. 5) está cubierto por placas o escudos que rodean a la boca y forman el aparato masticador, dividido en 5 mandíbulas interradiales, en cuyo ápice hay una **papila dental o maxilar**. En el margen de la mandíbula puede haber abundantes papilas bucales. Entre el ápice y la zona interracial hay **placas aborales** que rodean el escudo oral. En una de las placas está el **madreporito**, llamándose **placa madrepórica**. En el disco se encuentran los sistemas corporales y bolsas o sacos internos que reciben el nombre de **bursas**; éstas comunican al exterior por unas hendiduras que están en los márgenes de los brazos.
+
+**Figura 5. Vista oral de un ofiuroideo.**
+*Etiquetas:* Zona oral, Brazo, Placas radiales, Espinas | Placa maxilar, Espina del brazo, Vesícula de Poli, Escudo oral, Hendidura de la bursa, Boca, Cima oral, Placa lateral del brazo, Placas orales del brazo.
+
+
+
+
+Clase Echinoidea
+
+Una de sus principales características es la ausencia de brazos, tienen forma globosa aplanada en el eje oral-aboral, algunos mantienen la simetría pentámera y otros tienen una simetría bilateral secundaria. Su esqueleto interno está formado por numerosos osículos aplanados y fusionados entre sí formando un caparazón compacto; los osículos tienen numerosos tubérculos y perforaciones para reducir el peso de estas placas.
+
+La estructura corporal se describe por aparte para los de simetría pentámera y los de simetría bilateral. Aquí describiremos el primer tipo.
+
+Tienen el cuerpo cubierto por espinas móviles y suelen tener desde colores llamativos hasta apagados. El cuerpo esférico está dividido en dos hemisferios:
+
+a) Hemisferio oral en donde está la boca, en el centro de una membrana peristomial; alrededor de la membrana hay 5 pares de pies ambulacrales cortos y gruesos y cinco pares de branquias ramificadas.
+b) Hemisferio aboral donde se ubican el ano, el madreporito y la membrana periproctal, en la que hay varias placas esqueléticas: genitales con gonoporo, madreporito poroso y ocelares.
+
+El esqueleto se puede dividir radialmente en 10 partes o gajos, cinco de ellos (áreas ambulacrales) con pies ambulacrales y otras cinco sin pies (áreas interambulacrales). Cada área está formada por dos filas de placas, las que correspondan al área ambulacral presentan poros que es de donde surgen los pies ambulacrales.
+
+**Figura 6a. Erizo pentámero vista oral**
+*Etiquetas:* Diente de la linterna de Aristóteles, Branquia, Espina, Boca, Membrana peristomial, Pie ambulacral bucal, Pie ambulacral.
+
+
+
+**Figura 6b. Erizo pentámero vista aboral**
+*Etiquetas:* Placa ambulacral, Placa genital, Ano, Placa ocelar, Placa interambulacral, Gonoporo, Madreporito, Periprocto.
+
+
+
+
+Clase Holoturoidea
+
+Conocidos como holoturias, cohombros o pepinos de mar, al igual que los erizos, no poseen brazos, pero en éstos el eje oral-aboral está alargado, por ello descansan sobre la parte lateral de su cuerpo. Su esqueleto está reducido a osículos microscópicos llamados **escleritos**, que están inmersos en la dermis. A veces la boca y el ano no están en las partes extremas del cuerpo, si no en posición “ventral”. Al tener simetría bilateral se distinguen dos zonas: 1) Zona ventral o trivio y, b) Zona dorsal o bivio.
+
+Las zonas ambulacrales están repartidas tres en el trivio (forman la suela) y dos en el bivio principalmente en los que viven enterrados, en éstos, los pies ambulacrales están bien desarrollados y pueden terminar en ventosas o papilas. Sin embargo, en las especies que viven sobre el sustrato las áreas ambulacrales están reducidas a verrugas, tubérculos o están ausentes. Los pies ambulacrales que rodean la boca (de 10 a 30) pueden estar ramificados y son retractiles.
+
+**Figura 7. Estructuras externas e internas de un pepino de mar.**
+*Etiquetas:* Canal hidróforo, Canal anular, Tentáculo, Gonoducto, Vesícula de Poli, Madreporito, Esófago, Gónada, Mesenterio (peritoneo), Estómago, Ano, Cloaca, Suspensores cloacales, Intestino, Árbol respiratorio.
+
+
+
+La epidermis está cubierta por una cutícula delgada, debajo de la cual está la dermis con escleritos microscópicos. Los escleritos pueden tener formas muy variadas y por ello tienen carácter taxonómico. Debajo de la dermis hay bandas musculares que son las que permiten que el cuerpo se alargue y contraiga.
+
+
+Bibliografía
+
+Brusca, R.C. y G.J. Brusca. 2002. Invertebrates. Segunda Edición, EUA. 946 pp.
+Hickman, C.P., L.S. Roberts, A. Larson, H. l'Anson & D.J. Eisenhour. 2006. Principios Integrales de Zoología. McGraw-Hill, 13th ed. Madrid, España. 1022 pp.
+
+
+
+
+Materiales:
+
+Estrellas de mar, ofiuros, erizos, pepinos...
+Estereoscopio
+Microscopio compuesto
+Charola
+Caja de petri
+
+
+
+Informe:
+
+I. Utilizando un microscopio estereoscópico observe los ejemplares que se le entreguen, realice el o los esquemas necesarios para representar la morfología externa básica de una estrella de mar.
+II. Esquematice la morfología general de un ofiuro (estrella quebradiza). Además, realice observaciones en el estereoscopio los brazos y del disco central.
+III. A través de observaciones en el estereoscopio identifique y esquematice las estructuras externas de un erizo. Observe las placas ambulacrales e interambulacrales, las placas genitales y madrepórica.
+
+
+ **LABORATORIO DE BIOLOGÍA ANIMAL 1** 
+**UNIVERSIDAD DE ANTIOQUIA** **INFORME DE PRÁCTICA No. 12. Phylum Echinodermata** 
+**PROFESOR:** **FECHA DE INFORME** 
+**INTEGRANTES** **CÉDULA** **CALIFICACIÓN**
+1.  
+2.  
+3.  
+4.
+
+<!-- pomoudying-lesson:markdown-f1bd9d02-343b-4d04-8c71-839a8f0d0b7f -->
+---
+id: "pr-de-abor-13-ali-de-amp-ur"
+title: "13. Salida de Campo Urabá"
+course: "labzoo"
+courseId: "bzoo-la"
+targetWPM: 30
+targetAccuracy: 95
+order: 100
+courseOrder: 40
+---
+Generalidades
+
+El golfo de Urabá (Fig. 1) es la zona más austral del mar Caribe colombiano. Tiene un área aproximada de $1800\text{ km}^2$. Está contenido dentro del golfo del Darién, una pequeña lengua de mar que se extiende al sur, entre Punta Caribaná y el cabo Tiburón Este, en la frontera de Colombia y Panamá, incluyendo las costas de la ciudad portuaria de Turbo. El delta del río Atrato se extiende hacia desde el su hacia el norte del golfo. La temperatura promedio es de $28\text{ }^\circ\text{C}$, con condiciones climáticas y geológicas variadas, entre ellas los vientos que proceden del oeste, las cordilleras de Baudó y Darién, y la enorme humedad relativa (entre $85$ y $98\%$). Por su cercanía al Chocó biogeográfico, en esta zona se registran las precipitaciones pluviométricas mayores de todo el continente americano, con un rango de precipitación que supera por varios cientos los $10000\text{ mm}$ anuales. En sus orillas se ubican las poblaciones de Turbo, Necoclí y Acandí, así como la ciudad de Santa María la Antigua del Darién que fue el primer asentamiento europeo en Colombia.
+
+*Figura 1. Golfo de Urabá (Tomado de Google Earth)*
+
+Al sur del golfo de Urabá se encuentra el municipio de Carepa, localizado en la subregión de Urabá en el departamento de Antioquia. Limita al norte con el municipio de Apartadó, al este con el departamento de Córdoba, por al sur con el municipio de Chigorodó. Su cabecera está a $317\text{ km}$ de Medellín, capital del departamento de Antioquia. Su extensión es de $380$ kilómetros cuadrados (Fig. 2).
+
+*Figura 2. Municipio de Carepa (Tomado de Google Earth)*
+
+Al noroeste de la cabecera municipal de Carepa se encuentra la sede de Estudios Ecológicos y Agroambientales de la Universidad de Antioquia, Tulenapa. Es una respuesta a la necesidad que tiene Urabá de fortalecer los estudios agropecuarios como área del conocimiento que movilice el desarrollo regional. Ahí también se avanza en obras para mejorar el bienestar de la comunidad universitaria. Esta sede es considerada por muchos como un pulmón ambiental, ya que cuenta con una reserva forestal de $150$ hectáreas con biodiversidad.
+
+Allí se desarrollan algunos proyectos de investigación y se espera la utilización de Jiffy, una tecnología que llegará por primera vez a Colombia y que consiste en la multiplicación de vegetales in vitro, aportando en gran medida a los procesos investigativos que se llevan a cabo allí (Fig. 3).
+
+*Figura 3. Sede Tulenapa, UdeA (Tomado de Google Earth)*
+
+La ensenada de Rionegro, al norte del golfo de Urabá (Fig. 4), es una Reserva Biológica que se constituye en el espacio ecológico por excelencia del municipio de Necoclí, en el que se congrega uno de los ecosistemas más ricos del planeta: el bosque de manglar. Es un sitio de desove y reproducción de peces, invertebrados y es un ambiente propicio para la migración de aves. Al norte de la ensenada de Rionegro podemos encontrar Punta Caribaná (Fig. 4) que es el límite norte del golfo de Urabá, el cual alberga seis bajos arrecifales, los cuales fueron identificados como un ecosistema que no se había contabilizado en Antioquia, según la corporación autónoma Corpourabá, con apoyo de la Sede de Ciencias del Mar, de la Universidad de Antioquia. El hallazgo se realizó dentro de caracterización de los fondos marinos que hace la el grupo Geoc de la UdeA. Los bajos encontrados cubren un área de unos $0.385\text{ km}^2$ y cuentan con una gran variedad de algas marinas, con $38$ especies identificadas y $15$ especies de esponjas; se identificaron, además, $9$ especies de corales, siendo el coral panal de abejas (*Porites colonensis*) y el incrustante (*Montastraea cavernosa*) los más representativos.
+
+*Figura 4. Punta Caribaná (cuadro arriba) y Ensenada de Rionegro (Cuadro abajo) (Tomado de Google Earth).*
+
+
+METODOS DE RECOLECCIÓN DE ANIMALES
+
+El muestreo de organismos permite registrar varios aspectos de su historia natural en un lugar determinado. Los organismos se recolectan para el registro de especies en un lugar determinado. La información obtenida de estos organismos permite la identificación de especies, morfología, anatomía y fisiología comparadas, comportamiento, parásitos y enfermedades, importancia económica, distribución geográfica, microhábitat y ecología en hábitat naturales y perturbados, entre otros. A través de los métodos de recolección se debe asegurar que el espécimen sufra lo menor posible, tanto por razones bioéticas como por razones taxonómicas. Sin embargo, todo muestreo no implica necesariamente el sacrificio de organismos. Es común que, cuando se tiene un registro de una especie en un lugar, se haga un muestreo en dicho lugar para obtener mayor información morfológica con valor taxonómico de la especie, como peso, talla, color del tegumento, estructuras adicionales y, generalmente, registro fotográfico. Algunas veces también se toman datos de comportamiento. Luego de esta manipulación cuidadosa del ejemplar, se libera en el mismo lugar donde se recolectó, para que el nivel de estrés pueda reducirse al máximo.
+
+Algunas de las recomendaciones para tener en cuenta cuando se requiere recolectar organismos son:
+
+No recolectar más animales de los que se necesiten.
+No recolectar más animales de los que podamos trasladar adecuadamente, ya sea vivos o muertos.
+No recolectar más animales de los que podamos alojar en destino final.
+No recolectar animales peligrosos (ciempiés, medusas, cangrejos, langostas) sin el dominio y entrenamiento en técnicas y procedimientos adecuados.
+Investigar previamente los métodos de captura usados y su eficacia, según el ecosistema.
+Tramitar permisos de recolección con las instituciones pertinentes en un previo tiempo adecuado. La Universidad de Antioquia cuenta con el Permiso Marco de recolección y movilidad de especímenes otorgado por la ANLA (Autoridad Nacional de Licencias Ambientales) número 2662 del 3 de diciembre de 2024.
+
+Cuando se realizan muestreos de organismos que van a ser guardados en colecciones de referencia, ya sea porque es un registro nuevo para la zona, o es una especie nueva. Generalmente, el procedimiento inicial es igual cuando se tiene el organismo en vida, aunque casi todos esos datos, menos el comportamiento, también se pueden tomar con el organismo ya preservado. Otros datos importantes que debemos tomar en campo son: lugar (en lo posible con la ayuda de un GPS), fecha y hora de recolección, recolector, herramienta o método de recolección, tipo de hábitat y características topográficas, entre otros, dependiendo del grupo de estudio. Estos datos se deben guardar en una libreta de campo, además de que los organismos deben estar en un frasco o bolsa con una etiqueta (Fig. 5).
+
+UNIVERSIDAD DE ANTIOQUIA
+INSTITUTO DE BIOLOGÍA
+COLECCIÓN CEMUA
+
+Estación:
+Sustrato/Ambiente:
+Hora:
+Localidad:
+Fecha:
+Coordenadas:
+Colectores:
+Observaciones:
+
+
+*Figura 5. Etiqueta con los datos de recolecta requeridos durante la salida de campo.*
+
+
+MANEJO DE ESPECÍMENES
+
+Para que los especímenes recolectados tengan un alto valor taxonómico, éstos deben ser manipulados adecuadamente. La manipulación consiste en un procedimiento de captura, de relajación, de fijación y de preservación.
+
+La captura consiste en elegir los métodos de recolección más apropiados para que los ejemplares no sean dañados. Además, esta labor es de gran importancia, pues un método adecuado asegurará el encuentro del grupo que se está buscando.
+
+La relajación consiste en usar diversos métodos físicos y/o químicos para que el organismo sufra y se estrese lo menor posible, con el fin de que manifieste, de acuerdo al grupo, la mayor cantidad de estructuras con importancia taxonómica. El método físico más común es la disminución de la temperatura con hielo, para aquellos organismos acuáticos, o la introducción en un congelador ($-20\text{ }^\circ\text{C}$) o nevera ($4\text{ }^\circ\text{C}$), para organismos terrestres. El método químico más usado en organismos acuáticos son las soluciones de Sulfato de Magnesio o Cloruro de Magnesio (Sal de Epson o de Inglaterra). Estas soluciones actúan como anestesiantes y relajantes. Por el contrario, para organismos terrestres, que respiren aire, se usa acetato de etilo (presente en removedor de esmalte).
+
+La fijación consiste en asegurar que los organismos no se dañen, descompongan o se pierdan por hongos, bacterias o, incluso, insectos. Para organismos acuáticos, generalmente se usa una solución de formol (preparado al $4\text{-}10\%$ en agua de mar o del medio) o de alcohol. El primero es más severo y actúa con mayor eficacia, conservando mucho mejor los tejidos; el segundo tiene la ventaja de que los organismos pueden ser usados para estudios moleculares.
+
+Finalmente, la preservación hace referencia al medio en el cual el organismo permanecerá en la colección. Para organismos acuáticos y terrestres se usa principalmente alcohol-etanol al $70\%$. La preservación en este compuesto tiene la ventaja de no ser nocivo o irritante, una vez se estudian los organismos bajo el microscopio compuesto o de disección.
+
+
+RECOLECCIÓN Y MANEJO DE ALGUNOS GRUPOS DE INVERTEBRADOS
+
+Poríferos
+
+Las especies de esponjas intermareales o de aguas someras pueden recogerse fácilmente sin equipos especiales, y de las de aguas profundas mediante buceo autónomo o dragados. Si es posible, las esponjas deben recogerse completas y unidas a su sustrato inmediato. Normalmente, pueden desprenderse del sustrato cuidadosamente con un cuchillo, usando guantes para evitar enterrarse las espículas, con algunas especies. Si una esponja es demasiado grande para ser recogida entera, debe cortarse una porción que contenga las estructuras principales. Los ejemplares deben guardarse individualmente, para evitar el intercambio de espículas superficiales, ya que estos elementos esqueléticos se utilizan para la identificación.
+
+Las esponjas deben fijarse recién recolectadas, ya que se deterioran rápidamente. El alcohol es el conservante más útil. Los ejemplares deben sumergirse en alcohol al $50\%$ y transferirse a alcohol limpio de la misma graduación a las 12 horas. Tras otras doce horas deben pasarse a alcohol del $70\%$. No se recomienda formol como fijador para esponjas, porque ablanda los tejidos y destruye las espículas calcáreas. Las esponjas marinas pueden secarse en un lugar fresco y ventilado, pero antes del secado deben sumergirse durante dos horas en agua dulce, para eliminar sales.
+
+Cnidarios
+
+Los hidrozoos se capturan manualmente, usando guantes; para las formas frágiles se debe utilizar un frasco o una red para que no se rompan los tentáculos. Después, se pueden fijar directamente añadiendo formol al agua de mar hasta alcanzar una disolución del $4\%$. Los hidrozoos y otras formas pólipo se deben dejar expandir antes de fijarlos; para ello, se pueden anestesiar con sales de Sulfato de Magnesio que se agregan periódicamente (cada 20 minutos) al agua del medio durante varias horas. Cuando quedan insensibles se fijan en formol al $4\%$ y, posteriormente, se conservan en alcohol de $70\%$.
+
+Los escifozoos se deben capturar con redes, evitando el contacto directo por la presencia de células urticantes. Deben fijarse y conservarse en glicerol (alcohol $50\%$ más glicerina $50\%$).
+
+Las anémonas pueden recolectarse, junto con el sustrato al cual están adheridos, o al igual que los corales blandos y pétreos se pueden desprender con la ayuda de un cincel y martillo. Las anémonas deben relajarse para que expandan los tentáculos. Posteriormente, se colocan en formol al $4\%$ y finalmente se colocan en alcohol al $70\%$. Los corales de estructura pétrea deben fijarse y conservarse en alcohol al $70\%$ para evitar la disolución del material calcáreo, en tanto que el resto puede fijar se en formol y luego transferirse a alcohol o conservarse en seco.
+
+Platelmintos
+
+Los turbelarios habitan zonas húmedas y pueden ser capturados manualmente o con la ayuda de pequeños frascos e incluso redes; muchos viven adheridos a la vegetación y se pueden obtener sacudiendo ésta, en algunas ocasiones puede ser útil usar como carnada un trozo de carne. Una vez que son recolectados, se pueden colocar en un recipiente e incorporar poco a poco el fijador (formol al $4\%$), después de unos días deben ser transferidos a alcohol al $70\%$ para conservarlos.
+
+Anélidos
+
+Los podemos encontrar en todo tipo de hábitats acuáticos y terrestres; pueden ser depredadores activos o carroñeros. Las lombrices de tierra (oligoquetos) las podemos recolectar manualmente excavando el suelo o escarbando musgo, hojarasca y vegetación podrida e incluso, en fondos fangosos. Las sanguijuelas (hirudíneos) que no están fijas pueden recolectarse con pinzas al voltear piedras en aguas poco profundas o sedimentos; se puede usar un trozo de hígado como cebo; en el caso de las sanguijuelas fijas, el usar sal puede ayudar a que se desprendan para poder ser recolectadas. En general, se recomienda anestesiarlos; después fijarlos con formol al $5\%$ y luego conservar en alcohol al $70\%$.
+
+Los poliquetos incluyen aproximadamente a los dos tercios de las especies vivientes de anélidos. Los poliquetos pueden ser errantes o sedentarios. Algunos nadan libremente; a los sedentarios los podemos encontrar debajo de las rocas, o excavando agujeros en el cieno o la arena de las playas, o habitan en tubos formados por la cementación de diversos materiales, pero más frecuentemente se hallan en grietas, entre algas o entre organismos incrustantes. La mayoría de las especies sedentarias viven en tubos o galerías permanentes. Los tubos de las especies que los posean, deben conservarse siempre que sea posible con los ejemplares. Para fijarlos se los coloca en formol al $4\%$ y luego conservar en alcohol al $70\%$. Los poliquetos errantes pueden ser encontrados sobre corales, bajo piedras o dentro de las piedras coralinas, ocupando las galerías que otros organismos, como esponjas incrustantes y bivalvos, pueden hacer al diluir el carbonato de calcio. Se fijan y preservan de la misma forma que los sedentarios.
+
+Moluscos
+
+Incluyen formas tan conocidas como son las almejas, los mejillones, los calamares y los caracoles. Son animales de cuerpo blando, y provistos generalmente de una concha externa o interna. Los métodos de captura y conservación son similares en todas las clases que se incluyen en el grupo.
+
+Los bivalvos deben ser conservados con las valvas entreabiertas. Si estos fueran colocados rápidamente en el líquido conservante, cierran herméticamente sus valvas y se hace separarlas sin correr riesgo de rotura de las valvas. Por ello se aconseja anestesiar los moluscos con enjuague dental (sin alcoholes como astringosol) para, posteriormente, fijarlos en formol al $4\%$ y finalmente conservar en alcohol al $70\%$.
+
+Artrópodos
+
+Los artrópodos se pueden preservar en alcohol etílico al $70\%$ o en otros líquidos, como bencina o éter. El alcohol etílico al $70\%$ es la técnica más común para conservar insectos, para evitar la evaporación del líquido, se puede colocar una pieza de nylon delgado entre la tapa y la boca del frasco. Para conservar larvas, se pueden sumergir en agua caliente casi a punto de ebullición antes de colocarlas en alcohol. Para preservar insectos de colores vivos, se puede inyectar una disolución de ácido acético, formol, glicerina y agua destilada entre el tórax y el abdomen, usando una jeringa.
+
+También se pueden conservar en seco, mediante montaje estándar de colección, en cajas con icopor.
+
+
+Plan de actividades
+
+**Actividad 1.** Instalación en habitaciones, almuerzo y charla en Tulenapa (Día 1).
+**Actividad 2.** Visita a la sede de Ciencias del Mar UdeA (Día 1).
+**Actividad 3.** Visita 1 a los ecosistemas terrestres y dulceacuícolas de la estación, instalación de trampas y toma de muestras terrestres y dulceacuícolas (Día 1).
+**Actividad 4.** Visita a los ecosistemas marino-costeros y estuarinos (Día 2).
+**Actividad 5.** Preparación y manejo del material recolectado (Día 2).
+**Actividad 6.** Visita 2 a los ecosistemas terrestres, recolección e instalación de trampas y toma de muestras terrestres (Día 2).
+**Actividad 7.** Observación de las diferentes muestras bajo el microscopio de disección y compuesto (Día 3).
+**Actividad 8.** Elaboración de bases de datos usando el formato DarwinCore, para el material recolectado y que será guardado en las colecciones biológicas (Día 3).
+
+
+*(Nota: Las actividades 1 y 2 de los objetivos aparecen parcialmente ocultas por una notificación de captura de pantalla en la imagen)*:
+
+**1.** Recolectar [...]
+**2.** [...] fijación y preservación de especímenes de [...]
+**3.** Reconocer y relacionar las características de los diferentes ecosistemas donde se encuentran estos organismos.
+**4.** Recolectar especímenes de organismos que no se tengan en la Colección Estuarina y Marina de la Universidad de Antioquia, CEMUA230, y en la Colección Limnológica de la Universidad de Antioquia, CLUA035.
+
+
+REFERENCIAS
+
+**Darrigran, G., A. Vilches, T. Legorralde & C. Damborenea.** 2007. *Guía para el estudio de macroinvertebrados. I. Métodos de colecta y técnicas de fijación*. ProBiota, FCNyM y UNLP. Serie Técnica Didáctica N. 10. La Plata, Buenos Aires, Argentina. 86 pp.
+**Hickman C.P., Roberts L.S., Keen S.L., Larson A., l'Anson H. & Eisenhour D.J.** 2008. *Integrated Principles of Zoology*, 14th edition. McGraw-Hill International Edition.
+**Villareal, H., M. Álvarez, S. Córdoba, F. Escobar, G. Fagua, F. Gast, H. Mendoza, M. Ospina & A.M. Umaña.** 2004. *Manual de métodos para el desarrollo de inventarios de biodiversidad*. Programa de inventarios de biodiversidad. Instituto de Investigaciones de Recursos Biológicos Alexander von Humboldt. Bogotá, Cundinamarca, Colombia.
+
+
+LABORATORIO DE BIOLOGÍA ANIMAL 1 2026-2
+
+INFORME DE SALIDA DE CAMPO
+
+Materiales
+
+Libreta de apuntes y lápiz
+Martillo y cincel
+Pinzas y pipetas
+Geo-referenciador (GPS)
+YSI (Multiparamétrico)
+Pala y tamices
+Alcohol $70\%$
+Formalina $4\%$
+Sulfato o Cloruro de Magnesio
+Cajas de Petri y viales
+Kit Entomológico
+Frascos y baldes
+
+Informe
+
+Haga un listado de todos los organismos invertebrados vistos y/o recolectados en campo. El listado debe incluir la clasificación taxonómica hasta el nivel taxonómico más inferior posible de cada espécimen. Agregue los caracteres más importantes de cada uno de ellos, agregue esquemas o dibujos que demuestren dichos caracteres morfológicos y descripciones de hábitat donde fueron encontrados. Si los organismos fueron recolectados y preservados en alcohol, se deberá presentar dicho material debidamente rotulado. Trate de hacer un análisis comparativo de diversidad, en términos de riqueza y abundancia, en el cual pueda discutir las composiciones ecosistémicas de invertebrados de forma ecológica y con un correcto conocimiento taxonómico. Todo debe estar debidamente respaldado en bases de datos usando el formato DarwinCore, para el material recolectado y que será guardado en las colecciones biológicas.
+
+
+INSTRUCCIONES Y RECOMENDACIONES GENERALES PARA SALIDA DE CAMPO
+
+Para viajar en bus:
+
+Mecato (recuerden su uso adecuado en la estación y guardarlo en cajas plásticas herméticas para evitar llamar la atención de animales), dinero para las paradas, saco, cojines como almohadas si les gusta dormir durante el viaje (que no les ocupen mucho espacio), Mareol (En caso de marearse con facilidad sí o sí llevarlo y tomarlo), bolsa si tienen sensibilidad para vomitar. Importante: llevar audífonos para que cada uno escuche su propia música. No se le dirá al conductor que ponga música diferente a la de él. "Recuerden que no es un paseo".
+
+Protección general para ir a los sitios de muestreo terrestres:
+
+Bloqueador, protección para sol (Gorra, camisa manga larga), guantes de carnaza (opcionales).
+Ropa cómoda y botas pantaneras (obligatorias sin excusa), zapatos para el agua, linterna de cabeza o de mano con pilas de repuesto o recargables, pantalón largo, impermeable (opcional).
+Bolso pequeño para cargar termo e implementos.
+
+Para el Mar:
+
+Vestido de baño, careta y snorkel (en lo posible), aletas (opcional), licra manga larga y pantalón de licra, gorra, zapatos de agua, toalla y guantes para manipular organismos, un bolso pequeño que puedan mojar para cargar las cosas (bolsa seca, preferiblemente si poseen); nos mojaremos en la lancha.
+
+Para laboratorio:
+
+Bata de manga larga, guantes de nitrilo.
+El resto de equipo lo llevan el profesor y las monitoras.
+Zapatos cubiertos y pantalón.
+
+OTRAS RECOMENDACIONES:
+
+TERMO
+Medicamentos prescritos, suero en polvo, acetaminofén, medicamento para el estómago o lo que tomen usualmente.
+Toalla (Generalmente se llevan dos, una para el mar y otra para la habitación).
+Implementos de aseo personal.
+Protector solar.
+Impermeable.
+Ropa fresca.
+Cámara sumergible si la tienen.
+SI TIENEN ALGUNA RECOMENDACIÓN ADICIONAL PARA SUS COMPAÑEROS, COMPÁRTANLA EN EL GRUPO.
+Cada grupo de laboratorio (o cada persona) debe conseguir agujas mostacillas No 12 y alfileres de acero inoxidable (Fig. 6), pueden conseguirlos en cualquier tienda de costura. Se usarán para hacer los montajes de insectos.
+Una caja de camisa por grupo de laboratorio, con la base de icopor.
+
+*Figura 6. Agujas y alfileres*
+
+<!-- pomoudying-lesson:markdown-f1bd9d02-343b-4d04-8c71-839a8f0d0b7f -->
+---
+id: "itch-dos-ops-si-pal"
+title: "pitch dos ops. exposición grupal"
+course: "labzoo"
+courseId: "bzoo-la"
+targetWPM: 30
+targetAccuracy: 95
+order: 110
+courseOrder: 40
+---
+opc1: Dicyemida (Mesozoa)
+
+Clasificados históricamente en el siglo XIX como "Mesozoa" —un supuesto eslabón perdido entre protozoos y metazoos—, el análisis filogenético molecular moderno desmintió esta premisa, revelando que su extrema simplicidad corporal (compuesta por tan solo 20 a 30 células) no es primitiva, sino el resultado de un proceso masivo de reducción secundaria y pérdida genómica. Al ser parásitos obligados que habitan exclusivamente en los sacos renales de cefalópodos, presentan un modelo fascinante para debatir los límites entre el comensalismo y el parasitismo. Además, su ciclo de vida ilustra de forma impecable el fragmento de estudio: enfrentan cuellos de botella de altísima mortalidad durante la transición de hospedador mediante fases asexuales y reproducciones alternativas adaptadas al medio interno del pulpo o calamar.
+
+Tardigrada
+
+Sirve para discutir la definición de la vida y el cambio de paradigmas en la filogenia de Panarthropoda. Capaces de entrar en criptobiosis (anhidrobiosis), estos organismos reducen su actividad metabólica prácticamente a cero para resistir condiciones extremas de radiación, temperatura y vacío espacial, desafiando la concepción tradicional de que la vida requiere una homeostasis metabólica continua y abriendo el debate filosófico sobre si la latencia extrema constituye un "tercer estado" entre la vida y la muerte. A nivel molecular, la historia de su secuenciación genómica —marcada por intensas controversias sobre la transferencia horizontal de genes y el descubrimiento de proteínas protectoras únicas como Dsup— demuestra cómo el estudio de los extremófilos redefine de manera constante los árboles filogenéticos y nuestra comprensión de la resiliencia celular.
+
+<!-- pomoudying-lesson:markdown-f1bd9d02-343b-4d04-8c71-839a8f0d0b7f -->
+---
+id: "plexnudpto"
+title: "plexnudpto"
+course: "labzoo"
+courseId: "bzoo-la"
+targetWPM: 30
+targetAccuracy: 95
+order: 120
+courseOrder: 40
+---
+**pre-título:**  **‘el molusco vegetal': Convergencia, Cleptoplastia y Cleptocnidia entre Sacoglossa y Nudibranchia**
+
+**Lu** 
+
+captura la imaginación de la audiencia cuestionando dogmas populares y transformando el mito en una pregunta biológica rigurosa (4 minutos y medio)
+
+**Diapositiva \-1 (Bait): "Fotosíntesis Animal: ¿Plantas con Tentáculos o Animales Verdes?"**
+
+**Diapositiva 0**
+
+**Contenido Visual**: Imagen impactante a pantalla completa de *Elysia chlorotica* de un verde brillante, pareciendo una hoja flotante con venaciones.
+
+*"Buenas tardes a todos. Durante años, titulares de divulgación han proclamado el hallazgo de 'animales fotosintéticos', criaturas milagrosas capaces de vivir únicamente de la luz solar como si fuesen plantas marinos. Se nos ha dicho que estos moluscos incorporaron los genes de las algas para convertirse en vegetales vivientes. Pero en la biología de invertebrados, las apariencias suelen ser deslumbrantes trampas conceptuales. ¿Es realmente fotosíntesis animal lo que estamos viendo, o estamos presenciando uno de los actos de robo celular más sofisticados de la naturaleza? Hoy desmontaremos este mito para entender la verdadera historia evolutiva entre Sacoglossa y Nudibranchia."*
+
+**Diapositiva 1: La Paradoja Visual — Sacoglossa vs. Nudibranchia**
+
+**Contenido Visual**: Comparación lado a lado entre un sacogloso (*Elysia viridis*) y un nudibranquio aeólido verdoso (*Phyllodesmium*). Se destacan las semejanzas externas.
+
+*"A primera vista, si encuentran a estas dos criaturas en un arrecife, un observador no entrenado asumiría que son parientes muy cercanos. Ambas son 'babosas marinas' blandas, sin concha conspicua, con tonalidades esmeralda y apéndices dorsales elaborados. Sin embargo, esta similitud es solo superficial. Mientras una ha evolucionado para secuestrar y mantener organelos fotosintéticos de algas marinas, la otra secuestra armas urticantes de cnidarios para su propia defensa. Bienvenidos al estudio evolutivo de la cleptoplastia y la cleptocnidia."*
+
+**Notas**:  
+Explicar que la denominación popular 'solar-powered sea slugs' fue acuñada originalmente en el *Sea Slug Forum* de Bill Rudman, según revisan Cruz y colaboradores en su síntesis de 2013\.  
+Aclarar que el secuestro organelar no constituye una simbiosis en sentido estricto (*sensu stricto*), ya que los cloroplastos o nematocistos no son organismos autónomos, como enfatizan Cruz y Cartaxana en su estudio de 2022\.
+
+**Migue** muestra que la verdadera identidad de un invertebrado no reside en su color, sino en la microestructura de sus tejidos y herramientas tróficas. (4 min 20 s)
+
+**Diapositiva 2: La Herramienta Trófica — La Rádula como Clave Taxonómica**
+
+**Contenido Visual**: Micrografías electrónicas de barrido (SEM) de la rádula uniseriada con dientes en trinquete de Sacoglossa comparada con la rádula multidenticulada o pectina de Nudibranchia.
+
+*"Para diferenciar estos dos grupos, debemos mirar donde la ecología se vuelve mecánica: en el aparato bucal. Los sacoglosos derivan su nombre precisamente de su rádula ('saco de lengua'). Poseen una sola hilera de dientes radulares modificados como un trinquete o estilete. Esta herramienta especializada funciona como una aguja hipodérmica: perfora la pared celular de algas sifonales rígidas sin destruir los organelos internos, permitiendo al molusco succionar el contenido citoplasmático intacto. En contraste, los nudibranquios exhiben una diversidad radular fascinante, adaptada no para perforar células vegetales, sino para rasgar y triturar tejidos animales de esponjas, cnidarios o briozoos."*
+
+**Diapositiva 3: Arquitectura Interna — Divertículos Digestivos, Cerata y Parapodios**
+
+**Contenido Visual**: Diagrama anatómico del sistema digestivo altamente ramificado. Diferenciación entre parapodios (expansiones laterales del nototo en sacoglosos) y cerata (papilas dorsales con divertículos en nudibranquios cladobranquios).
+
+*"Anatómicamente, la distribución del alimento procesado requiere sistemas digestivos extremadamente ramificados. En Sacoglossa, la glándula digestiva se extiende en tubos finos por todo el cuerpo e invadiendo la cara interna de los parapodios, unas expansiones alares del manto que pueden abrirse para exponer los cloroplastos a la luz o cerrarse para protegerlos. En los nudibranquios Cladobranchia, la glándula digestiva se ramifica hacia las papilas dorsales denominadas cerata, en cuyas puntas distales se alojan estructuras defensivas especializadas llamadas cnidosacos, ausentes en cualquier sacogloso."*
+
+**Notas Técnicas y Citas para el Presentador**:  
+Citar el trabajo clásico de Wägele y Willan de 2000 sobre la tendencia evolutiva hacia la 'aeolidización' (reducción de tamaño, desarrollo de papilas dorsales y ramificación del digestivo) ocurrida en múltiples linajes independientes de Opisthobranchia.  
+Resaltar que la rádula de Sacoglossa descarta los dientes desgastados almacenándolos en un saco radular especial (ascus), una apomorfia clave del grupo.
+
+**David**
+
+supera las clasificaciones artificiales basadas en la apariencia mediante el análisis de árboles filogenéticos multilocus. (3 minutos 42 s)
+
+**Diapositiva 4: Delimitación Filogenética — Panpulmonata vs. Nudipleura**
+
+**Contenido Visual**: Árbol filogenético simplificado de Gastropoda Heterobranchia destacando que Sacoglossa pertenece a Panpulmonata, mientras que Nudibranchia pertenece a Nudipleura.
+
+*"Cuando analizamos las secuencias de ADN mitocondrial y nuclear, la supuesta cercanía entre sacoglosos y nudibranquios se disuelve por completo. Los análisis filogenéticos integrativos (como los expuestos por Kocot y colaboradores en 2013\) ubican a Sacoglossa dentro del clado Panpulmonata, emparentándolos más de cerca con los caracoles terrestres y pulmonados marinos. Por su parte, Nudibranchia se sitúa en Nudipleura, como grupo hermano de Pleurobranchoidea, según detallan Wägele y Willan en su revisión del año 2000\. Esto demuestra que los rasgos compartidos son casos extraordinarios de convergencia evolutiva y no herencia de un ancestro común reciente."*
+
+**Diapositiva 5: Orígenes Múltiples de la Cleptoplastia en Sacoglossa**
+
+**Contenido Visual**: Árbol filogenético de Sacoglossa basado en Christa et al. (2014) con la reconstrucción de estados ancestrales (ASR) marcando los orígenes independientes de la retención a corto y largo plazo.
+
+*"Incluso dentro del grupo de los sacoglosos, el secuestro de cloroplastos no es una innovación única. La reconstrucción de caracteres ancestrales realizada por Christa y colaboradores en 2014 reveló que la capacidad de retener cloroplastos funcionales evolucionó de manera polifilética. La retención a corto plazo (StR, días a semanas) se originó al menos dos veces independientes, mientras que la retención a largo plazo (LtR, meses a un año) surgió de forma independiente al menos cinco veces en linajes como Costasiella ocellifera, Elysia chlorotica y Plakobranchus ocellatus. No existe un 'super-ancestro' fotosintético; la naturaleza ha descubierto la cleptoplastia repetidas veces."*
+
+**Notas Técnicas y Citas para el Presentador**:  
+Detallar las tres categorías de retención en Sacoglossa (Christa et al., 2014): No retención (NR), Retención a corto plazo (StR) y Retención a largo plazo (LtR), medidas mediante la eficiencia cuántica del Fotosistema II (F\_v/F\_m) con fluorometría PAM.  
+Mencionar que el grupo basal Oxynoacea presenta concha y digestión completa de plastos, lo que confirma que el ancestro de Sacoglossa no era cleptoplástico.
+
+**Juan Manuel** 
+
+**e**xplora los mecanismos fisiológicos de precisión que permiten a una célula animal albergar y gestionar organelos robados.
+
+**Diapositiva 6: Cleptoplastia — Nutrición, Mucosidad y Fotoprotección**
+
+**Contenido Visual**: Esquema de la célula epitelial del túbulo digestivo de *Elysia* hospedando cloroplastos. Gráficos de NanoSIMS mostrando la translocación de carbono (^{13}C) y nitrógeno (^{15}N) hacia órganos reproductivos y glándulas de mucus (Cruz y Cartaxana, 2022).
+
+*"¿Cómo funciona la cleptoplastia a nivel celular? Tras perforar el alga, los cloroplastos son fagocitados por las células de los divertículos digestivos y mantenidos desnudos en el citosol. Como resumen Cruz y Cartaxana en su trabajo de 2022, las mediciones con espectrometría de masas NanoSIMS demuestran que los fotosintatos producidos por el kleptoplasto (glucosa, galactosa, aminoácidos) son translocados activamente hacia los folículos gonadales, aumentando la fecundidad del molusco, y hacia las glándulas pedales, financiando entre el 5% y el 30% de la producción de mucus para el desplazamiento y defensa. Además, para evitar que la luz destruya los cloroplastos robados, las babosas emplean mecanismos de disipación no fotoquímica (NPQ), enzimas detoxificadoras de especies reactivas de oxígeno (ROS) y comportamientos como el repliegue de parapodios."*
+
+**Diapositiva 7: Cleptocnidia — Secuestro de Armas en Nudibranquios**
+
+**Contenido Visual**: Micrografía de transmisión electrónica (TEM) e histología de un cnidosaco de *Berghia stephanieae* basado en Goodheart et al. (2022), mostrando nematocistos maduros alineados dentro de cnidófagos.
+
+*"En el lado de Nudibranchia, presenciamos un fenómeno igual de asombroso pero defensivo: la cleptocnidia. Los nudibranquios aeólidos se alimentan de hidrozoos y anémonas. En lugar de disparar las cápsulas urticantes (nematocistos), el molusco inhibe su descarga durante la ingesta. Como demostraron Goodheart y su equipo en 2022 en el modelo Berghia stephanieae, los nematocistos viajan intactos por el digestivo hacia el cnidosaco apical. Allí, células especializadas llamadas cnidófagos los reconocen y fagocitan de forma altamente selectiva —almacenando nematocistos funcionales e ignorando espirocistos o dinoflagelados simbiontes— para utilizarlos como proyectiles defensivos contra depredadores como peces o cangrejos."*
+
+**Notas Técnicas y Citas para el Presentador**:  
+Explicar la diferencia clave: Sacoglossa secuestra plastos de autótrofos para fines metabólicos y reproductivos; Nudibranchia secuestra nematocistos de metazoos (Cnidaria) para defensa exclusiva (Goodheart et al., 2022).  
+Resaltar que los nematocistos dentro de los cnidófagos se activan por acidificación citoplasmática cuando el molusco es atacado, según demostraron Obermann y colaboradores en 2012\.
+
+**Sebas**
+
+**s**intetiza los hallazgos moleculares, anatómicos y fisiológicos, desmitificando simplificaciones y ofreciendo una visión unificada de la evolución.
+
+**Diapositiva 8: Desmitificando la "Fotosíntesis Animal" — La Refutación del HGT**
+
+**Contenido Visual**: Esquema que compara la hipótesis antigua de Transferencia Horizontal de Genes (HGT) frente a la evidencia transcriptómica y genómica actual (ausencia de genes algales en el genoma del molusco).
+
+*"Durante más de una década, persistió la fascinante hipótesis de que las babosas marinas lograban mantener cloroplastos vivos durante meses porque habían robado e integrado genes nucleares algales en su propio ADN (HGT). Sin embargo, la ciencia rigurosa se corrige a sí misma. Múltiples estudios de secuenciación genómica y transcriptómica en huevos y líneas germinales de Elysia chlorotica, Elysia timida y Plakobranchus ocellatus (Wägele et al., 2011; Bhattacharya et al., 2013; Cruz y Cartaxana, 2022\) han demostrado categóricamente la ausencia total de genes algales en el genoma del huésped. Las babosas no son híbridos genéticos. La longevidad de los plastos depende de la estabilidad intrínseca de los cloroplastos robados (como la presencia del gen ftsH plastídico para reparar el Fotosistema II) y de la protección citoplasmática del molusco, actuando como una despensa metabólica compleja y no como una autotrofia permanente."*
+
+**Diapositiva 9: Convergencia Evolutiva y Taxonomía Integrativa (Conclusión)**
+
+**Contenido Visual**: Síntesis gráfica mostrando las dos vías evolitivas independientes: Sacoglossa (Panpulmonata / Cleptoplastia / Nutrición) vs. Nudibranchia (Nudipleura / Cleptocnidia / Defensa). Cuadro de conclusiones clave.
+
+*"En conclusión, la historia de Nudibranchia y Sacoglossa nos enseña la potencia de la convergencia evolutiva. Presiones de selección similares en hábitats bentónicos marinos condujeron al fenómeno de 'aeolidización': la pérdida de la concha, la ramificación digestiva y la elaboración de apéndices dorsales. Pero cuando aplicamos la taxonomía integrativa —combinando la histología de la rádula, la ultraestructura celular de la cleptoplastia y cleptocnidia, y la filogenia molecular multilocus— descubrimos dos soluciones completamente distintas a los desafíos de la vida marina. Sacoglossa revolucionó el procesamiento del alimento algal; Nudibranchia armó su superficie con el veneno de sus presas. Muchas gracias. Quedamos abiertos a sus preguntas."*
+
+**Notas Técnicas y Citas para el Presentador**:  
+Mencionar las implicaciones de los experimentos en oscuridad desarrollados por Christa y colaboradores en 2014: las babosas pueden sobrevivir largos periodos de inanición en la oscuridad utilizando los cleptoplastos como reservas lipídicas y estructurales, lo que refuerza que no son fotoautótrofos obligados.  
+Concluir remarcando el valor de la taxonomía integrativa para evitar errores conceptuales en ecología y biología evolutiva.

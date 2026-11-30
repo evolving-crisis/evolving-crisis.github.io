@@ -1,0 +1,927 @@
+<!-- pomoudying-lessons-markdown.v1:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "25-aug-me"
+title: "25-aug-symétrie"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 10
+courseOrder: 30
+---
+simetría
+    asimetrico
+    radiado
+    bilateral
+
+capas emrbionarias
+    diblastico
+        ectodermo
+        endodermo
+    triblástico
+        endodermo
+        mesodermo
+        ectodermo
+
+celoma cavidad
+    acelomado
+    eucelomado
+    blastocelomado/pseudocelomado
+
+    <<cuando no haycelomas hay parénquimas, mesenchima>>
+
+triblásticos acelomados platelmintos
+radiados los únicos diblásticos
+
+triblásticos puede ser acelomados, blastocelomados, eucelomados
+
+analogía - sirve para lo mismo pero no proviene del mismo embriológico
+
+Metazoa
+Multicelulares
+Sin tejidos
+    mesozoa
+        orthonectida
+        rhombozoa
+        placozoa
+        menoblastozoa
+        eucelomados
+            nemertea, phoronida, ectropcota, brachiopodia, mollusca, prapulida, echiura, mollusca, praipulida, onuchophora,
+
+BLASTOCELOMADOS
+ACELOMADOS
+    Plathelmynthes
+    Gastrotrichia
+    Entoprocta
+    Gnathosmulida
+
+mórula
+
+blástula
+    ectodermo - polo animal
+    endodermo - polo vegetal
+
+gastrula
+
+bastroporo -> primero ano
+                deutrostomado
+            -> primero boca
+                protostomado
+            -> no forma ano
+                radiados
+            -> forma ano
+                bilateria
+
+cordón nervioso dorsal en deutero
+todos los protostomados tienen cordon nervioso ventral
+
+
+simetria corporal
+    asimetria
+        algunos porifera
+    simetricos
+        esferica
+            protiura
+        radial - oral/aboral
+            birradiados
+                ctenophora
+                    anemonas
+            tetraradial
+                medusas
+            pentaradial
+                echinodermula
+        bilateral - anterior/posterior
+            plano mas comun
+
+la muerte contada del sapiens a un neardental
+
+mesenteries
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "custom-mx2ar9al-jh4e"
+title: "01-sep-espo"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 20
+courseOrder: 30
+---
+4 esponjas - 2 con raspado - comp. & tipo
+2 cristal - placa - esponjina & espiculas
+               - placa asconoide
+
+la primera tuvo CaCO_3 rx
+la segunda no tuvo rx. 
+
+ambos silice
+
+sponge guide.enew.edu
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "custom-mx2b4c3z-6rb1"
+title: "08-sep-cnida"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 30
+courseOrder: 30
+---
+11 dibujos
+coralito donde va el pólipo
+
+anthozoa
+2 corales duros
+2 corales blandos
+1 anemona
+
+hydrozoa + coral de fuego
+Obelia sp. fresco
+Hidrozoarios fresco
+Hydra sp. placa
+hidrozoarios placa
+
+medusa clase schyphozoa
+cubozoa
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "11-ctin-zoa"
+title: "11-scleractina-hydrozoa"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 40
+courseOrder: 30
+---
+clase Hydrozoa
+gonóforos
+clase Scyphozoa
+medusas verdaderas
+solo tienen boca
+manubrio 4 brazos orales
+cnidocitos están en tentáculos
+cavidad gastrovascular div.
+4 bolsas
+ropalio estatolito
+orden Rhizostomeae
+sin boca central
+8 apéndices en forma de brazos
+con musculatura umbrelar
+muy desarrollada
+Mastigias sp. Rhizostoma sp.
+clase Cubozoa
+predomina la medusa
+pólipos diminutos que producen
+directamente medusas
+tiene una umbrela y en sus vértices hay uno varios
+tentáculos el manubrio
+y la boca está dentro de la umbrela
+no tiene brazos
+Subphylum Anthozoa
+Fase pólipo sólo corales, anémonas o actinias
+colonias
+sésiles
+simetría biradial
+disco basal
+eje oral-aboral
+disco oral boca rodeada
+por varios tentáculos
+cavidad gastrovascular tabicada
+clasif. # tentáculos
+8 octocorales -> 8 tentáculos
+múltiplos de 6 -> hexacorales
+Clase Octocorallia
+= Alcyonaria
+= poseen pínulas aserradas
+siempre coloniales indv.
+nematocistos débiles
+cálices larvas
+gorgonias/abanicos
+corrientes
+orden Pennatulacea
+Clase Hexacorallia
+# septos = # tentáculos
+anémonas no tienen esqueleto
+calcáreo
+tentáculos lisos
+forma y color -> taxonómico
+sin embargo zooxantelas
+viven en la mesoglea de los tentáculos entonces el
+color
+Orden Zoanthidea
+colonial
+sin esqueleto
+Orden Scleractinia
+arrecife de coral coral cuerno
+teoría formación islas coralinas
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "11-ep-mint"
+title: "11-sep-platelmintos"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 50
+courseOrder: 30
+---
+clase Hydrozoa
+Platelmintos
+    Monogenea
+    Trematoda
+        forma de hoja
+    Cestoda
+
+
+Microturbellaria
+parasitismo
+    dependencia metabólica
+
+Turbellaria Aspidogastrea Digenea Monogenea Cestoda
+acelomados parásitos
+acelomados no tienen celoma, sino un parénquima macizo
+Neodermata Aspidogastrea Digenea Monogenea Cestoda
+Turbellaria parafilético
+
+parásito exclusivo
+
+turbelarios o planarias
+vida libre agua dulce
+simbionte no parásito de otros invertebrados
+sin estróbilo (suerte de cuello)
+rábditos producen moco desecación lubricar capturar presas
+químicos
+reproducción
+ojos simples
+adultos
+ocelos
+sistema digestivo
+
+regeneración
+
+Trematoda
+sistema digestivo
+ventosa oral
+esófago
+faringe
+se divide en dos ..
+hermafroditas
+testículos en tándem radiados
+localización del ovario con respecto a los testículos
+
+subclase Aspidogastrea
+aspis escudo
+gaster vientre
+tremátodos arcaicos endoparásitos
+Aspidogaster
+    Lobatostoma
+    Cotylogaster
+
+    ventosas gástricas
+
+digenios o duelas
+2 testículos lobulares
+
+Fasciola hepática
+cormo cefálico
+acetábulo grande
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "11-ep-phor"
+title: "11-sep-ctenophoros"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 60
+courseOrder: 30
+---
+Neoprotorozoico
+        planes corporales de los animales
+    hipotesis
+        trocheae clonal set aside cell bentic
+   pre-cambrico
+  cambrico
+
+Phylum Ctenophora
+    peines phoros llevar
+    cilios
+    luminiscencia
+        ABYSS
+        película
+    nueces o grosellas de mar
+    plantónicos y epibentonicos
+    0-3000m debajo nm
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "lmin-11-ep"
+title: "Platelmintos 11 sep"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 70
+courseOrder: 30
+---
+no hace falta celoma para construir un animal complejo. Todo puede resolverse en un parénquima macizo, en una geometría de hoja y en una lógica de especialización extrema. Los platelmintos son bilaterales, triploblásticos y acelomados. No tienen celoma, sino un parénquima macizo que ocupa el cuerpo una solución estructural que favorece la difusión, los cuerpos aplanados y la especialización parasitaria. Turbellaria: grupo parafilético. Incluye turbelarios o planarias, en su mayoría de vida libre, sobre todo en agua dulce. También hay microturbelarios. Pueden ser simbiontes o comensales, pero no representan el parasitismo exclusivo de Neodermata. Neodermata: linaje parasitario. Agrupa a Aspidogastrea, Digenea, Monogenea y Cestoda. El parasitismo aquí no es solo “vivir dentro de otro”: es dependencia metabólica. Turbellaria: la planaria y la libertad Los turbelarios o planarias tienen cuerpo no estrobilado: carecen de esa suerte de cuello segmentador que en los cestodos produce proglótides. Claves: Rabditos: glándulas que producen mucus. Funciones: evitar **desecación**, **lubricar**, **capturar presas** y defensa **química**. - **Ojos simples**: **ocelos** en adultos. - **Sistema digestivo**: cavidad gastrovascular ramificada, incompleta. - **Reproducción**: sexual y asexual; alta **regeneración**. - **Forma**: muchas veces de hoja. ## 4. Neodermata: el giro parasitario ### Aspidogastrea Trematodos **arcaicos**, **endoparásitos**. Su nombre evoca *aspi* = escudo y *gaster* = vientre: poseen un gran **órgano adhesivo ventral** con ventosas/alveolos. Géneros: **Aspidogaster, Lobatostoma, Cotylogaster**. ### Digenea o duelas - **Sistema digestivo**: ventosa oral → faringe → esófago → intestino que **se divide en dos**. - **Hermafroditas**. - **Testículos**: en tándem o radiados; a veces **lobulares**. - **Ovario**: su localización se interpreta respecto a los testículos; en *Fasciola* suele ser anterior o lateral a ellos. - **Fasciola hepatica**: cono cefálico y **acetábulo ventral grande**. ### Monogenea En general **ectoparásitos**, con **haptor** posterior para fijarse. Ciclo directo. Suelen parasitar peces. ### Cestoda **Endoparásitos** exclusivos. Cuerpo con **escólex**, cuello y **estrobila** formada por proglótides. **No tienen sistema digestivo**: absorben nutrientes por el tegumento. La dependencia metabólica del huésped es total. ## 5. Tabla comparativa | Grupo | Hábitat | Cuerpo | Digestivo | Clave | |---|---|---|---|---| | Turbellaria | Vida libre, agua dulce | No estrobilado, forma de hoja | Ramificado | Rabditos, ocelos, regeneración | | Aspidogastrea | Endoparásitos | Escudo ventral | Simple | Trematodos arcaicos; *Aspidogaster* | | Digenea | Endoparásitos | Hoja | Ventosa oral, intestino bifurcado | *Fasciola*; 2 testículos lobulares | | Monogenea | Ectoparásitos | Haptor posterior | Simple | Ciclo directo | | Cestoda | Endoparásitos | Estrobilado | Ausente | Escólex, cuello, estrobila | ## 6. Para pensar El parásito no es un ser “incompleto”: es una forma extrema de especialización. La planaria apuesta por la autonomía y la regeneración; el cestodo, por delegar su metabolismo al huésped. Ambos son respuestas distintas a la misma pregunta biológica: **cómo perseverar en la existencia**.
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "15-sep-la-m"
+title: "15-sep-blastocelomados-m"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 80
+courseOrder: 30
+---
+---
+
+Pseudocelomados/Blastocelomados
+Acanthocephala
+Rotifera, Kinorhyncha, Nematoda
+Acelomados
+
+---
+
+---
+
+Spiralia
+Se marca los del dev. embrionario
+espiral
+Ecdysozoa
+ekdis piel
+pierde la piel
+
+---
+
+---
+
+Gnathifera
+gnathos mandíbula
+porta mandíbula
+rotifera
+porta algo que rota
+triblásticas, bilaterales
+sin segmentación
+tubo digestivo completo
+regiones especializadas
+con ano
+faringe modificada con piezas masticadoras llamadas trophi
+mástax
+corona
+con campos ciliados
+
+---
+
+---
+
+Dedos
+glándulas adhesivas
+epidermis
+fijo de núcleo
+Epidermis sincitial (de un núcleo) con # (células que se unen)
+Con cutícula intracelular formada
+lámina esquelética (lámina densa de proteina)
+protonefridios, sin sist. circulatorio y respiratorio
+(excreción)
+Con órgano retrocerebral exclusivo
+
+---
+
+---
+
+Machos reducidos o sin conocerse
+Partenogénesis común
+Segmentación espiral, modificada
+En ambientes marinos, agua dulce o semiterrestres
+Sésiles o nadadores
+
+---
+
+---
+
+Phylum Gnathostomulida
+Triblásticos, bilaterales, vermiformes, 80 spp
+descubiertos hace menos 40 años
+con menos de 1mm
+epidermis monociliada
+células epiteliales monociliadas
+tubo digestivo incompleto. ano muy reducido o vestigial
+Faringe con aparato mandibular
+
+---
+
+---
+
+sin sist. excretor circulatorio respiratorio
+Hermafroditas. Un ovario de gran tamaño y uno o más testículos
+La fecundación se produce dentro del organismo
+Marinos intersticiales
+testis ovary
+bursa
+
+---
+
+---
+
+Phylum Chaetognatha
+Setas
+deuterostomados
+Son protostomados
+el dev es similar a la del blastocelomado pero el desarrollo del huevo es como de cordado
+blastocelomado
+cordado
+bilaterales, vermiformes
+Cabeza
+boca
+setas
+Tronco
+pares aletas
+Cola (región caudal)
+formas
+
+1. bentónico
+
+
+2. planctónico
+
+
+3. mesoplanctónico
+aletas pares
+Collar y septo
+pharynx
+excreción
+
+
+
+---
+
+---
+
+depredadores del zooplancton
+Fecundación interna
+detectan vibraciones
+con las presas
+Ganglio central
+células derivadas del epitelio celómico
+Capas musculares long.
+2 dorso-laterales
+2 dorso-ventrales
+cuerpo
+Discos
+
+---
+
+---
+
+MICROGNATHOZOA
+
+---
+
+---
+
+Phylum Entoprocta
+(Kamptozoa)
+triblásticos, bilaterales, vermiformes
+visceras al interior del cáliz
+superficie ventral
+tubo dig completo
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "22-sep-ma"
+title: "22-sep-trematoda"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 90
+courseOrder: 30
+---
+TREMATODA
+Duelas
+Subclase Aspidogastrea
+forma foliacea
+huevo operculado
+monogenea
+neodermata
+Tegumento sincitial facilita
+sist. dig incompleto
+sist, reprod completo
+
+Fasciola hepatica
+miracidio
+esporoquiste
+miracidio
+metacercaria
+Dicrocoelium dendriticum
+Clonorchis sinensis
+
+Parasitismo evento reciente
+separación hígado-pancreas
+peces
+Clase Monogenea
+duelas
+ectoparásitos
+hospedadores peces
+1 ventosa
+haptor estructura 
+opis
+proto
+anzuelos queratinizados
+para adherirse
+tegumento sincitial
+microtricos -> ondulaciones dermis
+alta especificidad
+mono
+Monopisthocotylea
+Polyopisthocotylea
+
+larva dipleurula diporpa
+
+CLASE CESTODA
+Tenias
+cintas aplastadas
+parásitos estrictos
+Cestoda
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "24-sep-st"
+title: "24-sep-cestoda"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 100
+courseOrder: 30
+---
+Cestoda Tenias
+el huevo sale ya embrionado.
+incluso a veces en las heces ya sale embrionado
+se dividen en 2 grupos
+Cestodarias
+y verdaderas tenias
+Platelmintos
+Rouphozoa
+Rhabditophora / Rhabdocoela
+ingestión succión
+triblásticos
+acelomados
+bilateria
+spiralia
+no son parásitos
+Gastrotricha / Gàstruturos
+2 grupos
+vida libre
+Marinos
+dulceacuícolas
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "6-oct-nnel"
+title: "6-oct-annelida"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 110
+courseOrder: 30
+---
+Phylum Annelida
+Hermafroditismo
+tal vez x ser terrestres
+ciclo reprodución Oligoquetos
+irudimios
+polychaetos
+irudimios
+diocos sin ovarios ni testicules
+las celulas sexuales se producen en las paredes que rodean celoma euceloma se excretan por los gonoductos
+nefridios
+or ruptura de la pared corporal
+Fecundacion externa
+Larva trocofora
+
+epitoquia -> proceso que asegura
+que los gametos se liberen hasta el ultimo momento
+produce etx hormonales
+la luma
+Alternancia sexual & asexual
+en: fertilisation es: fecundación
+3 spincula
+culus dimintivo
+sifón pequeño
+introverto
+dioicos
+
+esquizoceloma
+celoma
+introverto
+varios comportimientos
+pelagica-mar abierto
+Auro
+Echiura
+ranas
+espinos
+Cola
+echinodermata
+espina
+tiene sistema circulatorio
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "8-ubr-dos"
+title: "8-oct-celomados"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 120
+courseOrder: 30
+---
+CELOMADOS
+Hermanos anélidos y nemertinos
+Mollusca: de cuerpo blando.
+Amphineura + ancestral
+escamas/dientecitos
+Polyplacophora
+Aplacophora
+Conchifera + diversif
+Monoplacophora
+Scaphopoda
+Bivalvia (Pelecypoda)
+Reducción del celoma
+(llenar la caja de huecos)
+desaparición del hepatop
+se desarrolló hemocoele
+(sist. circulatorio abierto).
+se desarrolló un manto
+espículas calcáreas
+Pie muscular
+cámaras cardiacas con aurículas y ventrículo.
+(reunion)(muscular)
+(sist. circulatorio abierto)
+rádula lengua dentada para raspar
+en la base hermafrodita cambia dioico
+en los cephalopodos
+cuerpo dividido en
+cabeza, pie y saco visceral
+
+Cabeza: boca, labios, palpos, pico, tentáculos, con sin ojos en el ext la base, bivalvos sin cabeza
+Rádula: series de dientecillos de quitina que sirve para raspar el sustrato
+Pie: estructura musculosa para desplazarse segrega el opérculo para cerrar la concha
+sist digest. completo
+rádula
+estómago con molleja para triturar alimentps 
+Sist. respiratorio
+cutaneo, branquias o pulmones
+branquias 
+Sist. reproductivo
+Espermateca
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "13-oct-co-m"
+title: "13-oct-aplacophora-m"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 130
+courseOrder: 30
+---
+Clase Aplacophona
+(caudotoveata y solemogastres)
+Aisin, placos-placa, pho nos-llevan
+Concha
+No portan concha pero con espículas cal coreas
+en el tegumento.
+Con cabeza reducida. Sin nefridios
+En general sin rábula, ni branquias
+Pie con un surco medio ventral
+Hermafroditas
+En formas de pequeños gusanos
+Pegados a las alas (marinos)
+viven libres o también sobre corales
+cerca de 250 spp.
+Clase polyplacophona
+poly muchos placos phonon
+son chitones esmalte, túnica.
+tienen 8 placas donales
+solo la primera y la última son
+Brangian en la cavidad paleal
+surcos paleales para el agua
+Ostundios, órganos quimio receptores
+del agua, en los Suncor, cerca al ano.
+Corazón con tres cámaras
+un par de metanetuidion
+un pan de ganglios cetalicor
+dioicos, sin fase religera.
+diferentes
+Clase Monoplacophona
+Mono uno placas placa concha; p honor
+• llevan
+Tienen una sola concha
+Ventralmente muy parecidos achitores
+Viven en la zona intermaneal
+Concha redonda y baja
+Pie reptador
+Rábula presente ca- 25s pp.
+branquias 3-6 pares
+Auricular 2 pans
+Metarefridiva 3-7 pares
+Nervios podios 10 poner
+Clase Gastropoda (Gastropoda)
+Gastro = estomago polos pie
+Tina una concho o vestigio
+Torres, agua marina o dulce
+Reproducción pulmonar o bronquial
+ca- 70K spp.
+Litorales a grandes prof.
+Caracoles
+Timm concha en espiral (caracoles).
+Pextróginos ó levógino
+Terrestres, de agua dulce o marinos
+Respiración pulmonar o banangrid
+concha con ópera lo es los acuáticos.
+Babosa
+opistobrancior
+nudibemquior
+Vestigios de concha
+Terrestres, marinos, agua
+dulce
+respiración pulmonar y
+bronquial.
+Clase Bivalvia
+B, = don valva = concha
+Tiene 2 conchas unidas por
+ligamento conco
+toma de dientes llamada
+channela (importancia
+2 ✗ onomica)
+si tomes como crecimiento
+del manto en forma de tubo:
+si ton exalante link Norte
+ostraco
+Clase Scaphopola
+Scapho = poder: pie
+caridad
+llena de aire
+Concha en forma de colmillo alargado
+Abierta por ambos extremos.
+Manto enrollado y fusionador
+Rábula present
+larva trocotora
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "custom-mx2c4h1j-zc8x"
+title: "13-oct-mollusca"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 140
+courseOrder: 30
+---
+dibujos:
+Polyplachofora, organismo fresco, dorsal (1), ventral (2), disecado (3)
+Bivalbia concha exterior (4) interior (5)
+Gastropoda, concha dextrogira (6), levogiras (7) concha partida (columela) (8) rádula microscópio (9)
+Scaphopoda cónica (14)
+Cephalopoda
+pulpo, pico loro (10), ext (11)
+calamares, interno (12)
+nautilos, concha (13)
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "16-ct-lum-cnid-cora"
+title: "16-oct-phylum-cnidaria-bitacora"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 150
+courseOrder: 30
+---
+11 dibujos
+coralito donde va el pólipo
+
+antozoa
+2 corales duros
+2 corales blandos
+1 anemona
+
+obelia sp. fresco
+hridrozoarios fresco
+hydra sp. placa
+hidrozoarios placa
+
+hydrozoa + coral del fuego
+
+medusa
+clase schyphzoa
+cubozoa
+
+manual de id
+
+agua mala _colonias_
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "custom-mx2jkpix-xqrg"
+title: "20-oct-blastocelomados"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 160
+courseOrder: 30
+---
+Phylum nemata
+- organismo fresco hembra, macho
+- corte transversal hembra, macho
+- placa nematodo
+- organismo musgo
+
+Phylum nematomorpha
+- organismo fresco macho/hembra
+
+Phylum rotifera
+- org. musgo
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "custom-mx2kedw0-jb12"
+title: "3-nov-panarthropoda"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 170
+courseOrder: 30
+---
+Phylum onychopora
+organismo dorsal (1) y ventral (2)
+mandibula y uñas placa (3)
+
+Phylum tardigrada
+en musgo (4)
+
+Phylum Arthropoda
+Chelicerata
+araña dorsal (5) ventral (6)
+escorpion dorsal (7) ventral (8)
+picnogonido placa (9)
+Crustacea
+cangrejo dorsal (10) ventral macho (11) hembra (12)
+langosta - dorsal
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "10-nov-hyl-opod-ii-dra"
+title: "10-nov-phylum-artropoda-ii-drawings"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 180
+courseOrder: 30
+---
+Insekta - 3 ordenes - dorsal & ventral
+> Orthoptera - 1&2
+> Lepidoptera - 3&4
+> Hymenoptera/Diptera -  5&6
+Odonata
+> Diplopoda - dorsal & ventral - 7 &8
+> Chilopoda - dorsal, venrtal & cabeza - 9, 10 & 11
+
+<!-- pomoudying-lesson:markdown-1ec5ee1b-28f3-451a-bb32-e8b9c3301838 -->
+---
+id: "17-nov-ch-ibuj"
+title: "17-nov-echinodermata-dibujos"
+course: "raw-lab"
+courseId: "raw-ab"
+targetWPM: 30
+targetAccuracy: 95
+order: 190
+courseOrder: 30
+---
+Asteroidea > estrella > oral & aboral
+Echinoidea > oral & aboral
+Erizo > oral y aboral
+Linterna de aristoteles
+Ophiuroidea > estrella araña > oral & aboral
+Holoturoidea > pepino de mar > dorsal & ventral
