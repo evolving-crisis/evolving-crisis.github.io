@@ -1,0 +1,152 @@
+---
+course: "ornito"
+courseId: rnit-to
+title: "Australaves en Colombia: halcones, loros y paseriformes"
+courseOrder: 50
+order: 280
+---
+
+### Sistemática, Biogeografía y Diversidad de Australaves en Colombia
+
+---
+
+### Acto I: La arquitectura del árbol y la caída del esencialismo morfológico (Diapositivas 1–10)
+
+**[Diapositiva 1]**
+
+Bienvenidos a esta sesión donde cerraremos nuestro recorrido por la diversidad aviar abordando el clado más reciente, diverso y filosóficamente desafiante de las aves modernas: los Australaves. Al observar este abanico radial de órdenes aviares, lo primero que percibimos es la tensión histórica de la sistemática: cómo pasamos de listas linneanas estáticas a árboles filogenéticos que narran historia profunda. La disposición circular de la portada nos recuerda que en evolución no existen grupos «superiores» o «inferiores», sino linajes contemporáneos que comparten ancestros comunes en el tiempo profundo.
+
+**[Diapositivas 2–10]**
+
+Para entender por qué esta presentación comienza con árboles filogenéticos antes de mostrar una sola fotografía de campo en Colombia, debemos recordar que la taxonomía moderna es una hipótesis histórica puesta a prueba con datos moleculares. En las diapositivas dos a diez asistimos a dos décadas de revolución genómica que desmantelaron la sistemática clásica basada en la morfología funcional.
+
+Observen la diapositiva tres, tomada de Hackett y colaboradores en 2008. Las columnas de códigos de colores representan las clasificaciones tradicionales de Peters, Sibley y Monroe, y Livezey y Zusi. Fíjense en el código azul «FAL» y el rosa «CIC»: durante más de un siglo, halcones, águilas y buitres estuvieron agrupados bajo el peso de la convergencia adaptativa —picos ganchudos, garras y hábitos depredadores—. La filogenómica reveló que esa similitud es homoplatesia pura. Los recuadros rojos en los árboles de Hackett (2008), Jarvis (2014) y Prum (2015) aíslan un clado monofilético inesperado: **Australaves**, compuesto por Cariamiformes, Falconiformes, Psittaciformes y Passeriformes.
+
+Presten atención a los detalles visuales de estos árboles. En Jarvis y colaboradores (2014), las barras grises horizontales sobre los nodos indican los intervalos de credibilidad temporal, situando la radiación basal justo alrededor de la línea punteada vertical que marca el límite Cretácico-Paleógeno hace 66 millones de años. En Prum y colaboradores (2015), las franjas verticales color crema resaltan eventos paleoclimáticos clave del Paleoceno y el Oligoceno, y los números encerrados en círculos identifican los nodos principales, donde el nodo 10 marca el origen de Australaves (allí denominado dentro de Inopinaves).
+
+Finalmente, las diapositivas nueve y diez enfrentan estas topologías con el estudio de Stiller y colaboradores (2024). Las líneas punteadas negras y las cintas de colores entrelazadas que conectan ambos árboles visualizan la incongruencia topológica en las ramas profundas de Neoaves, causada por la radiación explosiva post-K-Pg y el sorteo incompleto de linajes. Sin embargo, observen la franja verde menta inferior correspondiente a **Telluraves** y, dentro de ella, el subclado de Australaves: todos los nodos tienen soporte posterior de 1.0 en los tres estudios. La topología interna de Australaves es una roca firme en medio de la tormenta filogenética de las aves.
+
+---
+
+### Acto II: El linaje basal y la sombra de los depredadores del Cenozoico (Diapositivas 11–21)
+
+**[Diapositivas 11–16]**
+
+Siguiendo el orden estricto de bifurcación del árbol filogenético —de la rama más basal hacia la más derivada—, nuestro primer encuentro es con **Cariamiformes**, representados hoy por apenas dos especies de seriemas sudamericanas, ausentes en Colombia. Esta fotografía de *Cariama cristata* depredando una serpiente en pastizales abiertos encierra una clave evolutiva monumental. Al observar los árboles de Hackett, Jarvis y Prum en las diapositivas doce a quince, vemos que Cariamiformes es el grupo hermano de todos los demás Australaves.
+
+La diapositiva dieciséis nos transporta al pasado profundo del Cenozoico sudamericano. A la izquierda vemos la reconstrucción artística de un forusrácido —las célebres «aves del terror»—, y a la derecha su filogenia estratigráfica según Degrange y colaboradores (2015). Las barras verticales negras junto a los nombres de los taxones indican el rango temporal del registro fósil desde el Paleoceno hasta el Pleistoceno, mientras que las siluetas negras superiores muestran la disparidad de tamaños, alcanzando gigantes como *Kelenken* o *Titanis*. Durante millones de años, mientras Sudamérica fue una isla-continente aislada, estos parientes cercanos de las seriemas ocuparon el nicho de depredadores ápice terrestres ante la ausencia de grandes mamíferos carnívoros placentarios.
+
+**[Diapositivas 17–21]**
+
+El mapa biogeográfico de la diapositiva diecisiete delimita en azul oscuro la región Neotropical y señala con un óvalo rojo el núcleo actual de distribución de las seriemas en las formaciones abiertas del Cerrado, Chaco y Caatinga. Al conectar esto con la reconstrucción biogeográfica ancestral de Claramunt y Cracraft (2015) en la diapositiva dieciocho —donde el color verde de los círculos nodales representa Sudamérica—, comprendemos que el ancestro de todo el clado Australaves tuvo un origen gondwánico austral, específicamente sudamericano.
+
+Las diapositivas diecinueve y veinte profundizan en la anatomía craneal de los forusrácidos (Degrange, 2021), mostrando cómo el cráneo de *Cariama cristata* en la parte superior conserva una arquitectura acinética y robusta que en sus parientes extintos como *Andalgalornis* o *Phorusrhacos* se hipertrofió en un hacha biomecánica rígida. La diapositiva veintiuno sintetiza filosóficamente esta primera sección: dentro de Telluraves, el fenotipo «rapaz» (buitres del Nuevo Mundo, águilas, búhos, seriemas y halcones, marcados en rojo en el esquema) surgió de manera independiente en Afroaves y Australaves. Lo que vemos en las rapaces diurnas es uno de los ejemplos más elegantes de convergencia evolutiva en vertebrados.
+
+---
+
+### Acto III: Falconiformes — El depredador aéreo en el árbol de los cantores (Diapositivas 22–44)
+
+**[Diapositivas 22–35]**
+
+Avanzamos un nodo en la filogenia y llegamos a **Falconiformes**, presentado aquí con este ejemplar de cernícalo americano (*Falco sparverius*). Las diapositivas veintitrés a veintiocho nos sitúan nuevamente en los árboles de Hackett, Jarvis, Prum y Stiller, resaltando en rojo cómo los halcones se desprenden inmediatamente después de las seriemas, constituyendo el grupo hermano del clado que reúne a loros y paseriformes.
+
+Desde el punto de vista biogeográfico, las diapositivas veintinueve a treinta y cuatro trazan una historia fascinante de dispersión transoceánica. En los diagramas de Ericson (2011) y Claramunt y Cracraft (2015), los colores verdes en los nodos basales confirman que Falconidae también se originó en el Neotrópico. Linajes basales estrictamente neotropicales como los halcones monteses (*Micrastur*) y el guaco (*Herpetotheres*) permanecieron en América, mientras que el género *Falco* protagonizó una radiación global explosiva hacia el Viejo Mundo hace menos de diez millones de años, tal como lo ilustra en rojo el árbol calibrado de Fuchs y colaboradores (2015) en la diapositiva treinta y cinco.
+
+**[Diapositivas 36–44]**
+
+En Colombia, la familia Falconidae está representada por 18 especies distribuidas en siete géneros: *Herpetotheres*, *Micrastur*, *Caracara*, *Ibycter*, *Phalcoboenus*, *Daptrius* y *Falco*, ocupando prácticamente todo el territorio desde el nivel del mar hasta los 4.000 metros en los páramos andinos, como muestran los mapas de las diapositivas treinta y siete y treinta y ocho.
+
+Al examinar su morfología en las diapositivas treinta y nueve y cuarenta, destacamos una adaptación biomecánica diagnostica encerrada en el óvalo rojo: el **diente tomial** en el margen cortante de la maxila, que encaja en una muesca de la mandíbula inferior. A diferencia de los Accipitriformes, que matan por compresión con sus garras, los halcones utilizan este diente como una cizalla cervical para desarticular las vértebras de sus presas en pleno vuelo. Además, presentan tarso reticulado, colas proporcionalmente largas, cuidado biparental con crías semi-precociales y un dimorfismo sexual invertido donde las hembras suelen ser más grandes.
+
+En nuestro país, esta familia despliega una notable plasticidad ecológica: desde especies generalistas y oportunistas de áreas abiertas como *Caracara cheriway* (diapositiva 41), pasando por los gregarios y frugívoros-insectívoros *Ibycter americanus* de selvas húmedas (diapositiva 42), hasta el cosmopolita *Falco peregrinus* (diapositiva 43). Cerramos este bloque recordando nuestro compromiso de conservación con *Micrastur plumbeus* (diapositiva 44), un halcón de bosque restringido al Chocó biogeográfico que enfrenta amenazas críticas por la deforestación.
+
+---
+
+### Acto IV: Psittaciformes — Cognición, zigodactilia y radiación neotropical (Diapositivas 45–65)
+
+**[Diapositivas 45–55]**
+
+Continuamos ascendiendo por el árbol de Australaves hacia el grupo hermano de los Passeriformes: los **Psittaciformes**, introducidos por esta pareja de guacamayas rojas (*Ara macao*) en vuelo sincronizado. Las diapositivas cuarenta y seis a cincuenta y uno subrayan este parentesco hermano entre loros y aves paserinas en los árboles de Hackett, Jarvis, Prum y Stiller, una relación que explica por qué ambos grupos comparten el aprendizaje vocal complejo y una encefalización notable.
+
+Las reconstrucciones biogeográficas de Ericson (2011) y Claramunt y Cracraft (2015) en las diapositivas cincuenta y dos a cincuenta y cinco revelan el patrón inverso al de los halcones: el color marrón-rojizo en los nodos basales indica un origen en **Australasia** (donde persisten linajes basales como *Nestor* y *Strigops* en Nueva Zelanda), seguido por una dispersión gondwánica hacia Sudamérica a través de la Antártida durante el Paleógeno, cuando el clima austral sostenía bosques templados continuos.
+
+**[Diapositivas 56–65]**
+
+Una vez en el Neotrópico, los loros experimentaron una radiación extraordinaria que hoy dota a Colombia de 57 especies en la familia Psittacidae, ocupando desde selvas basales hasta los 4.000 metros de altitud. En la diapositiva cincuenta y nueve, utilizando como modelo a *Amazona ochrocephala*, integramos su anatomía funcional: poseen un pico alto y ganchudo con cera basal y una articulación craneofacial cinética que otorga movilidad independiente a la maxila, trabajando en sinergia con una lengua gruesa, musculosa y táctil.
+
+La diapositiva sesenta profundiza en la evolución de la **zigodactilia** (dos dedos dirigidos hacia adelante y dos hacia atrás) mediante el estudio de Botelho y colaboradores (2014). Los cuadrados de colores en las puntas del árbol muestran que la zigodactilia (en rojo) ha evolucionado convergentemente en cucos, pájaros carpinteros y loros, y los círculos negros con letras indican la pérdida o reducción de músculos extensores y abductores específicos del cuarto dedo durante el desarrollo embrionario, demostrando cómo modificaciones en la ontogenia generan convergencias funcionales para la manipulación y el trepado.
+
+La diversidad morfológica colombiana abarca un gradiente de tamaño extremo, desde los diminutos periquitos del género *Forpus* de apenas 12 centímetros hasta la imponente *Ara chloroptera* de 90 centímetros en la diapositiva sesenta y uno. Admiramos también la elegancia de *Ara macao*, el contraste cefálico de *Pionus menstruus*, el verde esmeralda de *Psittacara wagleri* y la corona eréctil única de *Deroptyus accipitrinus* en la Amazonia (diapositivas 62–64). Finalmente, la diapositiva sesenta y cinco nos confronta con la crisis de conservación en nuestros bosques andinos y húmedos a través de tres especies emblemáticas en peligro: *Ognorhynchus icterotis* (el loro orejiamarillo, estrechamente ligado a la palma de cera), *Pyrrhura viridicata* (endémico de la Sierra Nevada de Santa Marta) y *Ara ambiguus* (el guacamayo verde mayor del Chocó y Magdalena Medio).
+
+---
+
+### Acto V: Passeriformes — El triunfo evolutivo de las aves de percha (Diapositivas 66–97)
+
+**[Diapositivas 66–77]**
+
+Llegamos finalmente a la corona de Australaves y al orden más exitoso de todos los tetrápodos terrestres modernos: **Passeriformes**, que agrupa a más de la mitad de todas las especies de aves vivientes. Las diapositivas sesenta y siete a setenta y dos nos muestran su posición terminal en las filogenias genómicas, y los mapas de las diapositivas setenta y tres a setenta y siete trazan su odisea planetaria. El óvalo rojo punteado en el mapa de la diapositiva setenta y tres señala la cuna gondwánica austral del grupo hace más de 60 millones de años, donde la fragmentación tectónica entre Nueva Zelanda, Antártida, Australia y Sudamérica esculpió las tres grandes divisiones del orden: los acantisítidos basales en Nueva Zelanda, los **Tyranni** (suboscinos) en Sudamérica y los **Passeri** (oscinos) en Australia.
+
+**[Diapositivas 78–95]**
+
+Las diapositivas setenta y ocho a ochenta y ocho despliegan la coreografía tectónica y paleoclimática que explica la distribución actual de los paseriformes, integrando los trabajos de Ericson (2003), Selvatti (2015), Moyle (2016) y Oliveros (2019). Observen los mapas inserto A, B y C en Selvatti y colaboradores (diapositivas 79–82): la separación definitiva de Nueva Zelanda (66–49 Ma), la apertura del paso de Tasmania entre Australia y Antártida (60–45 Ma) y la apertura del paso de Drake entre Sudamérica y Antártida (50–37 Ma) aislaron a los suboscinos en la «isla» sudamericana, donde radiaron espectacularmente (representados en verde en el árbol circular de la diapositiva 83).
+
+Mientras tanto, los oscinos (en naranja) quedaron confinados en la placa australiana hasta que la colisión de esta con el sudeste asiático en el Mioceno —la emergencia de Nueva Guinea y el levantamiento de Wallacea mostrados en los mapas paleogeográficos de Moyle y colaboradores en la diapositiva ochenta y cuatro— abrió un puente de islas que permitió a los oscinos conquistar Eurasia, África y, finalmente, invadir América del Norte y del Sur durante el Gran Intercambio Biótico Americano. El árbol de Oliveros y colaboradores (diapositivas 86–88) superpone incluso la curva isotópica de temperatura global (línea roja) y eventos geológicos clave (letras *a* hasta *h*), revelando cómo el enfriamiento global del Oligoceno-Mioceno moduló las tasas de especiación.
+
+En las diapositivas ochenta y nueve y noventa abordamos la innovación neurobiológica que divide funcionalmente a este orden: el **aprendizaje vocal**. Mientras que los suboscinos desarrollan sus vocalizaciones de manera innata y genéticamente determinada, los oscinos poseen una siringe con musculatura compleja controlada por núcleos telencefálicos especializados que les permiten aprender, imitar y transmitir culturalmente sus cantos, un rasgo que evolucionó convergentemente en loros y colibríes.
+
+Los mapas y gráficos de Kennedy y colaboradores (2014) en las diapositivas noventa y uno a noventa y cuatro cuantifican el resultado de esta historia biogeográfica: los suboscinos alcanzan su pico máximo de riqueza en las latitudes ecuatoriales de Sudamérica, mientras que los oscinos dominan globalmente y se diversifican tanto en zonas templadas como tropicales.
+
+**[Diapositivas 95–97]**
+
+En Colombia, esta historia converge en una riqueza asombrosa: **1.091 especies distribuidas en 33 familias** (diapositiva 97). En la diapositiva noventa y seis, ejemplificada con *Ramphocelus dimidiatus*, sintetizamos el síndrome adaptativo que permitió este éxito: un pie **anisodáctilo** perfeccionado para percharse con un hállux robusto y una uña alargada que actúa como mecanismo de bloqueo tendinoso automático, combinado con nidos arquitectónicamente complejos, crías altriciales, encefalización elevada y una plasticidad trófica sin igual.
+
+---
+
+### Acto VI: Radiación adaptativa de Passeriformes en Colombia y cierre (Diapositivas 98–145)
+
+**[Diapositivas 98–101]**
+
+Las diapositivas noventa y ocho a ciento uno presentan el catálogo taxonómico de las 33 familias presentes en Colombia, organizadas filogenéticamente comenzando por los suboscinos y culminando en los oscinos más derivados.
+
+**[Diapositivas 102–127: Suboscinos (Tyranni)]**
+
+Iniciamos el recorrido por los suboscinos destacando en las diapositivas ciento tres y ciento cuatro a **Sapayoidae**, representada por una única especie en el mundo, *Sapayoa aenigma*. Esta pequeña ave verde oliva de pico ancho del Chocó es un verdadero «fósil viviente» biogeográfico: es el único suboscino del Viejo Mundo (emparentado con los euriláimidos asiáticos) que habita en el Neotrópico, un relicto de antiguas conexiones boreotropicales.
+
+A partir de la diapositiva ciento seis exploramos la radiación estrictamente neotropical de los **Furnariida** (traqueófonos), caracterizados por plumajes crípticos de tonos tierra, rufos y negros que los camuflan en el sotobosque:
+
+* **Thamnophilidae** (118 especies): hormigueros con fuerte dicromatismo sexual, barras alares y pico ganchudo, ilustrados por *Thamnophilus multistriatus*, *Clytoctantes alixii*, *Sipia palliata* y *Dysithamnus mentalis* (diapositivas 106–108).
+* **Conopophagidae** (4 especies): jejeneros de patas largas del sotobosque como *Pittasoma rufopileatum* y *Conopophaga castaneiceps* (diapositiva 109).
+* **Grallaridae** (32 especies): tororoíes terrestres de patas largas y colas diminutas que habitan desde selvas bajas hasta bosques altoandinos, como *Grallaria rufula* y la endémica *Grallaria milleri* (diapositivas 110–111).
+* **Rhinocryptidae** (19 especies): tapaculos de cola erguida y narinas cubiertas por un opérculo móvil que inspira su nombre («rostro oculto»), representados por *Scytalopus stilesi*, *Scytalopus latrans* y el llamativo *Acropternis orthonyx* (diapositivas 112–113).
+* **Formicariidae** (8 especies): gallitos de hormiguero estrictamente terrestres de cuerpo ovoide como *Formicarius analis* (diapositiva 114).
+* **Furnariidae** (113 especies): una familia extraordinariamente diversa en arquitectura de nidos y nichos de forrajeo, que abarca desde trepatroncos de pico curvo como *Lepidocolaptes souleyetii* hasta horneros constructores de barro como *Furnarius leucopus* y chamiceros como *Synallaxis albescens* (diapositivas 115–117).
+
+Pasamos luego a los **Tyrannida** (bronquiófonos) en las diapositivas ciento dieciocho a ciento veintisiete, donde emerge la selección sexual extrema en los bosques húmedos:
+
+* **Pipridae** (22 especies): saltarines frugívoros como *Machaeropterus striolatus* y *Chiroxiphia caudata*, donde la abundancia de frutos liberó a los machos del cuidado parental, impulsando sistemas poligínicos de *leks*, plumajes brillantes y despliegues acrobáticos y sonoros (diapositivas 118–119).
+* **Cotingidae** (34 especies): cotingas frugívoras como *Cotinga cayana* y el gallito de roca (*Rupicola peruvianus*, diapositivas 120–121), que llevan el dicromatismo sexual y las exhibiciones de cortejo a niveles espectaculares.
+* **Tityridae** (22 especies): aves de plumajes contrastantes en blanco, negro y rufo que anidan en cavidades (diapositiva 122).
+* **Oxyruncidae** (1 especie): el picoagudo (*Oxyruncus cristatus*), de postura erguida y pico cónico afilado (diapositiva 123).
+* **Tyrannidae** (207 especies): la familia más diversa de Colombia, ilustrada por *Pyrocephalus rubinus* y una galería de atrapamoscas que ejemplifican la radiación adaptativa en todos los estratos y ecosistemas del país gracias a sus picos aplanados con ganchillo apical y vibrisas rictales (diapositivas 124–127).
+
+**[Diapositivas 128–140: Oscinos (Passeri)]**
+
+Entramos en el dominio de los **Oscinos** a partir de la diapositiva ciento veintiocho, observando cómo los linajes que arribaron desde el norte diversificaron en el Neotrópico:
+
+* **Vireonidae** (24 especies): verderones de plumaje verdoso como *Vireo leucophrys* y *Cyclarhis gujanensis* (diapositiva 129).
+* **Corvidae** (7 especies): arrendajos y quinchas como *Cyanocorax yncas*, donde predominan los tonos azules estructurales y sistemas sociales complejos de cría cooperativa en grupos familiares (diapositiva 130).
+* **Hirundinidae** (22 especies): golondrinas aéreas de alas largas y puntiagudas como *Hirundo rustica*, adaptadas al forrajeo aéreo en espacios abiertos (diapositiva 131).
+* **Troglodytidae** (36 especies): cucaracheros de plumaje críptico barrado como *Henicorhina leucophrys*, maestros de la complejidad vocal y los duetos antifonales en el sotobosque (diapositiva 132).
+* **Turdidae** (29 especies): mirlas y zorzales como *Turdus fuscater*, *Turdus ignobilis*, *Catharus aurantiirostris* y *Catharus fuscater*, caracterizados por sus cantos melodiosos y una alta diversidad críptica en los Andes (diapositivas 133–134).
+
+Culminamos con la gran radiación de los **Passeroidea de nueve primarias** del Nuevo Mundo, el motor de la diversidad de aves canoras neotropicales:
+
+* **Thraupidae** (179 especies): las tangaras, ilustradas por *Thraupis episcopus* (diapositiva 135). Las diapositivas ciento treinta y seis a ciento treinta y ocho muestran mediante los estudios de Fjeldså y Rahbek (2006) y Sedano y Burns (2010) cómo el levantamiento de los Andes actuó como una bomba de especiación alopátrica y ecológica para este grupo, generando una explosión de formas de pico y colores brillantes.
+* **Passerellidae** (38 especies): gorriones neotropicales como *Arremon aurantiirostris*, de pico cónico granívoro y patrones cefálicos contrastantes (diapositiva 139).
+* **Icteridae** (41 especies): turpiales, oropéndolas y chamones, conocidos por sus contrastes de amarillo, naranja y negro, nidos tejidos colgantes y anidación colonial (diapositiva 140).
+
+**[Diapositivas 141–145]**
+
+Cerramos esta clase mirando de frente nuestra responsabilidad científica y ética. Las diapositivas ciento cuarenta y uno a ciento cuarenta y cuatro nos recuerdan que **71 especies de Passeriformes en Colombia (el 6% del total)** se encuentran amenazadas de extinción, afectando especialmente a familias de bosques montanos y especialistas de hábitat como Thraupidae (11 especies), Grallaridae (7), Passerellidae (6), Icteridae (6), Rhinocryptidae (6) y Tyrannidae (6), representadas en especies emblemáticas como *Eremophila alpestris*, *Cardinalis phoeniceus*, *Cyanolyca pulchra*, *Spinus cucullatus*, *Myadestes coloratus*, *Pseudocolopteryx acutipennis*, *Chloropipo flavicapilla* y el cucarachero paisa (*Thryophilus sernai*), endémico de los bosques secos del cañón del río Cauca aquí en Antioquia.
+
+La última diapositiva (145), con el árbol filogenético de Suh (2016), nos deja una reflexión epistemológica final: incluso con genomas completos a nuestra disposición, la radiación rápida de los linajes aviares en la frontera K-Pg deja politomías difíciles de resolver. La sistemática evolutiva no es un libro cerrado, sino una ciencia viva donde ustedes, como futuros biólogos de la Universidad de Antioquia, tienen el privilegio y el deber de seguir leyendo, interpretando y conservando la historia de la vida en el país más diverso en aves del planeta.

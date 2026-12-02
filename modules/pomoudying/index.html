@@ -19,22 +19,21 @@
       </button>
       <div class="brand">
         <span class="brand-caret"></span>
-        <button class="escape-switch" id="escapeSwitch" role="switch" aria-checked="true" aria-label="Use Escape for Pomoudying commands" title="Use Escape for Pomoudying commands">
-          <span class="escape-switch-label">Esc commands</span>
-          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-        </button>
       </div>
     </div>
     <div class="topbar-dashboard">
-      <div class="user-id-control" aria-label="Local user ID">
-        <span class="user-id-label">User</span>
-        <button class="user-id-copy" id="userIdCopyBtn" type="button" title="Click to copy your user ID">
-          <code class="user-id-value" id="userIdValue"></code>
-        </button>
-        <button class="user-id-regenerate" id="userIdRegenerateBtn" type="button"
-                aria-label="Generate a new user ID" title="Generate a new ID from this browser's coarse context">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 5v4h-4"/><path d="M4.6 8a5.8 5.8 0 0 1 9.9-2L16 8M4 15v-4h4"/><path d="M15.4 12a5.8 5.8 0 0 1-9.9 2L4 12"/></svg>
-        </button>
+      <div class="topbar-identity-controls" role="group" aria-label="User and community">
+        <div class="user-id-control" aria-label="Local user ID">
+          <span class="user-id-label">User</span>
+          <button class="user-id-copy" id="userIdCopyBtn" type="button" title="Click to copy your user ID">
+            <code class="user-id-value" id="userIdValue"></code>
+          </button>
+          <button class="user-id-regenerate" id="userIdRegenerateBtn" type="button"
+                  aria-label="Generate a new user ID" title="Generate a new ID from this browser's coarse context">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 5v4h-4"/><path d="M4.6 8a5.8 5.8 0 0 1 9.9-2L16 8M4 15v-4h4"/><path d="M15.4 12a5.8 5.8 0 0 1-9.9 2L4 12"/></svg>
+          </button>
+        </div>
+        <button class="text-btn community-dashboard-btn" id="communityDashboardBtn" type="button">arcztlatzde</button>
       </div>
       <div class="global-stats" id="globalStats" role="status" aria-live="polite" aria-atomic="true" aria-label="Global stats">
         <div class="global-stats-metrics">
@@ -170,9 +169,6 @@
         <div class="course-browser-results">
           <div class="course-list" id="courseList"></div>
           <p class="course-search-empty" id="courseSearchEmpty" hidden>No matching courses or lessons.</p>
-          <div class="drawer-tools">
-            <button class="text-btn community-dashboard-btn" id="communityDashboardBtn" type="button">Open arcztlatzde</button>
-          </div>
           <div class="drawer-prefs">
             <button class="text-btn" id="marksOpenBtn">Marks &amp; masks<span class="count-badge empty" id="marksCount">0</span></button>
           </div>
@@ -257,11 +253,19 @@
               <span><span id="statPosition">0/0</span> · <span id="lessonProgressPct">0%</span></span>
               <span class="lesson-run-progress-estimate">Est. time left <span id="statRemaining">—</span></span>
             </div>
-            <div class="lesson-run-progress-track" id="lessonProgress" role="progressbar"
-                 aria-label="Cursor position through current lesson" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
-                 aria-valuetext="Cursor is at the start of the current lesson" title="Cursor position through current lesson">
-              <span id="lessonProgressFill"></span>
-            </div>
+            <section class="lesson-milestones" id="lessonMilestones" aria-label="Lesson checkpoints" hidden>
+              <div class="lesson-milestone-head">
+                <div class="lesson-milestone-current" id="lessonMilestoneCurrent" aria-live="polite" aria-atomic="true">
+                  <span class="lesson-milestone-count" id="lessonMilestoneCount"></span>
+                  <strong class="lesson-milestone-title" id="lessonMilestoneTitle"></strong>
+                </div>
+                <div class="lesson-milestone-nav" role="group" aria-label="Checkpoint navigation">
+                  <button class="lesson-milestone-nav-btn" id="previousMilestoneBtn" type="button" aria-label="Previous checkpoint" title="Previous checkpoint" disabled>‹</button>
+                  <button class="lesson-milestone-nav-btn" id="nextMilestoneBtn" type="button" aria-label="Next checkpoint" title="Next checkpoint" disabled>›</button>
+                </div>
+              </div>
+              <div class="lesson-milestone-steps" id="lessonMilestoneSteps" role="group" aria-label="Lesson checkpoints"></div>
+            </section>
           </div>
           <div class="lesson-stats-metrics">
             <div class="lesson-stat">
@@ -321,7 +325,11 @@
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10a5.5 5.5 0 1 1-1.7-3.97"/><path d="M15.5 4v3.6h-3.6"/></svg>
               </button>
             </div>
-            <div class="practice-view-controls" role="group" aria-label="Typing display controls">
+            <div class="practice-view-controls" role="group" aria-label="Typing mode and display controls">
+              <button class="escape-switch" id="escapeSwitch" role="switch" aria-checked="true" aria-label="Use Escape for Pomoudying commands" title="Use Escape for Pomoudying commands">
+                <span class="escape-switch-label">Esc commands</span>
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              </button>
               <button class="text-btn" id="keyboardToggleBtn" type="button"
                       aria-expanded="true" aria-controls="keyboardPanel">Hide keyboard</button>
               <button class="text-btn" id="maskToggleBtn" type="button" aria-pressed="true">Hide masked passages: on</button>

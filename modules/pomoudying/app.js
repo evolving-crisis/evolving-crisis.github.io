@@ -116,6 +116,83 @@ function markdownLessonTextWithSourceMap(markdown, title){
     sourceIndices:mappedIndices.slice(leading, trailing)
   };
 }
+function markdownLessonMilestones(markdown, title){
+  const parsed = markdownLessonTextWithSourceMap(markdown, title);
+  if(parsed.text.length < 1200) return [];
+  const milestones = [];
+  let lineOffset = 0;
+  let inCodeBlock = false;
+  String(markdown).normalize('NFC').replace(/\r\n?/g, '\n').split('\n').forEach(line => {
+    const rawOffset = lineOffset;
+    lineOffset += line.length + 1;
+    if(/^\s*(```+|~~~+)/.test(line)){
+      inCodeBlock = !inCodeBlock;
+      return;
+    }
+    if(inCodeBlock) return;
+    const heading = line.match(/^\s{0,3}(#{2,6})\s+(.+?)\s*#*\s*$/);
+    if(!heading) return;
+    const headingTitle = parseInlineMarkdown(heading[2]).text.trim();
+    if(!headingTitle || headingTitle.toLowerCase() === title.trim().toLowerCase()) return;
+    const headingStart = rawOffset + line.indexOf(heading[2]);
+    const position = parsed.sourceIndices.findIndex(index => index >= headingStart && index < rawOffset + line.length);
+    if(position >= 0) milestones.push({ title:headingTitle, position });
+  });
+  return milestones.length > 1 ? milestones : [];
+}
+function lessonMilestoneIndex(milestones, position, textLength){
+  return milestones.findIndex((milestone, index) => {
+    const end = milestones[index + 1]?.position ?? textLength;
+    return position >= milestone.position && position < end;
+  });
+}
+function lessonMilestoneProgressCounts(milestones, positions, textLength){
+  const progress = milestones.map(() => 0);
+  positions.forEach(position => {
+    const index = lessonMilestoneIndex(milestones, position, textLength);
+    if(index >= 0) progress[index]++;
+  });
+  return progress;
+}
+function setLessonTypedPosition(milestones, positions, progress, position, isTyped, textLength){
+  const wasTyped = positions.has(position);
+  if(wasTyped === isTyped) return;
+  if(isTyped) positions.add(position);
+  else positions.delete(position);
+  const index = lessonMilestoneIndex(milestones, position, textLength);
+  if(index >= 0){
+    const change = isTyped ? 1 : -1;
+    progress[index] = Math.max(0, (progress[index] || 0) + change);
+  }
+}
+function restoreLessonTypedPositions(ranges, textLength, fallbackPosition){
+  const positions = new Set();
+  const addRange = (start, end) => {
+    const safeStart = Math.max(0, Math.min(textLength, start));
+    const safeEnd = Math.max(safeStart, Math.min(textLength, end));
+    for(let position = safeStart; position < safeEnd; position++) positions.add(position);
+  };
+  if(Array.isArray(ranges)){
+    ranges.forEach(range => {
+      if(!Array.isArray(range) || range.length < 2) return;
+      const start = Number(range[0]), end = Number(range[1]);
+      if(Number.isInteger(start) && Number.isInteger(end) && end > start) addRange(start, end);
+    });
+  } else {
+    const position = Number(fallbackPosition);
+    if(Number.isFinite(position) && position > 0) addRange(0, Math.floor(position));
+  }
+  return positions;
+}
+function compactLessonTypedPositions(positions){
+  const ranges = [];
+  Array.from(positions).sort((a, b) => a - b).forEach(position => {
+    const previous = ranges[ranges.length - 1];
+    if(previous && position <= previous[1]) previous[1] = Math.max(previous[1], position + 1);
+    else ranges.push([position, position + 1]);
+  });
+  return ranges;
+}
 function parseMarkdownLessonFile(source, filename, preserveMarkdown = false){
   const normalized = String(source).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   const frontmatter = normalized.match(/^\n*---\n([\s\S]*?)\n---(?:\n|$)/);
@@ -142,13 +219,18 @@ function parseMarkdownLessonFile(source, filename, preserveMarkdown = false){
   }
   const firstHeading = body.match(/^\s{0,3}#\s+(.+)$/m);
   const title = String(metadata.title || (firstHeading && firstHeading[1]) || filename.replace(/\.(?:md|txt)$/i, '')).trim();
-  const text = preserveMarkdown ? normalizeLessonText(body) : markdownLessonText(body, title);
+  const parsedBody = preserveMarkdown ? null : markdownLessonTextWithSourceMap(body, title);
+  const text = preserveMarkdown ? normalizeLessonText(body) : parsedBody.text;
+  const milestones = !preserveMarkdown && /^c05\./i.test(filename)
+    ? markdownLessonMilestones(body, title)
+    : [];
   if(!title || !text) throw new Error(`Markdown lesson "${filename}" needs a title and body`);
   const lesson = {
     id:String(metadata.id || slugify(filename.replace(/\.(?:md|txt)$/i, ''))),
     title,
     course:String(metadata.course || 'More Lessons').trim(),
     text,
+    ...(milestones.length ? { milestones } : {}),
     targetWPM:optionalInt(metadata.targetWPM, 5, 200) ?? 30,
     targetAccuracy:optionalInt(metadata.targetAccuracy, 50, 100) ?? 95
   };
@@ -2432,6 +2514,10 @@ const App = {
   keyboardHidden: true,
   currentLesson: null,
   currentCourseTitle: '',
+  lessonMilestones: [],
+  activeMilestone: -1,
+  lessonTypedPositions: new Set(),
+  lessonMilestoneProgress: [],
   timerHandle: null,
   readingTimeMs: 0,
   readingStartedAt: null,
@@ -2492,6 +2578,10 @@ const App = {
       lessonBestWpm: qs('#lessonBestWpm'), lessonBestAccuracy: qs('#lessonBestAccuracy'),
       lessonCompletedRuns: qs('#lessonCompletedRuns'), lessonStatsEmpty: qs('#lessonStatsEmpty'),
       lessonTitle: qs('#lessonTitle'), courseTag: qs('#courseTag'), lessonGoal: qs('#lessonGoal'),
+      lessonMilestones: qs('#lessonMilestones'), lessonMilestoneCurrent: qs('#lessonMilestoneCurrent'),
+      lessonMilestoneCount: qs('#lessonMilestoneCount'), lessonMilestoneTitle: qs('#lessonMilestoneTitle'),
+      lessonMilestoneSteps: qs('#lessonMilestoneSteps'), previousMilestoneBtn: qs('#previousMilestoneBtn'),
+      nextMilestoneBtn: qs('#nextMilestoneBtn'),
       copyLessonTextBtn: qs('#copyLessonTextBtn'),
       escapeSwitch: qs('#escapeSwitch'),
       globalStats: qs('#globalStats'), globalWpm: qs('#gStatWpm'), globalAcc: qs('#gStatAcc'), globalRuns: qs('#gStatRuns'),
@@ -2506,7 +2596,6 @@ const App = {
       badgeAccentFill:qs('#badgeAccentFill'), badgeAccentGlyphs:qs('#badgeAccentGlyphs'),
       badgeStrokeProfiles:qs('#badgeStrokeProfiles'), badgeStrokeList:qs('#badgeStrokeList'),
       userIdCopyBtn: qs('#userIdCopyBtn'), userIdValue: qs('#userIdValue'), userIdRegenerateBtn: qs('#userIdRegenerateBtn'),
-      lessonProgress: qs('#lessonProgress'), lessonProgressFill: qs('#lessonProgressFill'), lessonProgressPct: qs('#lessonProgressPct'),
       soundBtn: qs('#soundBtn'), themeBtn: qs('#themeBtn'),
       resetLocalDataToolBtn: qs('#resetLocalDataToolBtn'),
       restartBtn: qs('#restartBtn'), typeBtn: qs('#typeBtn'),
@@ -2531,7 +2620,7 @@ const App = {
       mediaCaption: qs('#mediaCaption'), mediaAlt: qs('#mediaAlt'), mediaFile: qs('#mediaFile'),
       mediaFileField: qs('#mediaFileField'), mediaHint: qs('#mediaHint'),
       editPill: qs('#editPill'),
-      statWpm: qs('#statWpm'), statAcc: qs('#statAcc'), statTime: qs('#statTime'), statErrors: qs('#statErrors'), statPosition: qs('#statPosition'),
+      statWpm: qs('#statWpm'), statAcc: qs('#statAcc'), statTime: qs('#statTime'), statErrors: qs('#statErrors'), statPosition: qs('#statPosition'), lessonProgressPct: qs('#lessonProgressPct'),
       statModeSplit: qs('#statModeSplit'), statRemaining: qs('#statRemaining'),
       typingDock: qs('.typing-dock'), keyboardToggleBtn: qs('#keyboardToggleBtn'), keyboardPanel: qs('#keyboardPanel'), keyboard: qs('#keyboard'),
       previousLessonBtn: qs('#previousLessonBtn'), nextLessonNavBtn: qs('#nextLessonNavBtn'), lessonNavPosition: qs('#lessonNavPosition'),
@@ -2792,11 +2881,11 @@ const App = {
     if(l.custom) return l;
     const ov = this.overrides[l.id];
     if(ov === undefined) return l;
-    if(typeof ov === 'string') return { ...l, text:ov, edited:true, originalText:l.text };
+    if(typeof ov === 'string') return { ...l, text:ov, milestones:undefined, edited:true, originalText:l.text };
     if(!ov || typeof ov !== 'object' || Array.isArray(ov)) return l;
     return {
       ...l,
-      ...(typeof ov.text === 'string' ? { text:ov.text, edited:true, originalText:l.text } : {}),
+      ...(typeof ov.text === 'string' ? { text:ov.text, milestones:undefined, edited:true, originalText:l.text } : {}),
       ...(typeof ov.title === 'string' ? { title:ov.title } : {}),
       ...(typeof ov.course === 'string' ? { course:ov.course } : {}),
       ...(normalizeCourseId(ov.courseId) ? { courseId:normalizeCourseId(ov.courseId) } : {}),
@@ -3425,6 +3514,11 @@ const App = {
     this.lessonSource = normalizeLessonText(lesson.text);
     this.lessonMarkdown = parseLessonMarkdown(this.lessonSource, lesson);
     this.engine = new TypingEngine({ ...lesson, text:this.lessonMarkdown.text });
+    this.lessonMilestones = this.resolveLessonMilestones(lesson, this.lessonMarkdown, this.engine.text.length);
+    this.activeMilestone = -1;
+    this.lessonTypedPositions = new Set();
+    this.lessonMilestoneProgress = this.lessonMilestones.map(() => 0);
+    this.renderLessonMilestones();
     this.engine.addEventListener('start', () => this.onStart());
     this.engine.addEventListener('keystroke', (e) => this.onKeystroke(e));
     this.engine.addEventListener('backspace', (e) => this.onBackspace(e));
@@ -3437,6 +3531,14 @@ const App = {
     const savedPosition = saved && saved.text === this.engine.text
       ? clamp(Number(saved.position) || 0, 0, this.engine.text.length)
       : 0;
+    this.lessonTypedPositions = this.lessonMilestones.length && saved && saved.text === this.engine.text
+      ? restoreLessonTypedPositions(saved.typedRanges, this.engine.text.length, savedPosition)
+      : new Set();
+    this.lessonMilestoneProgress = lessonMilestoneProgressCounts(
+      this.lessonMilestones,
+      this.lessonTypedPositions,
+      this.engine.text.length
+    );
     this.engine.pos = savedPosition;
     this.engine.wordsCompleted = (this.engine.text.slice(0, savedPosition).match(/ /g) || []).length;
     this.textView.build(this.engine.text, false, this.lessonMarkdown.formats);
@@ -3503,6 +3605,102 @@ const App = {
     const target = lessons[targetIndex];
     this.loadLesson(target.lesson, target.courseTitle, { ready:true });
   },
+  resolveLessonMilestones(lesson, parsed, textLength){
+    if(!Array.isArray(lesson.milestones) || !parsed || !Array.isArray(parsed.sourceIndices)) return [];
+    const milestones = lesson.milestones.map(milestone => {
+      const sourcePosition = Number(milestone && milestone.position);
+      if(!Number.isFinite(sourcePosition)) return null;
+      const position = parsed.sourceIndices.findIndex(index => index >= sourcePosition);
+      if(position < 0 || position >= textLength) return null;
+      const title = String(milestone.title || '').trim();
+      return title ? { title, position } : null;
+    }).filter(Boolean).sort((a, b) => a.position - b.position);
+    const unique = milestones.filter((milestone, index) => index === 0 || milestone.position > milestones[index - 1].position);
+    if(unique.length < 2) return [];
+    unique[0].position = 0;
+    return unique;
+  },
+  renderLessonMilestones(){
+    const milestones = this.lessonMilestones;
+    const visible = milestones.length > 1;
+    this.dom.lessonMilestones.hidden = !visible;
+    this.dom.lessonMilestoneSteps.replaceChildren();
+    if(!visible){
+      this.activeMilestone = -1;
+      return;
+    }
+    milestones.forEach((milestone, index) => {
+      const step = document.createElement('button');
+      step.type = 'button';
+      step.className = 'lesson-milestone-step';
+      step.setAttribute('aria-label', `Checkpoint ${index + 1} of ${milestones.length}: ${milestone.title}`);
+      step.title = `${index + 1}. ${milestone.title}`;
+      step.addEventListener('click', () => this.navigateMilestone(index));
+      const fill = document.createElement('span');
+      fill.className = 'lesson-milestone-step-fill';
+      step.appendChild(fill);
+      this.dom.lessonMilestoneSteps.appendChild(step);
+    });
+    this.updateMilestoneProgress(false);
+  },
+  updateMilestoneProgress(animate = true){
+    const milestones = this.lessonMilestones;
+    if(!milestones.length || !this.engine) return;
+    const position = this.engine.pos;
+    const foundIndex = milestones.findIndex((milestone, milestoneIndex) => {
+      const end = milestones[milestoneIndex + 1]?.position ?? this.engine.text.length;
+      return position < end;
+    });
+    const index = foundIndex < 0 ? milestones.length - 1 : foundIndex;
+    const previousIndex = this.activeMilestone;
+    this.activeMilestone = index;
+    const milestone = milestones[index];
+    if(previousIndex !== index){
+      this.dom.lessonMilestoneCount.textContent = `Checkpoint ${index + 1} / ${milestones.length}`;
+      this.dom.lessonMilestoneTitle.textContent = milestone.title;
+      this.dom.lessonMilestoneTitle.title = milestone.title;
+      if(animate && previousIndex >= 0){
+        const current = this.dom.lessonMilestoneCurrent;
+        current.classList.remove('is-advancing', 'is-retreating');
+        void current.offsetWidth;
+        current.classList.add(index > previousIndex ? 'is-advancing' : 'is-retreating');
+      }
+    }
+    this.dom.previousMilestoneBtn.disabled = index === 0;
+    this.dom.nextMilestoneBtn.disabled = index === milestones.length - 1;
+    const steps = this.dom.lessonMilestoneSteps.querySelectorAll('.lesson-milestone-step');
+    steps.forEach((step, stepIndex) => {
+      const start = milestones[stepIndex].position;
+      const end = milestones[stepIndex + 1]?.position ?? this.engine.text.length;
+      const progress = clamp((this.lessonMilestoneProgress[stepIndex] || 0) / Math.max(1, end - start), 0, 1);
+      const percent = Math.round(progress * 100);
+      step.querySelector('.lesson-milestone-step-fill').style.width = `${percent}%`;
+      step.setAttribute('aria-label', `Checkpoint ${stepIndex + 1} of ${milestones.length}: ${milestones[stepIndex].title}, ${percent}% typed. Activate to jump.`);
+      step.title = `${stepIndex + 1}. ${milestones[stepIndex].title} · ${percent}% typed`;
+      if(stepIndex === index) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    });
+  },
+  updateTypedMilestonePosition(position, isTyped){
+    if(!this.lessonMilestones.length) return;
+    setLessonTypedPosition(
+      this.lessonMilestones,
+      this.lessonTypedPositions,
+      this.lessonMilestoneProgress,
+      position,
+      isTyped,
+      this.engine.text.length
+    );
+  },
+  navigateMilestone(index){
+    if(!this.engine || this.editing || !this.lessonMilestones.length) return;
+    const target = clamp(Math.floor(index), 0, this.lessonMilestones.length - 1);
+    this.moveCaretTo(this.lessonMilestones[target].position);
+  },
+  stepMilestone(direction){
+    if(this.activeMilestone < 0) return;
+    this.navigateMilestone(this.activeMilestone + direction);
+  },
 
   restart(){
     if(!this.engine) return;
@@ -3515,6 +3713,9 @@ const App = {
     this.templateUndo = [];
     this.templateRedo = [];
     this.engine.reset();
+    this.dom.lessonProgressPct.textContent = '0%';
+    this.lessonTypedPositions = new Set();
+    this.lessonMilestoneProgress = this.lessonMilestones.map(() => 0);
     delete this.positions[this.currentLesson.id];
     Storage.savePositions(this.positions);
     this.textView.build(this.engine.text, false, this.lessonMarkdown.formats);
@@ -3527,7 +3728,8 @@ const App = {
     this.applyAnnotations(); // masks made last run are active now
     this.hintNext();
     this.hideCompletion();
-    this.updateLessonProgress(0);
+    this.activeMilestone = -1;
+    this.updateMilestoneProgress(false);
     this.dom.captureInput.value = '';
     this.shadowValue = '';
     this.stopTicker();
@@ -3551,6 +3753,7 @@ const App = {
   },
   onKeystroke(e){
     const { index, correct, quality, expected, char } = e.detail;
+    this.updateTypedMilestonePosition(index, true);
     this.recordBadgeKeystroke(char, correct, expected, quality);
     this.lastKeyAt = performance.now();
     this.textView.setCharState(index, correct ? 'correct' : quality > 0 ? 'partial' : 'incorrect');
@@ -3577,6 +3780,7 @@ const App = {
   },
   onBackspace(e){
     const { index } = e.detail;
+    this.updateTypedMilestonePosition(index, false);
     this.lastKeyAt = performance.now();
     this.textView.cancelStrike(index);
     this.textView.setCharState(index, null);
@@ -3769,7 +3973,10 @@ const App = {
     while(target > 0 && /\s/.test(this.engine.text[target - 1])) target--;
     while(target > 0 && !/\s/.test(this.engine.text[target - 1])) target--;
     if(target === this.engine.pos) return;
-    for(let i = target; i < this.engine.pos; i++) this.textView.setCharState(i, null);
+    for(let i = target; i < this.engine.pos; i++){
+      this.textView.setCharState(i, null);
+      this.updateTypedMilestonePosition(i, false);
+    }
     this.engine.pos = target;
     this.dom.captureInput.value = this.engine.text.slice(0, target);
     this.shadowValue = this.dom.captureInput.value;
@@ -4776,17 +4983,9 @@ const App = {
   },
 
   updateProgress(){
-    const pct = clamp(Math.round((this.engine.pos/this.engine.text.length)*100), 0, 100);
-    this.updateLessonProgress(pct);
-  },
-  updateLessonProgress(pct){
-    if(!this.dom.lessonProgress) return;
-    this.dom.lessonProgressFill.style.width = pct + '%';
-    this.dom.lessonProgressPct.textContent = pct + '%';
-    this.dom.lessonProgress.setAttribute('aria-valuenow', String(pct));
-    const description = `Cursor is ${pct}% of the way through the current lesson`;
-    this.dom.lessonProgress.setAttribute('aria-valuetext', description);
-    this.dom.lessonProgress.title = `${description} (not the percentage of text typed)`;
+    const pct = clamp(Math.round((this.engine.pos / Math.max(1, this.engine.text.length)) * 100), 0, 100);
+    this.dom.lessonProgressPct.textContent = `${pct}%`;
+    this.updateMilestoneProgress();
   },
 
   /* ----- overlay / pause / focus ----- */
@@ -5786,10 +5985,17 @@ const App = {
 
   saveCursorPosition(){
     if(!this.currentLesson || !this.engine || this.engine.finished) return;
-    if(this.engine.pos <= 0){
+    const typedRanges = this.lessonMilestones.length
+      ? compactLessonTypedPositions(this.lessonTypedPositions)
+      : null;
+    if(this.engine.pos <= 0 && (!typedRanges || !typedRanges.length)){
       delete this.positions[this.currentLesson.id];
     } else {
-      this.positions[this.currentLesson.id] = { position:this.engine.pos, text:this.engine.text };
+      this.positions[this.currentLesson.id] = {
+        position:this.engine.pos,
+        text:this.engine.text,
+        ...(typedRanges ? { typedRanges } : {})
+      };
     }
     Storage.savePositions(this.positions);
   },
@@ -8771,6 +8977,8 @@ const App = {
     d.keyboardToggleBtn.addEventListener('click', () => this.toggleKeyboard());
     d.previousLessonBtn.addEventListener('click', () => this.navigateLesson(-1));
     d.nextLessonNavBtn.addEventListener('click', () => this.navigateLesson(1));
+    d.previousMilestoneBtn.addEventListener('click', () => this.stepMilestone(-1));
+    d.nextMilestoneBtn.addEventListener('click', () => this.stepMilestone(1));
 
     // Clicking the text/veil must not steal focus from the typing field (that would
     // read as "focus lost" and pause), so cancel the mousedown and let click() decide.

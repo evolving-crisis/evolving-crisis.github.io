@@ -1,0 +1,63 @@
+---
+course: "ornito"
+courseId: rnit-to
+title: "Flamencos, zambullidores, palomas y cucos de Colombia"
+courseOrder: 50
+order: 230
+---
+
+**clasificación y diversidad de las aves colombianas**, enfocada en la evolución filogenética de las aves modernas (Neoaves) y la descripción detallada de cuatro órdenes específicos presentes en el país.
+
+### 1. Contexto Filogenético y Evolución
+
+* **Revisión de filogenias:** Se comparan distintas propuestas evolutivas de las aves (Hackett et al. 2008, Jarvis et al. 2014, Prum et al. 2015 y Stiller et al. 2024) para ubicar los clados principales (*Palaeognathae*, *Galloanseres* y *Neoaves*).
+
+
+* **Convergencia evolutiva:** Se plantea cómo adaptaciones a hábitats particulares (especialmente ambientes acuáticos) evolucionaron múltiples veces de forma independiente en grupos no emparentados cercanamente, como los flamencos y los zambullidores (Mirandornithes) frente a otras aves acuáticas.
+
+
+
+---
+
+### 2. Órdenes de Aves Analizados en Colombia
+
+* **Phoenicopteriformes (Flamencos)**
+
+
+* **Características:** Cuello y patas extremadamente largos, patas palmeadas, pico grueso doblado hacia abajo y lamelado para filtración. Son monógamos con cuidado biparental y alimentan a sus crías con "leche de flamenco".
+
+
+* **En Colombia:** Se registra principalmente el flamenco del Caribe (*Phoenicopterus ruber*) en zonas costeras del norte (La Guajira y el Caribe), aunque también se muestran mapas de referencia de *Phoenicopterus chilensis*.
+
+
+
+
+* **Podicipediformes (Zambullidores)**
+
+
+* **Características:** Aves buceadoras de cuello largo, anisodáctilas con patas lobuladas, que se alimentan de peces y pequeños invertebrados. Presentan cortejo sincronizado, monogamia y cuidado biparental.
+
+
+* **Diversidad y distribución:** Se distribuyen en Colombia desde los 0 hasta los 4000 m s. n. m.. Se registran 4 especies de la familia Podicipedidae: *Tachybaptus dominicus*, *Podilymbus podiceps*, *Podiceps occipitalis* y la extinta *Podiceps andinus* (†).
+
+
+
+
+* **Columbiformes (Palomas y tórtolas)**
+
+
+* **Características:** Cabeza pequeña, pico corto con cera en la maxila, plumaje denso en tonos apagados, alas redondeadas y crías altriciales alimentadas con "leche de paloma". Su dieta se basa en semillas o frutas.
+
+
+* **Diversidad y conservación:** En Colombia habitan 38 especies (de 0 a 4000 m s. n. m.) agrupadas en 9 géneros de la familia Columbidae (*Columba*, *Patagioenas*, *Zenaida*, *Leptotila*, *Geotrygon*, *Zentrygon*, *Columbina*, *Claravis* y *Metriopelia*). Cinco especies (14 %) están amenazadas, destacando en peligro (EN) *Geotrygon purpurata* y la endémica *Leptotila conoveri*.
+
+
+
+
+* **Cuculiformes (Cucos, garrapateros y correcaminos)**
+
+
+* **Características:** Aves zigodáctilas de cuerpo delgado, cola larga y graduada, principalmente insectívoras, con hábito arborícola o terrestre. Algunas especies practican el parasitismo de nido poniendo huevos miméticos en nidos de otras aves (hospederos).
+
+
+* **Diversidad y conservación:** Se encuentran desde los 0 hasta los 3000 m s. n. m., con 21 especies en Colombia distribuidas en 7 géneros de la familia Cuculidae (*Coccycua*, *Piaya*, *Coccyzus*, *Crotophaga*, *Tapera*, *Dromococcyx* y *Neomorphus*). Se resalta el estado En Peligro (EN) del cuco terrestre *Neomorphus radiolosus*.

@@ -1,0 +1,355 @@
+Notas de Clase Autocontenidas: Inferencia Bayesiana en Filogenética Molecular
+
+Introducción General y Marco Conceptual del Curso
+
+El presente compendio de notas de clase constituye un desarrollo analítico y autocontenido de los contenidos teóricos del curso de Inferencia Bayesiana en Filogenética Molecular. A lo largo de cinco unidades estructuradas, se sintetiza la narrativa académica impartida a partir del material docente y las diapositivas de clase desarrolladas por el profesor Juan M. Daza.
+
+La reconstrucción filogenética moderna ha experimentado una profunda transformación conceptual y metodológica: desde los paradigmas cladísticos tradicionales basados en parsimonia y los enfoques frecuentistas de verosimilitud, hacia el paradigma probabilístico Bayesiano. Esta aproximación no solo permite estimar la topología de los árboles evolutivos y la historia de los caracteres, sino que también integra de manera rigurosa la incertidumbre estadística, los tiempos de divergencia calibrados, los procesos demográfico-coalescentes en el espacio geográfico, las dinámicas macroevolutivas de especiación y extinción, y el contraste formal de hipótesis biológicas mediante factores de Bayes y pruebas topológicas.
+
+1. Clase 1: Fundamentos de la Inferencia Bayesiana y Cadenas de Markov Monte Carlo (MCMC)
+
+1.1. Inferencia Frecuentista versus Inferencia Bayesiana
+
+Para comprender la necesidad de la Inferencia Bayesiana (IB) en sistemática molecular, es indispensable contrastar su filosofía con el enfoque estadístico Frecuentista clásico. En la estadística frecuentista, la probabilidad se define como la frecuencia relativa límite de un evento en un número infinito de repeticiones de un experimento. Bajo este esquema, los parámetros del modelo (por ejemplo, la media poblacional o la verdadera topología filogenética) se consideran valores fijos pero desconocidos, mientras que los datos son variables aleatorias. La toma de decisiones se fundamenta en probar una hipótesis nula (H_0), calcular un estadístico de prueba (como la t de Student) y contrastarlo con un valor crítico bajo un nivel de significancia arbitrario (lpha), obteniendo un valor p.
+
+Por el contrario, la Inferencia Bayesiana, formalizada originalmente a partir de los trabajos del reverendo Thomas Bayes y publicada póstumamente en 1763 por Richard Price, reinterpreta la probabilidad como un grado de creencia o certidumbre racional sobre un estado del mundo o parámetro, dado el conocimiento previo y la evidencia disponible. En IB, los parámetros y las hipótesis se tratan como variables aleatorias dotadas de distribuciones de probabilidad, mientras que los datos observados son fijos. Esta aproximación responde al denominado "problema inverso" o retrodicción: inferir las causas no observadas (la historia filogenética) a partir de los efectos observados (las secuencias de ADN o aminoácidos actuales), estableciendo un puente filosófico directo con la falsabilidad y corroboración Popperiana en ciencia evolutiva (Faith & Trueman, 2002; Tarantola, 2006).
+
+Dimensión Analítica	Inferencia Frecuentista	Inferencia Bayesiana
+Concepto de Probabilidad	Frecuencia relativa de eventos en ensayos infinitos.	Grado de creencia o certidumbre dado el conocimiento previo.
+Naturaleza de los Parámetros	Valores fijos pero desconocidos.	Variables aleatorias descritas por distribuciones de probabilidad.
+Naturaleza de los Datos	Variables aleatorias sujetas a muestreo.	Datos observados fijos e inmutables tras su recolección.
+Criterio de Evaluación	Rechazo de H_0 mediante estadístico de prueba y valor p.	Distribución de probabilidad Posterior P(	heta \mid D).
+Tratamiento de la Incertidumbre	Intervalos de confianza fijos (frecuencia a largo plazo).	Intervalos de Alta Densidad Posterior (HPD) directos.
+
+1.2. El Teorema de Bayes en el Espacio Filogenético
+
+El Teorema de Bayes se deriva directamente de la regla de la probabilidad condicional. Dados dos eventos A y B, la probabilidad conjunta se expresa como:
+
+\Pr(A \cap B) = \Pr(A) \Pr(B \mid A) = \Pr(B) \Pr(A \mid B)
+
+Despejando la probabilidad condicional de la hipótesis dado los datos, se obtiene la formulación canónica del Teorema de Bayes aplicado a la filogenética molecular:
+
+\Pr(	ext{Árbol}, 	heta \mid 	ext{Datos}) = rac{\Pr(	ext{Datos} \mid 	ext{Árbol}, 	heta) \Pr(	ext{Árbol}, 	heta)}{\Pr(	ext{Datos})}
+
+Donde los componentes fundamentales representan:
+
+1. Probabilidad Posterior \Pr(	ext{Árbol}, 	heta \mid 	ext{Datos}): Es la probabilidad condicional de una topología filogenética determinada y un conjunto de parámetros del modelo evolutivo 	heta (longitudes de rama, frecuencias de nucleótidos, razón de transición/transversión, parámetro lpha de la distribución gamma para variación de tasas entre sitios), dado el alineamiento de secuencias observadas. Es el criterio de optimización en la inferencia Bayesiana.
+2. Función de Verosimilitud (Likelihood) \Pr(	ext{Datos} \mid 	ext{Árbol}, 	heta): Es la probabilidad de observar la matriz de secuencias genéticas dado un árbol y un modelo evolutivo específico. Se calcula utilizando el algoritmo de Felsenstein para árboles enraizables.
+3. Probabilidad A Priori (Prior) \Pr(	ext{Árbol}, 	heta): Es la distribución de probabilidad asignada a la hipótesis (árbol y parámetros del modelo) antes de considerar los datos actuales, reflejando el conocimiento previo o la ausencia del mismo.
+4. Constante Normalizadora o Evidencia de los Datos \Pr(	ext{Datos}): Es la probabilidad marginal de los datos integrada sobre todo el espacio de posibles árboles y parámetros del modelo:
+
+\Pr(	ext{Datos}) = \sum_{	ext{Árboles}} \int_{	heta} \Pr(	ext{Datos} \mid 	ext{Árbol}, 	heta) \Pr(	ext{Árbol}, 	heta) d	heta
+
+Definición Clave: La constante normalizadora \Pr(	ext{Datos}) asegura que la suma o integración de las probabilidades posteriores sobre todo el espacio muestral sea igual a 1. Debido a que el número de posibles árboles no enraizados crece exponencialmente con el número de taxones n según la función (2n - 5)!!, el cálculo analítico exacto del denominador es computacionalmente imposible para más de unos pocos taxones.
+
+1.3. Naturaleza e Impacto de las Distribuciones a Priori (Priors)
+
+Las distribuciones prior representan la incorporación formal de información previa al análisis estadístico. En filogenética, se clasifican fundamentalmente en dos categorías:
+
+* Priors Informativos: Asignan densidades de probabilidad diferenciadas sobre el espacio de parámetros basándose en evidencia empírica previa, principios biológicos o registros fósiles. Por ejemplo, una distribución Lognormal o Normal sobre el tiempo de un nodo filogenético, o una distribución Dirichlet sobre las frecuencias de nucleótidos.
+* Priors No Informativos (o Planos/Uniformes): Asignan igual probabilidad a priori a todas las hipótesis dentro de un rango determinado (por ejemplo, una distribución uniforme sobre la longitud de las ramas o sobre las topologías posibles).
+
+El comportamiento de la probabilidad posterior está estrechamente condicionado por la interacción entre la información contenida en los datos y los priors:
+
+1. Datos altamente informativos: Cuando el alineamiento contiene una señal filogenética fuerte (muchos sitios informativos por parsimonia/verosimilitud), la función de verosimilitud domina la ecuación y la probabilidad posterior se vuelve proporcional a la verosimilitud, independientemente de priors moderadamente no informativos.
+2. Datos no informativos o ausentes: Cuando las secuencias carecen de variación o señal filogenética, la probabilidad posterior resulta determinada casi de forma exclusiva por la distribución prior, un aspecto crítico que debe evaluarse realizando análisis simulados "solo con el prior" (sampling from prior).
+
+1.4. Algoritmos MCMC (Markov Chain Monte Carlo)
+
+Dado que la integración analítica de la constante normalizadora \Pr(	ext{Datos}) no es factible, la Inferencia Bayesiana recurre a métodos de simulación estocástica mediante Cadenas de Markov Monte Carlo (MCMC) (Yang & Rannala, 1997; Larget & Simon, 1999).
+
+Un proceso MCMC combina dos conceptos matemáticos esenciales:
+
+* Simulación de Monte Carlo: Método computacional para aproximar integrales complejas y muestrear valores de distribuciones de probabilidad aleatorias arbitrarias mediante la generación repetida de números pseudoaleatorios.
+* Cadena de Markov: Proceso estocástico en el cual la transición hacia un estado futuro S_{t+1} depende de manera exclusiva del estado actual S_t, siendo totalmente independiente de la trayectoria histórica de estados anteriores (propiedad Markoviana).
+
+El Algoritmo de Metropolis-Hastings en Filogenética
+
+Para explorar el vasto espacio de árboles y parámetros, la MCMC utiliza el algoritmo de Metropolis-Hastings. El procedimiento iterativo se desarrolla secuencialmente:
+
+1. Estado Inicial: La cadena comienza en un estado arbitrario S_i = (	ext{Árbol}_i, 	heta_i).
+2. Propuesta de Cambio: Se propone un nuevo estado S^* = (	ext{Árbol}^*, 	heta^*) aplicando un mecanismo de modificación aleatorio (por ejemplo, intercambio de ramas NNI/SPR, o perturbación escalar de una longitud de rama).
+3. Cálculo de la Razón de Aceptación (lpha): Se evalúa la probabilidad de aceptar el nuevo estado mediante la razón de Metropolis-Hastings:
+
+lpha = \min\left(1, rac{\Pr(S^)}{\Pr(S_i)} 	imes rac{q(S_i \mid S^)}{q(S^* \mid S_i)} ight) = \min\left(1, rac{\Pr(D \mid S^) \Pr(S^)}{\Pr(D \mid S_i) \Pr(S_i)} 	imes rac{q(S_i \mid S^)}{q(S^ \mid S_i)} ight)
+
+Donde rac{q(S_i \mid S^*)}{q(S^* \mid S_i)} es la razón de propuesta (Hastings ratio), que corrige por asimetrías en la probabilidad de proponer el cambio. Note que la constante \Pr(D) se cancela algebraicamente, eliminando la necesidad de calcularla. 4. Decisión: Se genera un número aleatorio u \sim U(0,1). Si u \le lpha, la propuesta es aceptada y el estado S_{t+1} = S^*. De lo contrario, la propuesta es rechazada y el estado S_{t+1} = S_i (se registra nuevamente el estado actual).
+
+Tras miles o millones de generaciones, la cadena alcanza su distribución estacionaria, en la cual la frecuencia con la que se visita cualquier estado en la MCMC es exactamente proporcional a su Probabilidad Posterior real en el universo del modelo (Huelsenbeck et al., 2001; Alfaro & Holder, 2006).
+
+Las etapas operativas de un análisis MCMC incluyen:
+
+* Burn-in (Calentamiento): Muestras iniciales generadas antes de que la cadena alcance la estacionaridad; deben ser descartadas para evitar sesgar las estimaciones.
+* Muestreo y Submuestreo (Thinning): Frecuencia con la que se guardan los estados (por ejemplo, cada 1,000 generaciones) para reducir la autocorrelación entre muestras sucesivas.
+* Diagnóstico de Convergencia: Evaluación de que múltiples cadenas independientes han explorado la misma región del espacio de parámetros, monitoreado mediante la desviación estándar promedio de las frecuencias de partición (ASDSF < 0.01) y el Tamaño Efectivo de Muestra (	ext{ESS} > 200) en programas como Tracer.
+
+1.5. Cuantificación del Soporte de Clados: Probabilidad Posterior vs. Bootstrap
+
+En el análisis filogenético, el soporte de las relaciones evolutivas se mide mediante distintos criterios según el marco metodológico:
+
+* Parsimonia: Índice de Decaimiento de Bremer (soporte de Bremer) e índices de homoplasia, junto con Bootstrap no paramétrico.
+* Máxima Verosimilitud (ML): Bootstrap no paramétrico y bootstrap paramétrico.
+* Inferencia Bayesiana: Probabilidad Posterior de Clados (PP), calculada simplemente como la proporción de árboles muestreados en la MCMC (tras el burn-in) que contienen el clado de interés.
+
+Estudios de simulación numérica demuestran que el soporte Bayesiano (PP) se comporta de manera menos conservadora y más realista que el Bootstrap no paramétrico (Alfaro et al., 2003; Wilcox et al., 2002). Un valor de Bootstrap de \ge 75\% suele equivaler funcionalmente a una Probabilidad Posterior de \ge 0.95 (95\%).
+
+2. Clase 2: Estimación de Tiempos de Divergencia y Modelado de Relojes Moleculares
+
+2.1. Marco Conceptual de la Escala Temporal Evolutiva
+
+La inferencia de la historia de la vida sobre la Tierra requiere integrar de manera sinérgica cuatro disciplinas fundamentales: la Geografía, la Paleontología, la Teoría Evolutiva y la Evolución Molecular. Mientras que la reconstrucción cladística o de verosimilitud produce árboles cuyas longitudes de rama representan el número esperado de sustituciones por sitio genético, la biología evolutiva requiere transformar estas distancias genéticas en unidades de tiempo absoluto (millones de años, Ma).
+
+Existen dos representaciones gráficas y analíticas fundamentales de un árbol filogenético:
+
+1. Filograma: Árbol filogenético en el cual las longitudes de las ramas son proporcionales a la cantidad de cambio evolutivo acumulado (sustituciones por sitio, BL).
+2. Árbol Ultramétrico (Cronograma): Árbol en el cual todas las puntas (taxones contemporáneos) se encuentran a la misma distancia de la raíz, reflejando el tiempo transcurrido (T). Las longitudes de rama representan directamente unidades de tiempo absoluto.
+
+La relación matemática básica que gobierna esta transformación se expresa mediante la fórmula:
+
+BL = R 	imes T
+
+Donde BL es la longitud de la rama en el filograma, R es la tasa de evolución molecular (sustituciones por sitio por unidad de tiempo) y T es el tiempo de divergencia. La dificultad metodológica estriba en que R y T están completamente acoplados: una rama larga puede deberse a una tasa evolutiva muy rápida durante un periodo corto, o a una tasa muy lenta durante un tiempo extremadamente largo.
+
+2.2. La Hipótesis del Reloj Molecular y sus Violaciones
+
+La hipótesis del Reloj Molecular, propuesta originalmente por Zuckerkandl y Pauling en la década de 1960 y catalogada por Wilson et al. (1977) como uno de los descubrimientos más trascendentales de la biología evolutiva, establece que las mutaciones de aminoácidos y nucleótidos se acumulan en los linajes a una tasa aproximadamente constante a lo largo del tiempo.
+
+Sin embargo, evidencia empírica acumulada demuestra que el reloj molecular no es universal y es rechazado con frecuencia en datos reales debido a heterogeneidades biológicas entre linajes:
+
+* Efecto del Tiempo Generacional: Organismos con ciclos de vida cortos (e.g., roedores) acumulan más errores de replicación del ADN por unidad de tiempo absoluto que organismos con tiempos generacionales largos (e.g., primates o elefantinos).
+* Variación en el Tamaño Poblacional Efectivo (N_e): Modifica la fijación de mutaciones ligeramente nefastas según la teoría neutral restringida de Ohta.
+* Intensidad de la Selección Natural y Tasa Metabólica: Tasas metabólicas más altas generan un incremento en las especies reactivas de oxígeno, elevando la tasa de mutación basal.
+
+2.3. Jerarquía de Modelos de Reloj Molecular
+
+Para superar el rechazo del reloj molecular estricto, la comunidad filogenética ha desarrollado una jerarquía de modelos estadísticos:
+
+                          [Modelos de Reloj Molecular]
+                                       │
+        ┌──────────────────────────────┴──────────────────────────────┐
+        ▼                                                             ▼
+[Reloj Estricto]                                           [Relojes Relajados]
+(Tasa t_i = mu constante)                                  (Tasas varían entre ramas)
+                                                                      │
+                                       ┌──────────────────────────────┴──────────────────────────────┐
+                                       ▼                                                             ▼
+                          [Relojes Relajados Correlacionados]                       [Relojes Relajados No Correlacionados]
+                          (Tasa del hijo depende del padre:                        (Tasa muestreada de distribución:
+                           e.g., Autocorrelacionado Lognormal)                      e.g., Lognormal No Correlacionada,
+                                                                                    Exponencial)
+
+
+1. Reloj Estricto (Strict Clock): Asume una única tasa evolutiva universal \mu para todas las ramas del árbol.
+2. Relojes Locales (Local Clocks): Permite que clados específicos compartan una tasa local distinta, mientras mantienen la constancia interna (implementado en paquetes como PAML y Pathd8).
+3. Relojes Relajados (Relaxed Clock Methods): Desarrollados en marcos de Máxima Verosimilitud e Inferencia Bayesiana, tratan las tasas de sustitución de cada rama como variables aleatorias muestreadas de una distribución paramétrica:
+  * Relojes Relajados Correlacionados (Autocorrelacionados): Asumen que la tasa de una rama descendiente es similar a la de su rama ancestral, modelando la inercia biológica de la tasa evolutiva.
+  * Relojes Relajados No Correlacionados (Uncorrelated Relaxed Clocks): Asumen que la tasa de cada rama se extrae de manera independiente de una distribución a priori común (e.g., distribución Lognormal no correlacionada o Exponencial), permitiendo saltos abruptos en la tasa entre linajes hermanos.
+  * Relojes Locales Aleatorios (Random Local Clocks): Utilizan procesos estocásticos de simulación para inferir automáticamente el número y ubicación de los cambios de tasa a lo largo del árbol.
+
+2.4. Estrategias de Calibración Filogenética
+
+Dado el desacople entre tasa y tiempo, es imperativo fijar la escala absoluta mediante información externa o calibración. Las estrategias de calibración principales incluyen:
+
+1. Registro Fósil (Calibraciones de Nodo): Representa la fuente de calibración primaria. Un fósil diagnosticado correctamente proporciona únicamente una edad mínima sólida para el ancestro común más reciente (MRCA) del clado al que pertenece. En Inferencia Bayesiana, esto se modela asignando distribuciones a priori asimétricas sobre la edad del nodo:
+  * Distribución Exponencial o Lognormal: Asigna la mayor densidad de probabilidad cerca de la edad del fósil más antiguo, con una cola descendente hacia tiempos más remotos.
+  * Distribución Uniforme: Asigna igual probabilidad dentro de un intervalo cerrado definido por límites inferior y superior.
+2. Eventos Biogeográficos: Utilización de barreras geológicas de edad bien documentada (e.g., el surgimiento de una isla volcánica o el cierre del Istmo de Panamá) para calibrar la divergencia de clados vicariantes. Requiere extrema cautela para no incurrir en circularidad lógica.
+3. Tiempos de Aislamiento y Muestreo Temporal (Tip Dating): Aplicado principalmente a datos heterócronos de virus y patógenos de rápida evolución, donde las secuencias han sido recolectadas en diferentes momentos históricos. Las fechas de muestreo de las puntas calibran directamente la tasa evolutiva del árbol en el tiempo real.
+4. Tasas de la Literatura: Importación de tasas de sustitución estimadas previamente en grupos taxonómicos afines.
+
+2.5. Distinción Analítica: Tiempo de Divergencia versus Tiempo de Coalescencia
+
+Un concepto analítico crucial enfatizado en la docencia de la materia es la separación entre el Tiempo de Divergencia Poblacional/Específica (	au_d) y el Tiempo de Coalescencia Genética (	au_c):
+
+Principio Coalescente: La divergencia de las secuencias génicas (coalescencia de los alelos en el ancestro común 	au_c) precede necesariamente a la divergencia poblacional o evento de especiación (	au_d).
+
+La diferencia entre 	au_c y 	au_d es directamente proporcional al tamaño poblacional efectivo (N_e) de la especie ancestral. Ignorar esta distinción en análisis con múltiples loci o muestras intraespecíficas conduce a sobreestimar sistemáticamente los tiempos de divergencia de las especies.
+
+Casos de Estudio Relevantes
+
+* Rastreo Epidémico de SARS-CoV-2: Los estudios pioneros de Zhang & Wang (2020) y Boni et al. (2020) emplearon Bayesian Evolutionary Analysis Sampling Trees (BEAST) y tip dating para estimar el tiempo al ancestro común más reciente (TMRCA) del linaje sarbecovirus responsable del COVID-19, identificando su origen y dinámica epidémica a finales del año 2019.
+* Cronogramas Globales: El proyecto TimeTree of Life y análisis en primates mediante FigTree ilustran cómo el uso de múltiples calibraciones e incertidumbre bayesiana genera estimaciones temporales robustas frente a sesgos del registro fósil.
+
+3. Clase 3: Filogeografía, Modelos Coalescentes y Biogeografía Comparada
+
+3.1. Fundamentos y Definición de la Filogeografía
+
+La Filogeografía fue definida formalmente por John C. Avise (2000) como el estudio de los principios y procesos que gobiernan las distribuciones geográficas de los linajes genealógicos, enfocándose primordialmente en el nivel intraespecífico o entre especies estrechamente emparentadas. Esta disciplina actúa como el nexo integrador entre la genética de poblaciones, la biogeografía histórica, la ecología y la sistemática filogenética.
+
+El sustento matemático moderno de la filogeografía reside en la Teoría del Coalescente (Kingman, 1982). El coalescente es un modelo estocástico retrospectivo que describe cómo los procesos microevolutivos poblacionales (demografía, deriva genética, migración, estructura espacial) determinan la arquitectura y la forma de la genealogía de secuencias muestreadas al rastrear sus linajes hacia el pasado.
+
+3.2. Dispersión versus Vicarianza: Firmas Temporales y Espaciales
+
+Uno de los objetivos centrales de la filogeografía es discernir entre las dos fuerzas biogeográficas primarias responsables de la disyunción de áreas:
+
+[Ancestro Distribuido]                    [Población Continental]
+         │                                          │
+    (Aparición de                               (Evento de Dispersión
+   Barrera Geológica)                          A Través de Barrera)
+         │                                          │
+         ▼                                          ▼
+    [VICARIANZA]                               [DISPERSIÓN]
+         │                                          │
+• Especiación simultánea                   • Especiación asincrónica
+• Coincidencia temporal entre              • Tiempos de divergencia
+  múltiples taxones                          específicos del linaje
+
+
+1. Vicarianza: Fragmentación pasiva de una población ancestral contigua debido a la emergencia de una barrera geográfica o tectónica (e.g., levantamiento de orógenos, modificación de cauces fluviales).
+  * Firma Esperada: Especiación alopátrica sincrónica a través de múltiples clados no emparentados que comparten el mismo espacio biogeográfico.
+2. Dispersión: Colonización activa de un nuevo área geográfica cruzando una barrera preexistente por parte de un subconjunto de individuos.
+  * Firma Esperada: Divergencia asincrónica, con tiempos de divergencia específicos de las capacidades de vagilidad e historia de vida de cada taxón.
+
+3.3. Filogeografía Comparada: Descriptiva e Inferencial
+
+La Filogeografía Comparada (Bermingham & Moritz, 1998) examina patrones filogeográficos concurrentes en múltiples co-distribuidas especies para determinar si la estructura comunitaria responde a eventos históricos compartidos o a respuestas idiosincrásicas de cada linaje.
+
+Metodológicamente, se divide en:
+
+* Filogeografía Comparada Descriptiva: Mapeo y comparación cualitativa de clados y haplotipos sobre el espacio geográfico.
+* Filogeografía Comparada Inferencial: Uso de simulación estocástica, modelado de nicho paleo-climático, pruebas de hipótesis basadas en coalescente multiespecies y estadística espacial Bayesiana.
+
+Casos de Estudio Emblemáticos
+
+* El Gran Intercambio Biótico Americano (GABI) y el Istmo de Panamá:
+  * Organismos Marinos (Alpheus): Hurt et al. (2009) demostraron cómo la separación de las poblaciones del Océano Pacífico y del Mar Caribe en camarones chasqueadores del género Alpheus muestra un patrón de divergencia vicariante divergente emparejado, acorde con el cierre paulatino del canal marino de Panamá.
+  * Serpientes Terrestres: Daza et al. (2010) evaluaron mediante análisis Bayesianos de coalescente la migración y cladogénesis de serpientes continentales (e.g., Leptodeira annulata, L. septentrionalis y víboras) a lo largo de los límites biogeográficos centro y sudamericanos, revelando oleadas de dispersión que precedieron y sucedieron al cierre definitivo del istmo (\sim 3.5	ext{ Ma}).
+* Filogeografía de Patógenos y Modelos de Difusión Espacio-Temporal:
+  * Lemey et al. (2009, 2010) revolucionaron la epidemiología molecular al desarrollar modelos de "caminatas aleatorias relajadas" (relaxed random walks) en espacio y tiempo continuos. Esto permite reconstruir la velocidad y dirección geográfica de propagación epidémica de virus como la Rabia, el Ébola y la Hepatitis C en Egipto (Pybus et al., 2003), integrando coordenadas geográficas directamente en la MCMC Bayesiana.
+* Integración con Modelos de Nicho Ecológico (ENM/SDM):
+  * Chan, Brown & Yoder (2011) demostraron el poder de proyectar modelos de distribución de especies a periodos paleoclimáticos (Holoceno Medio, Último Máximo Glacial LGM, y Último Interglacial LIG) para identificar áreas de estabilidad ecológica a largo plazo (refugios glaciares) y contrastar hipótesis filogeográficas mediante genética estadística.
+* Biogeografía Paramétrica: Métodos basados en eventos (DEC, DIVA, BAYAREA, BioGeoBEARS) parametrizan explícitamente las tasas de dispersión (d), extinción local (e) y vicarianza (v) sobre árboles filogenéticos.
+
+4. Clase 4: Macroevolución: Acumulación de Linajes, Balance Filogenético y Tasas de Diversificación
+
+4.1. Curvas de Acumulación de Linajes en el Tiempo (LTT Plots)
+
+La dinámica macroevolutiva de la acumulación de especies se visualiza y analiza mediante los gráficos de Linajes a lo Largo del Tiempo (Lineage-Through-Time, LTT plots). En estos gráficos, el eje Y representa el número acumulado de linajes en escala logarítmica \log(N), mientras que el eje X representa el tiempo desde la raíz (T=0) hasta el presente.
+
+Los patrones de las curvas LTT permiten inferir variaciones en las dinámicas de diversificación:
+
+1. LTT Rectilínea en Escala Logarítmica: Indica una tasa neta de diversificación constante bajo un modelo de diversificación uniforme en el tiempo.
+2. Deceleración de la Tasa (Curva Cóncava hacia Abajo): Refleja una disminución progresiva en la tasa de especiación hacia el presente. Es la firma característica de las radiaciones adaptativas dependientes de densidad (modelo de Moran), donde el llenado progresivo de nichos ecológicos limita la oportunidad evolutiva.
+3. Aceleración Reciente o Firma de Extinción ("Pull of the Present"): Curva con una fuerte pendiente ascendente cerca del presente. Representa la acumulación de linajes recientes que aún no han tenido tiempo de extinguirse bajo tasas de extinción no nulas.
+4. Firma de Extinción Masiva (Curva Anti-sigmoidea): Presenta un aplanamiento temporal seguido de un nuevo incremento abrupto, reflejando cuellos de botella macroevolutivos provocados por crisis ambientales globales (Crisp & Cook, 2009).
+
+4.2. Balance y Desbalance Topológico del Árbol Filogenético
+
+El Balance del Árbol evalúa la simetría topológica de los nodos, permitiendo probar la hipótesis nula de que la ramificación filogenética ocurre como un proceso estocástico uniforme e independiente del linaje (Equal Rates Markov - ERM; Chan & Moore, 2005).
+
+* Árboles Balanceados: Las dos ramas descendientes de cada nodo contienen aproximadamente el mismo número de taxones. Indican tasas de especiación y extinción homogéneas a través de todos los clados.
+* Árboles Desbalanceados (Pectinados o "En Peine"): Un linaje acumula significativamente más especies que su linaje hermano. Esta asimetría estadística es evidencia de variación de tasas específica de linaje, asociada a la evolución de innovaciones clave (adaptaciones evolutivas) que incrementan el éxito reproductivo macroevolutivo en clados determinados.
+
+Advertencia Metodológica: El análisis de balance topológico es altamente sensible al muestreo taxonómico incompleto o sesgado, por lo que exige matrices corregidas o modelos que incorporen explícitamente la fracción de muestreo.
+
+4.3. Modelos Matemáticos de Diversificación: Yule y Birth-Death
+
+Para parametrizar matemáticamente las tasas de especiación y extinción a partir de filogenias ultramétricas, se emplean modelos estocásticos de nacimiento y muerte (Nee, 2006; Magallón & Sanderson, 2001; Rabosky, 2006):
+
+                        [Modelos de Diversificación]
+                                     │
+        ┌────────────────────────────┴────────────────────────────┐
+        ▼                                                         ▼
+[Modelo de Yule (Pure-Birth)]                              [Modelo Birth-Death]
+• Tasa de especiación = lambda                             • Tasa de especiación = lambda
+• Tasa de extinción mu = 0                                 • Tasa de extinción = mu
+• Diversificación r = lambda                               • Diversificación neta r = lambda - mu
+                                                           • Fracción de extinción epsilon = mu / lambda
+
+
+1. Modelo de Yule (Nacimiento Puro / Pure-Birth)
+
+Asume que la acumulación de linajes es una función exclusiva del tiempo y de una tasa de especiación constante \lambda, considerando que la extinción es insignificante o nula (\mu = 0).
+
+\Pr(N(t) = n) = e^{-\lambda t} (1 - e^{-\lambda t})^{n-1}
+
+La tasa neta de diversificación es simplemente r = \lambda.
+
+2. Modelo de Nacimiento y Muerte (Birth-Death Model)
+
+Incopora formalmente la extinción de linajes mediante dos parámetros principales:
+
+* Tasa de Especiación (\lambda): Probabilidad de que un linaje se divida en dos por unidad de tiempo.
+* Tasa de Extinción (\mu): Probabilidad de que un linaje se extinga por unidad de tiempo.
+
+A partir de estos parámetros se definen dos métricas derivadas fundamentales:
+
+* Tasa Neta de Diversificación (r): r = \lambda - \mu
+* Fracción de Extinción (\epsilon): \epsilon = rac{\mu}{\lambda}
+
+Cuando \mu > 0, la densidad de probabilidades del tiempo entre nodos cambia, permitiendo estimar de forma separada los componentes de especiación y extinción a partir de árboles que contienen únicamente especies actuales (reconstructed phylogenies). Estudios de Rabosky (2009) y Claramunt (2010) demuestran cómo la selección a nivel de especie y la heredabilidad de tasas de extinción vinculan los patrones filogenéticos con el registro fósil.
+
+5. Clase 5: Selección de Modelos y Pruebas de Hipótesis Filogenéticas
+
+5.1. Las Filogenias como Hipótesis Estadísticas Evaluables
+
+Más allá de la estimación de la topología filogenética primaria, los árboles evolutivos constituyen marcos estadísticos rigurosos para evaluar hipótesis biológicas complejas (Daza, 2026):
+
+* Determinación del soporte estadístico de clados específicos.
+* Cuantificación de la incongruencia genética inter-locus o genotipo/fenotipo.
+* Reconstrucción de estados de caracteres ancestrales (discretos y continuos).
+* Detección de selección natural a nivel molecular (cociente de tasas de sustitución no sinónima/sinónima dN/dS).
+* Identificación de eventos de recombinación genética e hibridación.
+* Análisis de Métodos Comparativos Filogenéticos (PGLS - Regresión Filogenética por Mínimos Cuadrados Generalizados) para evaluar la correlación entre rasgos ecológicos controlando la inercia filogenética.
+
+5.2. Pruebas Topológicas en Máxima Verosimilitud (ML)
+
+Las pruebas topológicas bajo ML evalúan estadísticamente si las diferencias en la log-verosimilitud (\Delta \ln L) entre el árbol optimal obtenido y uno o más árboles alternativos (hipótesis nula) son estadísticamente significativas o fruto del error de muestreo aleatorio.
+
+\Delta \ln L = \ln L(	ext{Árbol}_{	ext{ML}}) - \ln L(	ext{Árbol}_{	ext{Alternativo}})
+
+Principales Pruebas Topológicas en ML:
+
+1. Prueba de Kishino-Hasegawa (KH Test) (Kishino & Hasegawa, 1989):
+  * Propósito: Compara la verosimilitud de dos topologías seleccionadas a priori antes de examinar los datos.
+  * Hipótesis Nula H_0: Ambas topologías A_1 y A_2 explican los datos igualmente bien (\delta = 0).
+  * Limitación: Inválida si una de las topologías comparadas es el árbol de ML derivado de los mismos datos (sesgo de selección).
+2. Prueba de Shimodaira-Hasegawa (SH Test) (Shimodaira & Hasegawa, 1999):
+  * Propósito: Corrige el sesgo de selección del KH test al permitir la comparación simultánea de múltiples topologías incluyendo el árbol de ML.
+  * Hipótesis Nula H_0: Todos los árboles en el conjunto de comparación explican los datos igualmente bien.
+3. Prueba Aproximadamente No Sesgada (Approximately Unbiased, AU Test) (Shimodaira, 2002):
+  * Utiliza muestreo de bootstrap multiescala (variando el tamaño de la secuencia simulada) para eliminar el sesgo conservador de la prueba SH cuando el número de árboles comparados es elevado.
+4. Prueba SOWH (Swofford-Olsen-Waddell-Hillis):
+  * Prueba basada en bootstrap paramétrico. Genera una distribución nula de \Delta \ln L mediante la simulación de alineamientos sintéticos bajo la hipótesis nula restringida.
+
+5.3. Pruebas de Hipótesis y Selección de Modelos en el Marco Bayesiano
+
+En el paradigma Bayesiano, la selección de modelos y la comparación de hipótesis competidoras (por ejemplo, evaluar la monofilia obligada de las tortugas como grupo hermano de Diapsida o Archosauria) se realiza mediante los Factores de Bayes (BF).
+
+Factores de Bayes y Verosimilitud Marginal
+
+El Factor de Bayes representa la razón de las Verosimilitudes Marginales de dos modelos o hipótesis M_1 y M_2:
+
+BF_{12} = rac{\Pr(D \mid M_1)}{\Pr(D \mid M_2)}
+
+Donde la verosimilitud marginal \Pr(D \mid M_k) es la probabilidad integrada de los datos sobre todo el espacio de parámetros del modelo M_k:
+
+\Pr(D \mid M_k) = \int_{	heta_k} \Pr(D \mid 	heta_k, M_k) \Pr(	heta_k \mid M_k) d	heta_k
+
+Expresado en escala logarítmica (2 \ln BF_{12}), Kass & Raftery (1995) establecieron la escala estándar de interpretación para evaluar la evidencia estadística a favor del modelo M_1:
+
+2 \ln BF_{12}	Factor de Bayes (BF_{12})	Evidencia a Favor de M_1
+0 a 2	1 a 3	Apenas mencionable (no significativa)
+2 a 6	3 a 20	Positiva / Moderada
+6 a 10	20 a 150	Fuerte
+> 10	> 150	Decisiva
+
+Métodos de Estimación de la Verosimilitud Marginal
+
+Debido a la dificultad de calcular la verosimilitud marginal, la filogenética Bayesiana ha evolucionado en sus métodos de aproximación:
+
+1. Harmonic Mean Estimator (HME): Utiliza el promedio armónico de las verosimilitudes muestreadas en una MCMC estándar. Aunque simple de calcular, es un estimador estadísticamente inestable con varianza infinita que tiende a sobreestimar severamente la verosimilitud marginal de modelos complejos.
+2. Path Sampling (PS) y Stepping-Stone Sampling (SS): Métodos modernos basados en la integración termodinámica. Ejecutan múltiples cadenas MCMC modificadas a lo largo de un "camino térmico" que conecta progresivamente la distribución prior con la posterior. Estos estimadores son precisos, insesgados y constituyen el estándar de oro actual para calcular Factores de Bayes en programas como BEAST y MrBayes.
+
+Evaluación de Hipótesis Topológicas Directas por MCMC
+
+Para probar la monofilia de un grupo determinado sin estimar verosimilitudes marginales globales, la MCMC Bayesiana permite imponer restricciones topológicas y calcular directamente la probabilidad posterior asignada al clado de interés. Si la hipótesis de monofilia presenta una 	ext{PP} = 0.99, se concluye que los datos otorgan un soporte Bayesiano abrumador a dicha relación evolutiva.
+
+Resumen Sintético del Curso
+
+Clase Teórica	Conceptos y Métodos Clave	Aplicaciones y Literatura Principal
+Clase 1: Inferencia Bayesiana y MCMC	Teorema de Bayes, Priors, MCMC, Metropolis-Hastings, Probabilidad Posterior, Soporte de Clados (PP vs Bootstrap).	Huelsenbeck et al. (2001), Larget & Simon (1999), Yang & Rannala (1997), Alfaro & Holder (2006).
+Clase 2: Tiempos de Divergencia	Cronogramas, BL = R 	imes T, Reloj Estricto vs Relajado, Calibración Fósil/Tip Dating, Divergencia (	au_d) vs Coalescencia (	au_c).	Zuckerkandl & Pauling, Wilson et al. (1977), Zhang & Wang (2020), Boni et al. (2020), BEAST.
+Clase 3: Filogeografía y Biogeografía	Teoría Coalescente, Vicarianza vs Dispersión, Filogeografía Comparada, GABI, Modelos de Difusión Viral, SDM/ENM.	Avise (2000), Kingman (1982), Daza et al. (2010), Hurt et al. (2009), Lemey et al. (2009, 2010), Chan et al. (2011).
+Clase 4: Macroevolución y Diversificación	LTT plots, Balance Filogenético (ERM), Modelo Yule (Pure-Birth), Modelo Birth-Death (\lambda, \mu, r, \epsilon), Radiaciones Adaptativas.	Nee (2006), Magallón & Sanderson (2001), Rabosky (2006, 2009), Crisp & Cook (2009), Claramunt (2010).
+Clase 5: Hipótesis y Selección de Modelos	Pruebas Topológicas ML (KH, SH, AU, SOWH), Factores de Bayes (BF), Verosimilitud Marginal, Path Sampling, Stepping-Stone.	Kishino & Hasegawa (1989), Shimodaira (2002), Kass & Raftery (1995), PGLS, MrBayes.
